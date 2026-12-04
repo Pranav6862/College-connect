@@ -1,6 +1,6 @@
 # College Connect API — local setup
 
-> For the complete fresh **Mac** sequence, use [DOWNLOAD_AND_RUN.md](../DOWNLOAD_AND_RUN.md). Demo provisioning now requires `--demo`; exact tested logins and reset/role commands are documented in [DEMO_CREDENTIALS.md](../DEMO_CREDENTIALS.md) and [AUTHENTICATION_AND_AUTHORIZATION.md](../AUTHENTICATION_AND_AUTHORIZATION.md). Test scope is summarised in [the project README](../README.md#testing).
+> For the complete setup sequence, see [the project README](../README.md#setup). Demo provisioning requires `--demo`; exact tested logins and reset/role commands are documented in [DEMO_CREDENTIALS.md](../docs/DEMO_CREDENTIALS.md) and [AUTHENTICATION_AND_AUTHORIZATION.md](../docs/AUTHENTICATION_AND_AUTHORIZATION.md). Test scope is summarised in [the project README](../README.md#testing).
 
 Tested here with Python 3.13, PostgreSQL 17, CPU torch 2.15, MiniLM-L6-v2, FastAPI, psycopg and the versions in `requirements.txt`. Python modules target 3.10+, but the tested torch 2.15 wheel requires Python 3.11+; for Python 3.10 choose a compatible CPU torch release and rerun tests. Python 3.11+ is recommended for this dependency set.
 

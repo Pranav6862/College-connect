@@ -35,8 +35,3 @@ Use Node 22+, Java 21 and Android SDK 36. Android sources target SDK 36/minimum 
 
 Do not use `server.url` live reload as a production architecture, wildcard navigation, cleartext traffic or a `localhost` API. Keep signed native releases traceable to the exact source build/config. No source signing pipeline/store publication was executed.
 
-## Test isolation and original preservation
-
-This milestone's browser/API regressions use separate loopback ports and owned `_test` PostgreSQL databases/upload copies. Source changes are within this project only. Read `reports/original-preservation.log` for original website/checkpoint/backup verification. Do not overwrite a live database just to switch source revisions.
-
-The generated native source is build input, not a binary installation. Capacitor Doctor/sync validates metadata/assets; it cannot certify Gradle compilation, Apple signing or actual device behavior. The release gate intentionally exits nonzero today.

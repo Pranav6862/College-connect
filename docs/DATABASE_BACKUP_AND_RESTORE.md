@@ -18,7 +18,7 @@ Included dumps exclude saved `sessions` rows. Restored users must sign in again,
 
 ## Restore the included ZIP snapshot on a fresh Mac
 
-First follow steps 1–5 of `DOWNLOAD_AND_RUN.md`: install PostgreSQL 17/Python/Node, create an **empty DB owned by the application role**, install dependencies and load the private configuration:
+First complete the setup steps in the [project README](../README.md#setup): install PostgreSQL 17, Python and Node, create an **empty DB owned by the application role**, install dependencies and load the private configuration:
 
 ```bash
 cd "$HOME/Downloads/College-Connect"

@@ -128,12 +128,12 @@ For exact commands see `COMMANDS_CHEATSHEET.md`. Tests create/modify data, so us
 
 The unit checks for this area live in `checks/`.
 
-### Dashboard composition in the latest redesign
+### Dashboard composition
 
-`src/components/DashboardHero.jsx` owns the welcome/search area and direct workflow shortcuts. `src/pages/Dashboard.jsx` still owns its data-driven team/recommendation/activity sections. `src/workspace.css` is the visibly distinct forest-green workspace layer; edit this file for the current shell/cards/responsive appearance. No extra style library or third stylesheet was added.
+`src/components/DashboardHero.jsx` owns the welcome/search area and direct workflow shortcuts. `src/pages/Dashboard.jsx` owns its data-driven team/recommendation/activity sections. `src/workspace.css` is the visibly distinct forest-green workspace layer; edit this file for the current shell/cards/responsive appearance. No extra style library or third stylesheet was added.
 
 
-## Selective premium depth (5 November 2026)
+## Decorative 3D elements
 
 The approved green workspace remains in `workspace.css`. Additive depth styles live in `src/premium-depth.css`, loaded afterward. Main 3D is only on `/welcome`; `/` is still the role-aware dashboard.
 
@@ -150,7 +150,7 @@ The approved green workspace remains in `workspace.css`. Additive depth styles l
 Do not import Three.js into forms, dashboard, shared UI or the application entry point. Keep geometry decorative, and preserve reduced-motion/Save-Data/low-memory/static fallback and all resource cleanup.
 
 
-## Account reliability and friendly 3D design
+## Account screens
 
 - Account composition/connected confirmation: `src/pages/Account.jsx`.
 - Form presentation and password visibility: `src/components/account/AccountForm.jsx`.

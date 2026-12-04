@@ -67,7 +67,7 @@ def main():
         ensure_demo_accounts(repair=args.repair_demo_accounts)
     except ValueError as error:
         parser.exit(1, f"{error}\n")
-    print("Three demo accounts verified: student/faculty/admin@college.demo. See DEMO_CREDENTIALS.md.")
+    print("Three demo accounts verified: student/faculty/admin@college.demo. See docs/DEMO_CREDENTIALS.md.")
 
 
 if __name__ == "__main__":

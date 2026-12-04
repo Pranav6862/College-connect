@@ -197,22 +197,22 @@ checks/         Playwright browser suites
 android/        Capacitor Android project
 ios/            Capacitor iOS project
 mobile/         Mobile build scripts, notes and release evidence
-docs/           Supporting documentation
+docs/           Architecture, auth, database, hosting and command references
 ```
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | How the application works, in plain English |
-| [CODE_MAP.md](CODE_MAP.md) | Which file to edit for a given change |
-| [AUTHENTICATION_AND_AUTHORIZATION.md](AUTHENTICATION_AND_AUTHORIZATION.md) | Sessions, cookies, CSRF and role policy |
-| [DATABASE_BACKUP_AND_RESTORE.md](DATABASE_BACKUP_AND_RESTORE.md) | Backups, restores and safe resets |
-| [HOSTING_GUIDE.md](HOSTING_GUIDE.md) | Deploying the API and frontend |
+| [docs/CODE_MAP.md](docs/CODE_MAP.md) | Which file to edit for a given change |
+| [docs/AUTHENTICATION_AND_AUTHORIZATION.md](docs/AUTHENTICATION_AND_AUTHORIZATION.md) | Sessions, cookies, CSRF and role policy |
+| [docs/DATABASE_BACKUP_AND_RESTORE.md](docs/DATABASE_BACKUP_AND_RESTORE.md) | Database structure, backups, restores and safe resets |
+| [docs/HOSTING_GUIDE.md](docs/HOSTING_GUIDE.md) | Deploying the API and frontend on a Linux server |
+| [docs/COMMANDS_CHEATSHEET.md](docs/COMMANDS_CHEATSHEET.md) | Day-to-day commands after setup |
+| [docs/DEMO_CREDENTIALS.md](docs/DEMO_CREDENTIALS.md) | Demo-only accounts and reset commands |
 | [backend/README.md](backend/README.md) | API setup in more detail |
 | [MOBILE_STATUS.md](MOBILE_STATUS.md) | Mobile build state and release gates |
 | [mobile/PERFORMANCE_AND_SCALE.md](mobile/PERFORMANCE_AND_SCALE.md) | Measured load results and scaling limits |
-| [VIVA_WALKTHROUGH.md](VIVA_WALKTHROUGH.md) | Module-by-module explanation for evaluation |
 
 ## Security notes
 

@@ -20,7 +20,7 @@ These logins were executed on Linux with Chromium. Native Mac/Homebrew/Safari ex
 
 ## Using the accounts
 
-1. Follow `DOWNLOAD_AND_RUN.md` and start PostgreSQL, FastAPI and the React frontend.
+1. Complete the setup in the [project README](../README.md#setup), then start PostgreSQL, FastAPI and the React frontend.
 2. Open **http://localhost:8080/account** on the machine running the app. Use that address directly rather than a sandbox or proxy URL.
 3. Use a fresh private browser window and enter one row from the table.
 4. Account confirms the server role; click the **collegeconnect logo** to open the role-aware dashboard. Login intentionally preserves the existing Account confirmation UX rather than silently changing the UI flow.

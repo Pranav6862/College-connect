@@ -1,6 +1,6 @@
 # Commands and places to look — after setup
 
-Run project commands from the extracted **College-Connect folder**, not from `backend/app` or `src`. Fresh installation/database creation is in `DOWNLOAD_AND_RUN.md`; this sheet assumes it is already complete.
+Run project commands from the extracted **College-Connect folder**, not from `backend/app` or `src`. Fresh installation and database creation are covered in the [project README](../README.md#setup); this sheet assumes setup is already complete.
 
 ## 1. Prepare a new local Mac terminal
 

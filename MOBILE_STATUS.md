@@ -1,6 +1,6 @@
-# College Connect Mobile — implementation milestone 1
+# College Connect Mobile — build status
 
-**Status: native projects and tested shared foundation implemented. NOT yet a shippable native release or a massive-scale-certified system.** All development for this milestone is confined to `College-Connect-App/project/`. Parent starter documents describe the initial copy; this file is the current implementation status.
+**Status: native projects and tested shared foundation implemented. NOT yet a shippable native release or a massive-scale-certified system.**
 
 ## Implemented
 
@@ -59,7 +59,7 @@ The legacy workspace still requests complete project/student/post lists and stor
 ## Build/use this development source
 
 ```sh
-# In College-Connect-App/project, using Node 22+
+# From the repository root, using Node 22+
 npm ci
 npm run build
 npm run mobile:check
