@@ -162,4 +162,4 @@ Pytest truncates the explicitly separate database ending in `_test`. Connected b
 - The snapshot helper was tested for backup, clean restore, and refusal to restore over a populated destination.
 - These were Linux/PostgreSQL 17 tests, not a native Homebrew/macOS execution or production disaster-recovery certification.
 
-See `docs/DEMO_SETUP_VERIFICATION.md` for final executed evidence.
+Re-run `npm run check` and `npm run check:connected` to reproduce the executed evidence on your own instance.

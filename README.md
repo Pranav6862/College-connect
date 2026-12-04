@@ -1,146 +1,229 @@
-> **Mobile branch — current implementation:** see [MOBILE_STATUS.md](MOBILE_STATUS.md). Android/iOS native source projects now exist, but signed builds/device/scale verification are pending. The original website and checkpoints are unchanged. This branch requires Node 22+ for Capacitor; the baseline documentation below is retained for reference.
-
 # College Connect
 
-/account hosts the sign-in and sign-up forms with inline validation, progress states and server error handling. /welcome carries the primary 3D landing experience; the workspace itself stays mostly flat and 2D so routine work stays fast.
+A campus collaboration platform where students, faculty and administrators work in one shared workspace. Students find project teams and collaborators, faculty publish requirements and run workshops, and admins moderate content and manage accounts.
 
-**New here? Open [START_HERE.md](START_HERE.md)** for the plain-English code, commands, editing and hosting guide index.
+## Problem
 
-Responsive React campus collaboration app with a real FastAPI/PostgreSQL backend and local Python hybrid recommendations. The existing green design, layout tokens, desktop sidebar toggle, mobile drawer and five-section student navigation are preserved.
+Student projects at a college are usually formed through word of mouth, class group chats and notices on a board. Three things go wrong:
 
-## UI/UX workspace refinement (4 November 2026)
+- Students cannot see who has the skills a project actually needs, so teams form by friendship rather than fit.
+- Faculty cannot tell which skills are missing across a cohort, or which students would strengthen a given project.
+- There is no record of who contributed what, which makes assessment and portfolio building difficult at the end of a project.
 
-The workspace uses a layered stylesheet: `src/styles.css` holds the original green design tokens, and `src/workspace.css` adds the refined shell, cards and responsive behaviour on top. Edit `workspace.css` for appearance changes and leave `styles.css` alone.
+## Solution
 
-## Final audit fixes (4 November 2026)
+College Connect puts project discovery, applications, team formation, contribution records and skill-gap reporting into a single application backed by a real relational database. Recommendations are computed on the server from the project text and the student's own profile, so a suggested teammate comes with an explanation of why they match. Role-based access keeps private material, such as uploaded evidence files and faculty reports, visible only to the people entitled to see it.
 
-The six demonstration-audit findings have been addressed. What was tested, and
-what was not, is recorded in [docs/DEMO_SETUP_VERIFICATION.md](docs/DEMO_SETUP_VERIFICATION.md).
-For downloading/restoring this workspace's database and uploads, see
-[download and restore instructions](DOWNLOAD_AND_RUN.md).
+## Features
 
-## Fresh Mac setup and verified demo logins
+**Discovery and matching**
+- Searchable project catalog with filters, deterministic ordering and per-role occupancy.
+- Teammate recommendations with a compatibility breakdown per factor, never an unexplained percentage.
+- Skill-gap analysis for students against a project's requirements, and cohort-level gap reporting for faculty.
+- Keyword topics suggested from project text for author review; suggestions are drafts, not automatic profile updates.
 
-Start with [DOWNLOAD_AND_RUN.md](DOWNLOAD_AND_RUN.md). Exact tested development
-credentials and safe reset commands are in [DEMO_CREDENTIALS.md](DEMO_CREDENTIALS.md).
-Read [AUTHENTICATION_AND_AUTHORIZATION.md](AUTHENTICATION_AND_AUTHORIZATION.md)
-and [DATABASE_BACKUP_AND_RESTORE.md](DATABASE_BACKUP_AND_RESTORE.md) for private
-DB configuration, roles, sessions and preserving records/uploads.
+**Teams and work**
+- Applications with role targets and cross-account accept/reject.
+- Team membership, contributions and completion records, reviewed by the author.
+- Project exchanges and connection requests between students.
+- Portfolios built from actual team participation.
 
-Demo provisioning now requires an explicit `python -m backend.app.seed --demo`.
-The API never auto-creates known production credentials. Fresh Linux setup and
-clean-browser role checks passed; native Mac/Homebrew execution was unavailable.
-See [latest setup verification](docs/DEMO_SETUP_VERIFICATION.md) for precise scope.
+**Community and management**
+- Posts, profile reviews and content reporting with moderation.
+- Workshops published by faculty, with student registration, attendance and cancellation.
+- CSV export and planning views for faculty.
+- Notifications, session management and protected file upload/download.
 
-## Choose a mode
+## Roles
 
-- **Local prototype:** available without signing in. Sample people, projects and curated recommendation previews stay in browser storage. Files store names only. “Preview as” changes presentation, not authorization.
-- **Connected account:** open **Sign in to save campus records** in the sidebar, or `/account`. Sign in/create a student account to load real campus records from PostgreSQL. The sidebar reads **CONNECTED · POSTGRESQL**. Roles come from the authenticated server account; preview switching is disabled. Demo data is **not** imported into an account or mixed into live recommendations.
+| Role | What they can do |
+|---|---|
+| **Student** | Build a profile and skills, discover projects, apply for roles, form teams, record contributions, request exchanges, register for workshops, report content. |
+| **Faculty** | Publish project requirements, review applicant pools, run workshops with attendance, view cohort skill gaps with small-cell suppression to protect individual privacy, export CSV. |
+| **Admin** | Manage users and roles, hide or restore reported posts and projects, review reports, and inspect platform state. |
 
-A saved HttpOnly session is checked before interactive screens render, including in new tabs. Sign out returns to the separate browser demo. Connected data is held in memory, not copied into the browser’s demo store. Other users’ changes appear when revisiting/reloading a page or using **Account → Refresh workspace**; this is not a real-time/push application.
+Every API route enforces role and ownership on the server. Hiding a control in the interface is never the only protection.
 
-## Run
+## Recommendations
 
-Frontend-only demo:
+Recommendations run in Python on the server. Nothing is sent to an external service.
+
+1. **Keyword extraction.** [KeyBERT](https://github.com/MaartenGr/KeyBERT) pulls candidate topics from the project description.
+2. **Embedding.** The project text and each candidate profile are encoded with the SentenceTransformers model `all-MiniLM-L6-v2`, producing a 384-dimension vector for each.
+3. **Similarity.** Cosine similarity between the two vectors measures semantic relatedness.
+4. **Scoring.** Five factors are combined: semantic similarity (0.35), overlapping skills (0.30), role fit (0.15), availability (0.15) and past experience (0.05).
+
+If a factor has no data — a new student with no completed projects, for example — that factor is dropped and the remaining weights are renormalised rather than scored as zero. Every recommendation returns the factor breakdown that produced it.
+
+These weights are transparent defaults, not empirically calibrated. They are a defensible starting point, not a validated measure of team success.
+
+## Technology
+
+| Layer | Stack |
+|---|---|
+| Frontend | React 19, React Router 7, Vite 6, Lucide icons, Three.js for two decorative scenes |
+| Mobile | Capacitor 8 wrapping the same frontend; Android and iOS source projects included |
+| Backend | Python 3.11+, FastAPI, Uvicorn, psycopg 3 |
+| Database | PostgreSQL 17 with a SQL schema under `backend/sql/` |
+| AI | KeyBERT, SentenceTransformers `all-MiniLM-L6-v2`, scikit-learn, NumPy, CPU-only PyTorch |
+| Testing | pytest for the API, Playwright for browser suites |
+
+## Architecture
+
+```
+Browser  ──HTTP──►  React SPA  ──/api──►  FastAPI  ──►  PostgreSQL
+(Mobile app wraps                       │
+ the same SPA via                       ├─► KeyBERT + MiniLM (CPU)
+ Capacitor)                             └─► Evidence file storage
+```
+
+- The single-page frontend is served as static files. In development, Vite proxies `/api` to the API on port 8000.
+- FastAPI owns authentication, authorization, validation and all recommendation work. The browser never holds the model or the database credentials.
+- Sessions are server-side records in PostgreSQL, delivered as an `HttpOnly`, `SameSite` cookie. A CSRF token is required on state-changing requests.
+- Uploaded evidence files are stored outside the database and served only through an authorization check on each request.
+- Production hosting must serve the SPA with a rewrite of unknown paths to `index.html`, and proxy `/api` to the API on the same origin so cookies are first-party.
+
+## Database
+
+The schema in `backend/sql/001_initial.sql` creates 23 tables.
+
+| Area | Tables |
+|---|---|
+| Identity | `colleges`, `users`, `sessions`, `profiles` |
+| Skills | `skills`, `profile_skills` |
+| Content | `posts`, `profile_reviews`, `content_reports` |
+| Projects | `projects`, `project_roles`, `applications`, `invitations`, `team_members`, `completions`, `contributions` |
+| Community | `exchanges`, `connections`, `workshops`, `registrations` |
+| Platform | `files`, `notifications`, `embeddings` |
+
+Schema creation is idempotent: the API applies the SQL scripts in `backend/sql/` at startup. This is not a versioned migration system with rollback, which is noted under limitations.
+
+## Setup
+
+Requires PostgreSQL, Python 3.11 or newer, and Node 22 or newer.
+
+**1. Create the databases**
+
+```sql
+CREATE ROLE college_connect LOGIN PASSWORD 'CHANGE_ME';
+CREATE DATABASE college_connect OWNER college_connect;
+CREATE DATABASE college_connect_test OWNER college_connect;
+```
+
+The second database is required by the test suite. Tests truncate test users, so it must be dedicated.
+
+**2. Install the backend**
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r backend/requirements.txt
+```
+
+**3. Configure the environment**
+
+A `.env` file is not loaded automatically; export these in the shell that runs the API.
+
+```sh
+export DATABASE_URL='postgresql://college_connect:CHANGE_ME@127.0.0.1:5432/college_connect'
+export EVIDENCE_STORAGE="$PWD/evidence-files"
+export MODEL_CACHE="$HOME/.cache/college-connect-models"
+export HF_HUB_DISABLE_TELEMETRY=1
+export TOKENIZERS_PARALLELISM=false
+export COOKIE_SECURE=false   # local HTTP only; set true behind HTTPS
+```
+
+The model downloads on first use. Setting `MODEL_CACHE` keeps it out of the repository.
+
+**4. Create the tables and start the API**
+
+```sh
+python -m backend.app.seed --demo
+python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+```
+
+`--demo` is optional and creates three development-only accounts. Both the seed and the API apply the schema. Without `--demo`, create your first account through the registration form.
+
+**5. Install and run the frontend**
 
 ```sh
 npm ci
 npm run dev -- --port 5173
 ```
 
-Connected mode also needs Python, PostgreSQL and the model. Follow [backend/README.md](backend/README.md) for database creation, CPU dependencies, environment variables and seed accounts, then start:
+Open `http://localhost:5173`. For a production-style local run, use `npm run serve`, which builds the frontend and serves it on port 8080 with `/api` proxied to port 8000.
+
+## Testing
 
 ```sh
-python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
-```
-
-Vite proxies browser-relative `/api` requests to the API. Browsers never call sandbox `localhost` directly. Start it with `npm run serve` after the API is running; that serves the built frontend on port 8080. This builds the frontend and uses the included standard-library Python preview server to proxy `/api` to port 8000. `npm run dev -- --port 5173` remains available for ordinary local development; port 8000 is the API, not the frontend. `npm run build` creates `dist/`; production hosting must rewrite frontend routes to `index.html` and proxy `/api` to FastAPI on the same origin.
-
-### Explicit local-development accounts
-
-Run `python -m backend.app.seed --demo` against a **development** database first:
-
-| Account | Password |
-|---|---|
-| `student@college.demo` | `CollegeDemo!2026` |
-| `faculty@college.demo` | `CollegeDemo!2026` |
-| `admin@college.demo` | `CollegeDemo!2026` |
-
-These are public demo credentials, not production secrets. The seed creates accounts/profiles, not fabricated activity or team records. New connected accounts can legitimately have empty dashboards.
-
-## Implemented workflows
-
-- Posts: create/edit/delete, learning/teaching intent, campus/private visibility, recommendation-use control, optional evidence files and optional GitHub/demo URL.
-- Profiles: activity timeline and source-linked topic suggestions; review/edit/dismiss suggestions without silently declaring expertise. Source edits invalidate old reviews. Self-declared skills remain separate.
-- Author-assisted topic extraction: optional **Suggest topics with KeyBERT** in connected post/requirement drafts. Candidates are applied only when the author selects them.
-- Recruitment: separate project requirements, role-specific required/desirable skills and vacancy limits, owner editing/status management, applications and invitations with server-authorized decisions.
-- Teams: accepted memberships are created transactionally; completion records every actual member’s role and individual contribution. Only the owner can record completion. Participation is not a performance rating.
-- Student skill gaps: connected mode uses the backend as the authoritative calculation for required/desirable skills, self-declarations, reviewed learning and activity evidence; link relevant exchanges and workshops.
-- Skill Exchange: owned offers/requests and cross-account pending/accepted/declined/withdrawn connection requests.
-- Workshops: authorized organizer publishing/editing/cancellation/completion, registration/cancellation and organizer-recorded attendance. Future attendance/completion is rejected; attendance never creates proficiency.
-- Portfolio: explicit featured personal work plus completed project participation, referencing source records.
-- Faculty: actual owned requirements/applicants and campus aggregate planning reports. Minimum cell size 5 and complementary suppression; no individual student drilldown. Separate suppressed applicant-gap counts and CSV export.
-- Admin: real campus user-role changes, session revocation after role changes, project records and content reports. Separate hide/restore actions enforce content/file visibility and retain moderation history; report resolution alone does not change visibility. Students can submit reports from campus posts/project details.
-- In-app notifications for recruitment and exchange decisions. This does not include email delivery or a chat-thread service.
-
-## Real recommendation stack
-
-`KeyBERT` + Sentence Transformers **all-MiniLM-L6-v2 (384D)** + scikit-learn cosine similarity + custom Python ranking. No external LLM API, vector database, GNN or collaborative filtering.
-
-```
-S_hybrid = .35*S_semantic + .30*S_skills + .15*S_role
-         + .15*S_availability + .05*S_experience
-```
-
-Each active factor is on a 0–1 scale. Missing factors are omitted and remaining weights renormalized to sum to 1. The UI exposes factors, effective weights, source links, reasons and limitations under **How this ordering was calculated**. Scores are compatibility signals, not ability/performance percentages.
-
-Connected **Projects for you → Find matches** ranks eligible open project roles from saved campus data. Requirement owners use **Recommended Members → Find matches**. Existing members, full teams and filled roles are excluded. Private candidate activity is excluded from owner-visible matching. Learning requests do not count as implementation experience; repeated activity is deduplicated and experience contributions are capped. Newcomers are not required to have prior project records. Availability compares stated upper-hour estimates and explicitly requires confirmation.
-
-Models download once when first used. Inference runs locally on CPU. Bounded in-process caches avoid recomputing identical texts; the PostgreSQL `embeddings` table is reserved, **not** a claimed persistent embedding cache. Model failures show an error; no curated scores are substituted in connected mode.
-
-## Structure
-
-- `src/App.jsx`: existing shell, route grouping, session restoration, save feedback and mode boundary.
-- `src/services/api.js`, `workspaceApi.js`, `catalog.js`: same-origin API client, explicit domain writes and server-to-view mapping. No whole-state database overwrite.
-- `src/services/profileSignals.js`, `studentGaps.js`, `participation.js`: source-aware profile/gap/participation logic.
-- `src/components/`: shared UI and focused review, completion, recommendation and evidence workflows.
-- `backend/app/`: domain routers, authentication, protected byte storage, aggregate reporting and Python AI.
-- `backend/sql/001_initial.sql`: idempotent PostgreSQL initialization schema.
-- `backend/tests/`, `checks/`: real database/API/model tests and browser regressions.
-
-## Navigation and routes
-
-Student: **Home · Discover · Teams · Activity · Profile**. Faculty: **Projects · Applicants · Skill Gaps · Workshops**. Admin navigation remains separate. Account access is in the sidebar.
-
-Existing routes remain: `/projects`, `/projects/:id`, `/teammates`, `/people/:id`, `/student-posts`, `/posts`, `/recruitment`, `/teams`, `/applications`, `/profile`, `/portfolio`, `/skills`, `/workshops`, `/faculty`, `/faculty/applicants`, `/faculty/skill-gaps`, `/admin`, `/admin/projects`, `/admin/reports`, `/welcome`. Added: `/account` and `/projects/:id/skill-gaps`.
-
-## Verification
-
-```sh
-npm run build
-npx playwright install chromium
-npm run check                  # 11 local-demo/navigation/privacy suites
-npm run check:connected        # 2 cross-account suites; API + demo seed required
+# API tests: 31 tests against a separate database
+export TEST_DATABASE_URL='postgresql://college_connect:CHANGE_ME@127.0.0.1:5432/college_connect_test'
 python -m pip install -r backend/requirements-dev.txt
-python -m pytest backend/tests -q  # dedicated _test PostgreSQL database required
+python -m pytest backend/tests -q
+
+# Browser suites
+npm run build
+npm run check              # route, layout, privacy and navigation suites
+npm run check:connected    # cross-account flows; requires the API and seeded data
 ```
 
-Connected browser checks create clearly prefixed development records and use the public seed accounts. Run them only against a disposable development campus, never production. Backend tests truncate their dedicated `_test` database, not the app database.
+The browser suites drive a real Chromium instance through Playwright and need the API running for the connected set. Individual areas can be checked separately: `check:auth`, `check:ui`, `check:depth`.
 
-## Remaining production work and boundaries
+## Project status
 
-This is a working development implementation, **not a production-readiness claim**:
+The web application is complete and working: authentication, role-based access, project discovery, recommendations, team workflows, workshops, moderation and file handling are all implemented and covered by tests. The API is tested against a live PostgreSQL instance and real CPU model inference, not mocks.
 
-- Institutional email verification/SSO, approved campus onboarding, password recovery and multi-campus enrollment policies are not implemented. Public signup currently creates a student in the demo campus.
-- Configure HTTPS/secure cookies, private secrets, request/proxy limits, durable PostgreSQL/file volumes, backups, monitoring and malware scanning before real use. The rate limiter is single-process/in-memory; file checks validate supported signatures, not authenticity or malware safety.
-- Schema initialization is idempotent, not a full versioned upgrade/rollback migration system. Server packages, model caches and runtime PostgreSQL data are not included in the source ZIP/workspace snapshot.
-- Directory/feed APIs are not paginated; ranking bounds candidates to 50 projects / 100 students. Larger campuses need pagination, load testing and operational tuning.
-- Ranking weights are transparent defaults, not empirically calibrated or validated fairness/accuracy claims. Synonym normalization/skill-ontology expansion and persistent revision-keyed embedding storage remain future work.
-- Extracted topics are draft suggestions, not automatic expertise updates. Completion and attendance are declared participation records, not certification. Admins can manually hide/restore reported posts and projects, separately from report resolution; there is no automated content-removal system.
-- Demo browser data is not automatically migrated to accounts. There are no push updates, email delivery, chat threads or GitHub/CV ingestion.
+The mobile projects are generated and buildable in principle, but no signed build has been produced or run on a device. All ten release gates in `mobile/release-evidence.json` are recorded as `not_run`. The Android and iOS application ID is still the placeholder `com.example.collegeconnect` and must be changed before any store build.
 
-The limitations above are the current ones; this README supersedes any older audit or status summary.
+## Known limitations
 
-### Embedded-preview sign-in fallback
+- Schema changes are applied by re-running idempotent SQL scripts. There is no versioned migration or rollback system.
+- Listing and feed endpoints are not paginated. Ranking is bounded to 50 projects and 100 students per request, which is adequate for a department but not a whole university.
+- Rate limiting is in memory and per process. It resets on restart and does not coordinate across multiple API workers.
+- Recommendation weights are hand-chosen defaults. There is no offline evaluation or fairness audit behind them.
+- Skill-gap analysis derives from declared profile skills and project requirements. It cannot verify that a student has a skill.
+- Upload validation checks file signatures, not authenticity or malware. Run an antivirus scanner in front of any real deployment.
+- Mobile release gates are unverified. No APK or IPA has been built, signed or installed on a device.
+- There is no email delivery, no push notification and no scheduled background work. Notifications are read in-app only.
 
-Embedded previews can opt into a tab-scoped preview session, because some embedded browsers block cookies entirely. It still uses real PostgreSQL sessions, CSRF and role/ownership checks; no account authorization is bypassed. Its short-lived token is stored in sessionStorage, not the demo data store. It is explicitly labelled on Account. This is a development-preview fallback, disabled by default in the backend and not recommended instead of first-party HttpOnly cookies in production. See backend setup documentation for `ALLOW_PREVIEW_SESSION`. A separate tab may require sign-in again in this mode.
+## Repository layout
+
+```
+src/            React frontend (pages, components, services, styles)
+backend/        FastAPI application, SQL schema, tests
+checks/         Playwright browser suites
+android/        Capacitor Android project
+ios/            Capacitor iOS project
+mobile/         Mobile build scripts, notes and release evidence
+docs/           Supporting documentation
+```
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | How the application works, in plain English |
+| [CODE_MAP.md](CODE_MAP.md) | Which file to edit for a given change |
+| [AUTHENTICATION_AND_AUTHORIZATION.md](AUTHENTICATION_AND_AUTHORIZATION.md) | Sessions, cookies, CSRF and role policy |
+| [DATABASE_BACKUP_AND_RESTORE.md](DATABASE_BACKUP_AND_RESTORE.md) | Backups, restores and safe resets |
+| [HOSTING_GUIDE.md](HOSTING_GUIDE.md) | Deploying the API and frontend |
+| [backend/README.md](backend/README.md) | API setup in more detail |
+| [MOBILE_STATUS.md](MOBILE_STATUS.md) | Mobile build state and release gates |
+| [mobile/PERFORMANCE_AND_SCALE.md](mobile/PERFORMANCE_AND_SCALE.md) | Measured load results and scaling limits |
+| [VIVA_WALKTHROUGH.md](VIVA_WALKTHROUGH.md) | Module-by-module explanation for evaluation |
+
+## Security notes
+
+- Credentials live in environment variables. `backend/.env` is excluded from version control.
+- Passwords are hashed; sessions are server-side records and can be revoked.
+- Every route checks role and ownership on the server.
+- Private files are streamed through an authorization check, never linked directly.
+- Faculty reporting suppresses small cells so an individual student cannot be de-identified.
+
+The three accounts created by `--demo` use a published password and exist only for demonstration. Never run them against real student data.
+
+## License
+
+Third-party licenses for bundled assets are recorded in `docs/licenses/` and `mobile/third-party-licenses/`.

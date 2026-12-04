@@ -1,4 +1,8 @@
 import { baseURL as testBase } from "./config.mjs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
 import { chromium } from "playwright";
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -6,7 +10,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 await page.goto(testBase);
 await page.screenshot({
-  path: "/home/user/checks/dashboard.png",
+  path: join(here, "dashboard.png"),
   fullPage: true,
 });
 for (const path of [
@@ -64,7 +68,7 @@ await page.getByRole("button", { name: "Save profile" }).click();
 await page.getByRole("heading", { name: "Alex Test" }).waitFor();
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(testBase);
-await page.screenshot({ path: "/home/user/checks/mobile.png", fullPage: true });
+await page.screenshot({ path: join(here, "mobile.png"), fullPage: true });
 await page.getByRole("button", { name: "Open navigation" }).click();
 await page
   .getByRole("combobox", { name: "Preview role" })

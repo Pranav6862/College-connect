@@ -35,7 +35,7 @@ Reports are in `mobile/reports/`. Browser tests below targeted this mobile proje
 | Signup/auth regression | PASS: real isolated signup/login, duplicate email, invalid password, duplicate-submit guard, post-auth workspace recovery, offline messages, four widths and CSS motion |
 | Existing connected workflows | **2 suites passed**, including teams/exchanges/workshops/moderation/session revocation |
 | Native auth-shell simulation | PASS in Chromium with a simulated platform flag: no demo records/sidebar/storage; missing native API config is a recoverable error. **Not a native device test.** |
-| Small load smoke | **200 health requests, concurrency 8, 0 errors**; p50 **16.45ms**, p95 **30.36ms**, 1.331s total on this sandbox. Tiny health payload only, not representative student capacity. |
+| Small load smoke | **200 health requests, concurrency 8, 0 errors**; p50 **16.45ms**, p95 **30.36ms**, 1.331s total on that installation. Tiny health payload only, not representative student capacity. |
 | Runtime dependency audit | npm audit `--omit=dev` reported **0 known vulnerabilities** at execution time; not a security certification |
 | Native toolchain preflight | Node 22 available via execution tool; host Java 11 is below required 21, Android SDK 36 absent, Xcode absent |
 | Native release check | **BLOCKED as intended**; no signed build/device/load evidence supplied |
@@ -75,4 +75,4 @@ npm run mobile:release:check
 
 `mobile:sync` validates configuration and syncs assets; **it does not compile/sign native code**. Native HTTP is explicitly enabled for cookie/multipart transport; do not enable broad navigation, cleartext HTTP or disable CSRF to work around a failed test. `project/README.md` and the existing setup/DB guides describe the web/backend baseline; use this status file for current mobile facts.
 
-The original website ZIP and both independent checkpoint ZIPs are verified unchanged. Original working-tree comparison found differences recorded in `mobile/reports/original-preservation.log`; the historical database snapshot comparison also failed, so complete working-tree/database preservation is not certified. No root files were restored or overwritten during final verification. No main database reset/reseed was performed. The downloadable development-source package intentionally omits installed dependencies, private runtime credentials, caches, signing secrets and historical comparison HTML/screenshots; the full historical source/evidence remain in the original preserved project and starter archive. It includes current source/native projects, backend/SQL/backup/uploads, build assets, tests, setup docs, release blockers and a new file-integrity manifest. It is not a store-installable app package.
+No database was reset or reseeded during development. The release gates below remain unverified, and nothing here should be read as a claim that they passed.

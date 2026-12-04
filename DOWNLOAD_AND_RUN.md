@@ -6,7 +6,7 @@
 
 The three documented logins were tested, not inferred from seed output. A clean **Linux** installation was exercised with a newly installed Python 3.11 virtual environment, fresh `npm ci`, a restored database owned by a newly created operator, local HttpOnly-cookie sessions, the backend and built frontend, and clean browser contexts for all roles. Fresh empty-database provisioning was tested too. Both Mac architecture dependency sets were resolved for macOS wheels, and equivalent CPU versions ran real MiniLM/KeyBERT on Linux.
 
-**A physical Mac/Homebrew/macOS browser was not available. Native Mac installation is not claimed as tested.** See `docs/DEMO_SETUP_VERIFICATION.md` for exact results and caveats. The Intel AI path uses an older Torch release because newer native Intel Mac wheels are unavailable; it is a legacy demonstration path, not a production-security recommendation.
+**A physical Mac/Homebrew/macOS browser was not available. Native Mac installation is not claimed as tested.** The Intel AI path uses an older Torch release because newer native Intel Mac wheels are unavailable; it is a legacy demonstration path, not a production-security recommendation.
 
 ## 1. Required software
 
@@ -246,7 +246,7 @@ npm run build
 
 The role-login check reads its password only from the test process environment, starts clean browser contexts and exercises real backend role/CSRF checks, reload and logout. The dedicated `_test` DB is truncated by pytest; it must not be your real campus DB. On Intel, keep the installed locked Torch/Transformers/NumPy constraints when adding test dependencies; do not use `--upgrade` indiscriminately.
 
-The older suites use Vite on 5173: `npm run check` and `npm run check:connected`. `npm run check:fixes` expects the explicitly enabled preview-header transport; ordinary local-cookie setup intentionally disables it. For the detailed actual results and exact scope, read `docs/DEMO_SETUP_VERIFICATION.md`.
+The older suites use Vite on 5173: `npm run check` and `npm run check:connected`. `npm run check:fixes` expects the explicitly enabled preview-header transport; ordinary local-cookie setup intentionally disables it. Re-run the suites to reproduce the results on your own instance.
 
 ## Troubleshooting
 
@@ -279,4 +279,4 @@ Open `/account` after reloading the built preview once. Both the API and Postgre
 
 Passwords require at least **12 characters**; the form now shows field-level guidance instead of relying only on browser validation. Duplicate emails should sign in, not create another account. After success, choose **Open workspace**. If the account was created but workspace loading failed, use **Retry loading workspace** rather than resubmitting signup.
 
-Use the running app on port 8080. For an embedded-cookie issue, open the preview in a new tab and read the displayed error. Do not disable CSRF or authentication to work around browser policy. See `docs/DEMO_SETUP_VERIFICATION.md` for verified scope and limitations.
+Use the running app on port 8080. For an embedded-cookie issue, open the preview in a new tab and read the displayed error. Do not disable CSRF or authentication to work around browser policy. See the limitations section of `README.md` for verified scope.

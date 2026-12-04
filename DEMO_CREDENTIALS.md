@@ -16,7 +16,7 @@ These are **reused, verified dedicated demo credentials**, not newly generated u
 
 Each role used a separate, initially empty browser context; no stored cookies or previous sessionStorage token was reused. A real password login succeeded, Account displayed the authenticated role, the logo opened the correct role-aware dashboard, and reload/logout worked. Direct backend tests confirmed student/faculty/admin access restrictions and CSRF enforcement. The same three accounts were created on an empty isolated DB and verified after a restored snapshot under a new DB owner.
 
-This was executed on Linux/Chromium. Native Mac/Homebrew/Safari execution was not available and is not claimed. See `docs/DEMO_SETUP_VERIFICATION.md` for the complete evidence and environment differences.
+These logins were executed on Linux with Chromium. Native Mac/Homebrew/Safari execution was not available and is not claimed.
 
 ## Using the accounts
 

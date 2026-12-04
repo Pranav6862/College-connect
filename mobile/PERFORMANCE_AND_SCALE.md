@@ -27,7 +27,7 @@ AI model and bounded embedding/keyword caches remain per-process server resource
 
 ## Measured smoke — deliberately limited
 
-`reports/load-smoke.json`: 200 read-only `/api/health` requests, 8 concurrent clients, 0 errors, p50 16.45ms / p95 30.36ms on the isolated sandbox installation. It uses a tiny health response. It proves that small smoke completed, **not** that thousands of students, authenticated feeds, file transfer or recommendations meet any target.
+`reports/load-smoke.json`: 200 read-only `/api/health` requests, 8 concurrent clients, 0 errors, p50 16.45ms / p95 30.36ms on an isolated test installation. It uses a tiny health response. It proves that small smoke completed, **not** that thousands of students, authenticated feeds, file transfer or recommendations meet any target.
 
 `mobile/scripts/load-smoke.py` is opt-in, GET-only, bounded to at most 500 requests / 32 concurrent clients, supports an externally supplied cookie and reports no private response bodies. Target only an authorized isolated/staging service. Do not run unapproved stress against a campus deployment. Extend a measured authenticated scenario mix and realistic data distribution in the next performance phase.
 
