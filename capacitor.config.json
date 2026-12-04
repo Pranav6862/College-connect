@@ -1,0 +1,11 @@
+{
+  "appId": "com.example.collegeconnect",
+  "appName": "College Connect",
+  "webDir": "dist",
+  "server": { "androidScheme": "https", "cleartext": false },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "Keyboard": { "resize": "native", "resizeOnFullScreen": true },
+    "StatusBar": { "overlaysWebView": false, "style": "DARK", "backgroundColor": "#f5f7ef" }
+  }
+}

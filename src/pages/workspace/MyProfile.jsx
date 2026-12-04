@@ -1,0 +1,166 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Pencil, ExternalLink, ArrowUpRight } from "lucide-react";
+import { ownParticipation } from "../../services/teamParticipation";
+import ProfileSuggestions from "../../components/ProfileSuggestions";
+import ActivityProfile from "../../components/ActivityProfile";
+import { Heading, Tags, Avatar } from "../../components/UI";
+
+export default function MyProfile({ data, update, notify }) {
+  const [editing, setEditing] = useState(false);
+  const [error, setError] = useState(""),
+    [saving, setSaving] = useState(false);
+  const p = data.profile;
+  return (
+    <>
+      <Heading title="My Profile">
+        <button className="secondary" onClick={() => setEditing(!editing)}>
+          <Pencil size={16} />
+          {editing ? "Cancel" : "Edit profile"}
+        </button>
+      </Heading>
+      <div className="profile-header panel">
+        <Avatar
+          name={p.name
+            .split(" ")
+            .map((x) => x[0])
+            .join("")}
+          color="sage"
+        />
+        <div>
+          <h1>{p.name}</h1>
+          <p>
+            {p.course} · {p.year}
+          </p>
+        </div>
+        <span className="state">Open to projects</span>
+      </div>
+      {editing ? (
+        <form
+          className="panel profile-form"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setSaving(true);
+            setError("");
+            try {
+              await update("profile", {
+                ...data.profile,
+                ...Object.fromEntries(new FormData(e.currentTarget)),
+              });
+              setEditing(false);
+              notify("Profile saved");
+            } catch (error) {
+              setError(error.message);
+            } finally {
+              setSaving(false);
+            }
+          }}
+        >
+          <div className="form-grid">
+            {[
+              ["name", "Full name"],
+              ["course", "Course"],
+              ["year", "Academic year"],
+              ["role", "Preferred role"],
+              ["skills", "Skills (comma separated)"],
+              ["interests", "Interests"],
+              ["availability", "Weekly availability"],
+              ["portfolio", "Portfolio URL"],
+            ].map(([key, label]) => (
+              <label key={key}>
+                {label}
+                <input
+                  name={key}
+                  defaultValue={p[key]}
+                  required={["name", "course", "year"].includes(key)}
+                  type={key === "portfolio" ? "url" : "text"}
+                />
+              </label>
+            ))}
+          </div>
+          <label>
+            About you
+            <textarea name="bio" defaultValue={p.bio} />
+          </label>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+          <button className="primary" disabled={saving}>
+            {saving ? "Saving…" : "Save profile"}
+          </button>
+        </form>
+      ) : (
+        <div className="detail-grid">
+          <section className="panel">
+            <h2>About</h2>
+            <p>{p.bio}</p>
+            <h2>Self-declared skills</h2>
+            <Tags items={p.skills.split(",").map((x) => x.trim())} />
+            <h2>Interests</h2>
+            <p>{p.interests}</p>
+            <h2>Preferred role</h2>
+            <p>{p.role}</p>
+            <h2>Availability</h2>
+            <p>{p.availability}</p>
+            {p.portfolio && (
+              <a
+                href={p.portfolio}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                Portfolio <ExternalLink size={15} />
+              </a>
+            )}
+          </section>
+          <section>
+            <div className="panel">
+              <h2>Recent work & activity</h2>
+              {data.posts.slice(0, 3).map((post) => (
+                <Link className="activity-link" to="/posts" key={post.id}>
+                  <span className="eyebrow">{post.category}</span>
+                  <h3>{post.title}</h3>
+                  <span className="muted">{post.date}</span>
+                </Link>
+              ))}
+              {!data.posts.length && (
+                <Link to="/posts">Add your first post</Link>
+              )}
+            </div>
+            <Link className="secondary" to="/portfolio">
+              View portfolio <ArrowUpRight size={15} />
+            </Link>
+          </section>
+        </div>
+      )}
+      {!editing && (
+        <>
+          <ProfileSuggestions data={data} update={update} notify={notify} />
+          <ActivityProfile posts={data.posts} own />
+          <section className="panel">
+            <h2>Recorded project participation</h2>
+            {data.teams
+              .filter((t) => t.status === "Completed")
+              .map((t) => {
+                const member = ownParticipation(t, data.profile);
+                return (
+                  <div className="activity-link" key={t.id}>
+                    <h3>{t.title}</h3>
+                    <p>
+                      {member?.role || t.role} ·{" "}
+                      {member?.contribution || "Contribution not recorded"}
+                    </p>
+                    <Link className="text-link" to="/teams?tab=completed">
+                      View participation record
+                    </Link>
+                  </div>
+                );
+              })}
+          </section>
+        </>
+      )}
+    </>
+  );
+}

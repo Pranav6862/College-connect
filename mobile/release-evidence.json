@@ -1,0 +1,42 @@
+{
+  "android_signed_release_build": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "android_low_memory_device": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "ios_signed_archive": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "iphone_device": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "native_session_csrf_restore_revoke_logout": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "native_protected_file_upload_download_share_denial": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "native_absolute_timeout_and_reconnect": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "privacy_accessibility_review": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "representative_scale_load_test": {
+    "status": "not_run",
+    "evidence": null
+  },
+  "production_backup_restore_drill": {
+    "status": "not_run",
+    "evidence": null
+  }
+}

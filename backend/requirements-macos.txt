@@ -1,0 +1,9 @@
+# Native Mac demonstration dependencies, Python 3.11.
+# CPU Torch index URLs are Linux-oriented; use normal PyPI on macOS.
+-r requirements.txt
+torch==2.11.0; sys_platform == "darwin" and platform_machine == "arm64"
+# Last available native Intel macOS Torch wheel; demo-only legacy path.
+torch==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+transformers==4.49.0
+numpy>=1.26.4,<2
+scikit-learn==1.6.1

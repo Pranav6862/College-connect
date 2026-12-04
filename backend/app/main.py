@@ -1,0 +1,77 @@
+"""
+Application entry point.
+
+Wires the FastAPI app together: the database schema migration on startup, the
+request body limit, security headers, error handling, and every domain router
+(auth, profiles, projects, learning, reports, AI, files, notifications).
+
+Read this file first to see which module owns which URL prefix. Business rules
+live in the routers themselves, not here.
+"""
+from contextlib import asynccontextmanager
+import logging
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from psycopg import IntegrityError, OperationalError
+from psycopg_pool import PoolTimeout, TooManyRequests
+from . import auth, profiles, projects, learning, files, reports, ai
+from .db import migrate, connection, close_pool
+
+
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        migrate()
+        yield
+    finally:
+        close_pool()
+
+
+app = FastAPI(title="College Connect API", version="0.1.0", lifespan=lifespan)
+for module in [auth, profiles, projects, learning, files, reports, ai]:
+    app.include_router(module.router)
+
+
+@app.get("/api/health")
+def health():
+    with connection() as db:
+        db.execute("SELECT 1")
+    return {
+        "status": "ok",
+        "database": "PostgreSQL",
+        "recommendations": "Python hybrid; all-MiniLM-L6-v2, 384 dimensions",
+        "authentication": "opaque HttpOnly sessions + CSRF",
+    }
+
+
+@app.exception_handler(IntegrityError)
+async def integrity(request, exc):
+    return JSONResponse(
+        status_code=409,
+        content={"detail": "Record conflicts with an existing record or relationship"},
+    )
+
+
+@app.exception_handler(PoolTimeout)
+@app.exception_handler(TooManyRequests)
+async def database_busy(request, exc):
+    return JSONResponse(status_code=503, content={"detail": "Server is busy. Please retry shortly."}, headers={"Retry-After": "5"})
+
+
+@app.exception_handler(OperationalError)
+async def database_unavailable(request, exc):
+    logging.error("Database operation failed: %s", type(exc).__name__)
+    return JSONResponse(
+        status_code=503, content={"detail": "Database temporarily unavailable"}
+    )
+
+
+@app.middleware("http")
+async def safety(request: Request, call_next):
+    length = request.headers.get("content-length")
+    if length and (not length.isdigit() or int(length) > 11 * 1024 * 1024):
+        return JSONResponse(status_code=413, content={"detail": "Request too large"})
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Cache-Control"] = "no-store"
+    return response

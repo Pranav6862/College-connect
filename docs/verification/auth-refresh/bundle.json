@@ -1,0 +1,32 @@
+{
+  "before": {
+    "College-Connect/dist/assets/collaborationScene-CF5mZTuP.js": {
+      "bytes": 544973,
+      "gzip_bytes": 135632
+    },
+    "College-Connect/dist/assets/index-CFCZhhO_.css": {
+      "bytes": 77207,
+      "gzip_bytes": 16424
+    },
+    "College-Connect/dist/assets/index-DiXlgjiq.js": {
+      "bytes": 430575,
+      "gzip_bytes": 126484
+    }
+  },
+  "after": {
+    "dist/assets/index-CuPfB_m2.js": {
+      "bytes": 442405,
+      "gzip_bytes": 129770
+    },
+    "dist/assets/collaborationScene-CF5mZTuP.js": {
+      "bytes": 544973,
+      "gzip_bytes": 135632
+    },
+    "dist/assets/index-CyT17YwA.css": {
+      "bytes": 87539,
+      "gzip_bytes": 18704
+    }
+  },
+  "compression": "Python gzip level 9, bytes; not network timing",
+  "account_scene": "CSS only; zero model/texture/WebGL assets or new dependencies"
+}

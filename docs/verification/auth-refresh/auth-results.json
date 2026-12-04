@@ -1,0 +1,12 @@
+{
+  "results": [
+    "Real signup creates a student account, loads workspace, survives reload and signs out; inline validation blocks invalid requests and password visibility works",
+    "Duplicate email / wrong password are explained; real sign-in recovers; visible loading and submission lock prevent duplicate login requests",
+    "Real signup + injected workspace 503: account creation is not repeated; retry loads the existing session with exactly one registration request",
+    "Offline health / retry / failed auth fetch show useful feedback and re-enable submission",
+    "Both modes fit 320/390/768/1440px, reduced motion disables animation, account page never downloads Three.js",
+    "CSS 3D entrance finishes (no infinite idle animation); fine-pointer parallax responds"
+  ],
+  "uncaughtErrors": [],
+  "note": "Real registration/login use an isolated restored PostgreSQL database; network/503/validation cases are explicit fault injections. Chromium only."
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "Read-only synthetic small smoke, not representative student load",
+  "requests": 200,
+  "concurrency": 8,
+  "endpoint": "/api/health",
+  "seconds": 1.331,
+  "p50_ms": 16.45,
+  "p95_ms": 30.36,
+  "errors": 0,
+  "max_response_bytes": 158
+}

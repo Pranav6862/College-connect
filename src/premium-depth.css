@@ -1,0 +1,429 @@
+/* Selective depth. The approved workspace.css remains the visual foundation. */
+.premium-landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 58px 0 64px;
+}
+.premium-landing-hero .landing-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.premium-landing-hero h1 {
+  font-size: clamp(36px, 3.65vw, 52px);
+  line-height: 1.13;
+  letter-spacing: -1.9px;
+}
+.premium-landing-hero .eyebrow {
+  color: #527044;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+.premium-landing-hero p {
+  max-width: 420px;
+  line-height: 1.75;
+  margin: 24px 0;
+}
+.collaboration-visual {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  isolation: isolate;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 48%, #e9efdb99, #f9faf200 68%);
+  touch-action: pan-y;
+  user-select: none;
+  overflow: hidden;
+  contain: layout paint;
+}
+.collaboration-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+}
+.collaboration-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.collaboration-visual[data-visual="webgl"] .collaboration-canvas {
+  opacity: 1;
+}
+.collaboration-visual[data-visual="webgl"] .collaboration-static {
+  visibility: hidden;
+}
+.visual-orbit {
+  position: absolute;
+  border: 1px solid #51753a12;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit-outer {
+  inset: 6% 3% 9%;
+  transform: rotate(-24deg) scaleY(0.87);
+}
+.orbit-inner {
+  inset: 15% 12% 20%;
+  transform: rotate(24deg) scaleY(0.9);
+}
+.visual-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 5%;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1.15px;
+  color: #79816e;
+}
+.collaboration-static {
+  position: absolute;
+  inset: 0;
+}
+.static-stack {
+  position: absolute;
+  width: 48%;
+  height: 43%;
+  left: 27%;
+  top: 27%;
+  transform: rotateX(48deg) rotateZ(-32deg);
+  transform-style: preserve-3d;
+}
+.static-stack > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 16px;
+  background: #abc293;
+  box-shadow:
+    0 8px 0 #92aa7d,
+    0 25px 32px #263b2720;
+}
+.static-stack > i:nth-child(2) {
+  inset: 9% 12%;
+  background: #dfe7d2;
+  transform: translateZ(20px) rotate(5deg);
+  box-shadow:
+    0 5px 0 #c9d5b8,
+    0 10px 16px #263b2715;
+}
+.static-stack > i:nth-child(3) {
+  inset: 5% 13% 12%;
+  background: #fcfcf5;
+  transform: translateZ(34px) rotate(-4deg);
+  box-shadow:
+    0 5px 0 #e4e8d8,
+    0 10px 12px #263b2712;
+  padding: 16%;
+}
+.static-stack b {
+  position: absolute;
+  width: 25%;
+  height: 24%;
+  left: 12%;
+  top: 15%;
+  border-radius: 5px;
+  background: #376548;
+}
+.static-stack em {
+  display: block;
+  height: 5%;
+  width: 70%;
+  position: absolute;
+  background: #d4dec7;
+  border-radius: 4px;
+  top: 54%;
+  left: 12%;
+}
+.static-stack em:nth-of-type(2) {
+  top: 66%;
+  width: 53%;
+}
+.static-stack em:nth-of-type(3) {
+  top: 23%;
+  width: 37%;
+  left: 46%;
+  background: #8ca777;
+}
+.static-stack i > span {
+  width: 18%;
+  height: 9%;
+  background: #acc395;
+  position: absolute;
+  border-radius: 3px;
+  bottom: 11%;
+  left: 12%;
+}
+.static-stack i > span:nth-of-type(2) {
+  left: 39%;
+}
+.static-stack i > span:nth-of-type(3) {
+  left: 66%;
+}
+.static-shadow {
+  position: absolute;
+  width: 60%;
+  height: 15%;
+  background: #536a3c1c;
+  filter: blur(15px);
+  left: 20%;
+  top: 66%;
+  border-radius: 50%;
+}
+.static-node {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    4px 12px 16px #193e3019,
+    inset -9px -10px 14px #1b392627,
+    inset 5px 5px 10px #ffffff38;
+  background: #426e4e;
+}
+.node-one {
+  top: 39%;
+  left: 12%;
+}
+.node-two {
+  top: 20%;
+  right: 20%;
+  background: #b0c79c;
+  width: 8%;
+}
+.node-three {
+  top: 63%;
+  right: 12%;
+  width: 7%;
+}
+.static-ring {
+  position: absolute;
+  width: 11%;
+  height: 12%;
+  border: 10px solid #436e49;
+  border-radius: 50%;
+  top: 16%;
+  left: 27%;
+  transform: rotate(-28deg) scaleX(0.8);
+  box-shadow:
+    3px 3px 0 #274b34,
+    5px 12px 15px #193e3012;
+}
+.static-cube {
+  position: absolute;
+  width: 8%;
+  height: 9%;
+  background: #eef2e4;
+  top: 65%;
+  left: 20%;
+  border-radius: 6px;
+  transform: rotate(-25deg) skew(8deg);
+  box-shadow:
+    5px 5px 0 #ccd7bb,
+    7px 15px 14px #193e3015;
+}
+
+/* A CSS-only relative of the landing sculpture; no canvas outside /welcome. */
+.depth-mark {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 65px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.depth-mark > i {
+  position: absolute;
+  display: block;
+  width: 47px;
+  height: 36px;
+  left: 16px;
+  top: 17px;
+  border-radius: 7px;
+  background: #aac399;
+  transform: rotate(-24deg) skew(12deg);
+  box-shadow:
+    0 4px 0 #91ad7e,
+    3px 10px 15px #193e3010;
+}
+.depth-mark > i:nth-child(2) {
+  top: 10px;
+  left: 20px;
+  width: 38px;
+  height: 31px;
+  background: #d8e3cb;
+  box-shadow: 0 3px 0 #c0d2af;
+}
+.depth-mark > i:nth-child(3) {
+  top: 5px;
+  left: 24px;
+  width: 36px;
+  height: 29px;
+  background: #fcfdf7;
+  box-shadow: 0 3px 0 #d7e1cd;
+  padding: 7px;
+}
+.depth-mark b {
+  display: block;
+  height: 2px;
+  background: #87a274;
+  width: 19px;
+  margin: 3px 0;
+  border-radius: 2px;
+}
+.depth-mark b:last-child {
+  width: 12px;
+  background: #b6c9a4;
+}
+.depth-mark em {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  right: 3px;
+  top: 15px;
+  border-radius: 50%;
+  background: #497349;
+  box-shadow:
+    inset 2px 2px 3px #ffffff33,
+    0 6px 8px #193e3018;
+}
+.workspace-v2 .dashboard-hero {
+  position: relative;
+}
+.dashboard-depth-mark {
+  position: absolute;
+  right: 150px;
+  top: 9px;
+  transform: scale(0.8);
+  transform-origin: top right;
+  opacity: 0.8;
+}
+.account-depth-mark {
+  margin: -13px 4px -8px 0;
+}
+.workspace-v2 .profile-header {
+  box-shadow:
+    0 3px 0 #e1e8da,
+    0 7px 0 -2px #f2f5ec;
+}
+.workspace-v2 .profile-header .avatar {
+  box-shadow: 3px 3px 0 #d9e5ce;
+}
+.workspace-v2 .profile-header + .detail-grid .tags span {
+  box-shadow: 0 2px 0 #dce6d3;
+}
+.workspace-v2 .member-recommendation {
+  border-left: 3px solid #98b383;
+  box-shadow: 3px 3px 0 #f0f4e9;
+}
+.compatibility-depth {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 14px 0 18px;
+}
+.compatibility-score {
+  padding: 10px 12px;
+  border: 1px solid #c8d9b9;
+  border-radius: 9px;
+  background: #eaf1e2;
+  color: #315d3d;
+  font-size: 21px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 0 #d6e2c9;
+}
+.compatibility-score small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #627454;
+}
+.compatibility-depth strong {
+  display: block;
+  font-size: 12px;
+  color: #385e3e;
+  font-weight: 600;
+}
+.compatibility-depth div > span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #737b6a;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .workspace-v2 .project-card,
+  .landing .project-card {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+  .workspace-v2 .project-card:hover,
+  .landing .project-card:hover {
+    transform: perspective(1100px) translateY(-4px) rotateX(0.65deg);
+    box-shadow:
+      0 9px 20px #193e3010,
+      0 3px 0 #dfe7d6;
+    border-color: #c0d0b4;
+  }
+  .workspace-v2 .project-card:focus-within,
+  .landing .project-card:focus-within {
+    box-shadow: 0 5px 12px #193e3010;
+    border-color: #a5bd94;
+  }
+}
+@media (max-width: 1000px) {
+  .premium-landing-hero {
+    gap: 0;
+    padding: 48px 0;
+  }
+  .premium-landing-hero h1 {
+    font-size: 39px;
+    letter-spacing: -1.4px;
+  }
+  .collaboration-visual {
+    height: 380px;
+  }
+  .dashboard-depth-mark {
+    right: 128px;
+    transform: scale(0.68);
+  }
+}
+@media (max-width: 700px) {
+  .premium-landing-hero {
+    grid-template-columns: 1fr;
+    padding: 48px 0 28px;
+    gap: 12px;
+  }
+  .premium-landing-hero h1 {
+    font-size: clamp(33px, 7.8vw, 46px);
+  }
+  .premium-landing-hero p {
+    margin: 20px 0;
+  }
+  .collaboration-visual {
+    height: 335px;
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+  .visual-caption {
+    bottom: 4%;
+    font-size: 9px;
+  }
+  .dashboard-depth-mark {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-v2 .project-card:hover,
+  .landing .project-card:hover {
+    transform: none;
+  }
+}
+
+/* Portfolio content stays real and flat; only its existing surface edge lifts. */
+.workspace-v2 .portfolio-card {
+  box-shadow: 0 3px 0 #e6ecde;
+}

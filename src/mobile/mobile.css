@@ -1,0 +1,47 @@
+/* Native-only ergonomics: ordinary web layout and approved colors are intact. */
+html.native-app {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+.native-app .app-shell {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.native-app .mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(66px + env(safe-area-inset-bottom, 0px));
+}
+.native-app #main-content {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+.native-keyboard .mobile-bottom-nav {
+  display: none;
+}
+@media (max-width: 700px) {
+  .native-app input,
+  .native-app select,
+  .native-app textarea {
+    font-size: 16px;
+  }
+  .native-app button,
+  .native-app .mobile-bottom-nav a {
+    min-height: 44px;
+  }
+}
+
+.native-signin {
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top, 0px))
+    max(18px, env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px))
+    max(18px, env(safe-area-inset-left, 0px));
+  background: #f5f7ef;
+}
+.native-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #193e30;
+  font-weight: 650;
+  max-width: 1080px;
+  margin: 0 auto 30px;
+}

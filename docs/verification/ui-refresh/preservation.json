@@ -1,0 +1,9 @@
+{
+  "non_session_tables_identical": 23,
+  "uploaded_files_identical": 3,
+  "schema_sql_unchanged": true,
+  "private_backup_unchanged": true,
+  "original_stylesheet_unchanged": true,
+  "dependency_lock_unchanged": true,
+  "checkpoint_1_unchanged": true
+}

@@ -1,0 +1,46 @@
+{
+  "name": "college-connect",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "check": "node checks/run.mjs",
+    "check:connected": "node checks/run.mjs --connected",
+    "serve": "npm run build && python3 scripts/serve-preview.py",
+    "check:fixes": "node checks/outstanding-fixes.mjs",
+    "check:ui": "node checks/project-discovery.mjs && node checks/ui-workspace.mjs",
+    "check:ui:connected": "node checks/ui-connected.mjs",
+    "check:depth": "node checks/premium-3d.mjs",
+    "check:depth:connected": "node checks/premium-3d-connected.mjs",
+    "check:auth": "node checks/auth-timeout.mjs && node checks/auth-access.mjs",
+    "mobile:check": "node mobile/scripts/check.mjs",
+    "mobile:sync": "node mobile/scripts/build-native.mjs",
+    "mobile:release:check": "node mobile/scripts/release-check.mjs",
+    "mobile:toolchain": "node mobile/scripts/toolchain-check.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/file-transfer": "2.0.6",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/keyboard": "8.0.6",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/status-bar": "8.0.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0",
+    "three": "0.187.0",
+    "vite": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "playwright": "^1.64.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "checkpoint_2_bundle": {
+    "dist/index.html": {
+      "bytes": 450,
+      "gzip_bytes": 290
+    },
+    "dist/assets/index-DsZVN-7L.css": {
+      "bytes": 70447,
+      "gzip_bytes": 14649
+    },
+    "dist/assets/index-fam_s7Xc.js": {
+      "bytes": 425610,
+      "gzip_bytes": 124919
+    }
+  },
+  "current_bundle": {
+    "dist/index.html": {
+      "bytes": 450,
+      "gzip_bytes": 288
+    },
+    "dist/assets/index-CFCZhhO_.css": {
+      "bytes": 77207,
+      "gzip_bytes": 16424
+    },
+    "dist/assets/collaborationScene-CF5mZTuP.js": {
+      "bytes": 544973,
+      "gzip_bytes": 135632
+    },
+    "dist/assets/index-DiXlgjiq.js": {
+      "bytes": 430575,
+      "gzip_bytes": 126484
+    }
+  },
+  "notes": [
+    "gzip sizes are measured compressed file sizes, not network transfer timings.",
+    "Three.js is a separate lazy chunk, only loaded on eligible visible landing pages.",
+    "The >500 kB raw lazy chunk warning is retained, not suppressed. No native GPU/FPS claim."
+  ]
+}
