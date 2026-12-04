@@ -142,7 +142,7 @@ DEMO_PASSWORD='CollegeDemo!2026' EXPECT_COOKIE_ONLY=true \
   BASE_URL=http://localhost:8080 node checks/demo-logins.mjs
 ```
 
-Use `EXPECT_COOKIE_ONLY=true` only with the ordinary local-cookie configuration, not Arena preview-header mode. Custom-reset demo passwords must be supplied accordingly.
+Use `EXPECT_COOKIE_ONLY=true` only with the ordinary local-cookie configuration, not preview-header mode. Custom-reset demo passwords must be supplied accordingly.
 
 Browser checks now default to the built preview on 8080. To test an optional Vite server on 5173, prefix the command with `BASE_URL=http://localhost:5173`. Use a separate test installation for connected suites: they create and modify demonstration records.
 
@@ -191,4 +191,4 @@ Build frontend updates on your Mac and upload only `dist/` as described in the h
 
 Never paste private environment files, cookies/session tokens, full DB dumps or private uploads into public bug reports.
 
-The example `8081` is not started automatically. It must be a separately configured frontend proxy pointing to an isolated API/database/upload directory. The ordinary app remains on 8080. See [UI_UX_CHANGE_REPORT.md](UI_UX_CHANGE_REPORT.md) for the exact tests executed in this update.
+The example `8081` is not started automatically. It must be a separately configured frontend proxy pointing to an isolated API/database/upload directory. The ordinary app remains on 8080. Run `npm run check` to exercise the browser suites.

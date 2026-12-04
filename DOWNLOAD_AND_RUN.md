@@ -204,7 +204,7 @@ This builds React and starts the included Python demonstration proxy on **8080**
 
 **http://localhost:8080/account**
 
-These `localhost` links work on the computer where you run the commands; they are not public websites. Inside Arena use **College Connect — fresh preview (8080)** instead of a raw sandbox URL.
+These `localhost` links work on the computer where you run the commands; they are not public websites. If you run the app on a remote machine, use its forwarded port 8080 address instead of a raw sandbox URL.
 
 For source development, an alternative frontend command is `npm run dev -- --port 5173`; use **http://localhost:5173/account** on your own Mac. Do not run both unless intentionally testing both. The Python preview server is for demonstrations, not production hosting/TLS. If changing preview ports, `PORT` and `API_PORT` configure that server; keep the API command's port consistent.
 
@@ -246,7 +246,7 @@ npm run build
 
 The role-login check reads its password only from the test process environment, starts clean browser contexts and exercises real backend role/CSRF checks, reload and logout. The dedicated `_test` DB is truncated by pytest; it must not be your real campus DB. On Intel, keep the installed locked Torch/Transformers/NumPy constraints when adding test dependencies; do not use `--upgrade` indiscriminately.
 
-The older suites use Vite on 5173: `npm run check` and `npm run check:connected`. `npm run check:fixes` expects the explicitly enabled Arena preview-header transport; ordinary Mac local-cookie setup intentionally disables it. For the detailed actual results and exact scope, read `docs/DEMO_SETUP_VERIFICATION.md`.
+The older suites use Vite on 5173: `npm run check` and `npm run check:connected`. `npm run check:fixes` expects the explicitly enabled preview-header transport; ordinary local-cookie setup intentionally disables it. For the detailed actual results and exact scope, read `docs/DEMO_SETUP_VERIFICATION.md`.
 
 ## Troubleshooting
 
@@ -279,4 +279,4 @@ Open `/account` after reloading the built preview once. Both the API and Postgre
 
 Passwords require at least **12 characters**; the form now shows field-level guidance instead of relying only on browser validation. Duplicate emails should sign in, not create another account. After success, choose **Open workspace**. If the account was created but workspace loading failed, use **Retry loading workspace** rather than resubmitting signup.
 
-In Arena, use the existing **8080 live preview**, not a downloaded screenshot comparison HTML file. For an embedded-cookie issue, open the live preview in a new tab and read the displayed error. Do not disable CSRF or authentication to work around browser policy. See `ACCOUNT_AUTH_REPORT.md` for actual verified scope and limitations.
+Use the running app on port 8080. For an embedded-cookie issue, open the preview in a new tab and read the displayed error. Do not disable CSRF or authentication to work around browser policy. See `docs/DEMO_SETUP_VERIFICATION.md` for verified scope and limitations.

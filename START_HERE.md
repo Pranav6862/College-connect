@@ -4,11 +4,11 @@ This folder contains **the whole application**, not just a website page.
 
 ## Sign-in / sign-up update
 
-Open **`/account`** in the 8080 preview (reload an already-open preview once). The updated form explains validation and server errors, shows progress, and includes a lightweight animated 3D card. See [actual screenshots](Account-Before-and-After.html) and [verified fixes](ACCOUNT_AUTH_REPORT.md).
+Open **`/account`** in the running app. The form explains validation and server errors, shows progress, and includes a lightweight animated 3D card.
 
 ## Selective premium depth
 
-The landing experience is at **`/welcome`** in the existing 8080 preview. The root dashboard, account forms and management screens remain primarily 2D. See [before/after screenshots](Premium-3D-Before-and-After.html) and [the measured change report](PREMIUM_3D_REPORT.md). Both saved checkpoints remain untouched.
+The landing experience is at **`/welcome`**. The root dashboard, account forms and management screens remain primarily 2D.
 
 ## Which document should I open?
 
@@ -23,7 +23,7 @@ The landing experience is at **`/welcome`** in the existing 8080 preview. The ro
 | Find tested student/faculty/admin logins | [DEMO_CREDENTIALS.md](DEMO_CREDENTIALS.md) |
 | Understand passwords, sessions and role permissions | [AUTHENTICATION_AND_AUTHORIZATION.md](AUTHENTICATION_AND_AUTHORIZATION.md) |
 | Restore/back up records and uploads, or reset safely | [DATABASE_BACKUP_AND_RESTORE.md](DATABASE_BACKUP_AND_RESTORE.md) |
-| See what was actually tested and what wasn't | [docs/DEMO_SETUP_VERIFICATION.md](docs/DEMO_SETUP_VERIFICATION.md), then [docs/FIXES_VERIFICATION.md](docs/FIXES_VERIFICATION.md) |
+| See what was actually tested and what wasn't | [docs/DEMO_SETUP_VERIFICATION.md](docs/DEMO_SETUP_VERIFICATION.md) |
 
 ## The shortest explanation
 
@@ -64,8 +64,8 @@ The ZIP contains a private database/upload snapshot. Keep it private. Installed 
 
 ## Current UI refinement
 
-Read [UI_UX_CHANGE_REPORT.md](UI_UX_CHANGE_REPORT.md) for the latest UI/workflow changes and executed checks. This ZIP is the experimental updated workspace, not a replacement for your saved Checkpoint 1. The original `src/styles.css` is unchanged; `src/workspace.css` is the refinement layer imported after it.
+`src/styles.css` holds the original green design tokens and is unchanged. `src/workspace.css` is the refinement layer imported after it; edit that file for shell, card and responsive appearance.
 
 ## Latest: a clearly different visual workspace
 
-Open [UI-Before-and-After.html](UI-Before-and-After.html) to compare actual screenshots, or [VISUAL_REDESIGN_REPORT.md](VISUAL_REDESIGN_REPORT.md) for the latest changes and tests. This is the current appearance; the earlier UI_UX_CHANGE_REPORT describes the prior subtle refinement.
+The workspace shell, cards and responsive layout come from `src/workspace.css`. This is the current appearance.

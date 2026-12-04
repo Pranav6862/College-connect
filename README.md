@@ -2,11 +2,7 @@
 
 # College Connect
 
-**Latest account update:** [before/after screenshots](Account-Before-and-After.html) · [auth fixes and executed tests](ACCOUNT_AUTH_REPORT.md). Reload the 8080 preview and open `/account` for the redesigned sign-in/sign-up page and lightweight 3D animation. Both saved checkpoints remain untouched.
-
-**Current premium-depth update:** [actual before/after screenshots](Premium-3D-Before-and-After.html) · [implementation, performance and verification](PREMIUM_3D_REPORT.md). Open `/welcome` in the 8080 preview for the main 3D experience; the normal dashboard stays primarily 2D. Checkpoints 1 and 2 are untouched.
-
-**Approved visual redesign (historical):** [actual before/after comparison](UI-Before-and-After.html) · [change report and executed checks](VISUAL_REDESIGN_REPORT.md). The current port 8080 preview uses the new forest-green workspace; Checkpoint 1 is untouched.
+/account hosts the sign-in and sign-up forms with inline validation, progress states and server error handling. /welcome carries the primary 3D landing experience; the workspace itself stays mostly flat and 2D so routine work stays fast.
 
 **New here? Open [START_HERE.md](START_HERE.md)** for the plain-English code, commands, editing and hosting guide index.
 
@@ -14,13 +10,12 @@ Responsive React campus collaboration app with a real FastAPI/PostgreSQL backend
 
 ## UI/UX workspace refinement (4 November 2026)
 
-The current package includes the refined green workspace UI and targeted workflow/performance fixes. Read [UI_UX_CHANGE_REPORT.md](UI_UX_CHANGE_REPORT.md) for actual verification results and limits. **Checkpoint 1 remains the unchanged pre-redesign rollback baseline.**
+The workspace uses a layered stylesheet: `src/styles.css` holds the original green design tokens, and `src/workspace.css` adds the refined shell, cards and responsive behaviour on top. Edit `workspace.css` for appearance changes and leave `styles.css` alone.
 
 ## Final audit fixes (4 November 2026)
 
-The six outstanding demonstration-audit findings have been addressed. See
-[fixes and actual verification results](docs/FIXES_VERIFICATION.md). The original
-[final audit](docs/FINAL_E2E_AUDIT.md) is retained as a historical baseline.
+The six demonstration-audit findings have been addressed. What was tested, and
+what was not, is recorded in [docs/DEMO_SETUP_VERIFICATION.md](docs/DEMO_SETUP_VERIFICATION.md).
 For downloading/restoring this workspace's database and uploads, see
 [download and restore instructions](DOWNLOAD_AND_RUN.md).
 
@@ -59,7 +54,7 @@ Connected mode also needs Python, PostgreSQL and the model. Follow [backend/READ
 python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Vite proxies browser-relative `/api` requests to the API. Browsers never call sandbox `localhost` directly. For the working Arena preview, use **College Connect — fresh preview (port 8080)**, not the old port-5173 preview. Start it with `npm run serve` after the API is running. This builds the frontend and uses the included standard-library Python preview server to proxy `/api` to port 8000. `npm run dev -- --port 5173` remains available for ordinary local development; port 8000 is the API, not the frontend. `npm run build` creates `dist/`; production hosting must rewrite frontend routes to `index.html` and proxy `/api` to FastAPI on the same origin.
+Vite proxies browser-relative `/api` requests to the API. Browsers never call sandbox `localhost` directly. Start it with `npm run serve` after the API is running; that serves the built frontend on port 8080. This builds the frontend and uses the included standard-library Python preview server to proxy `/api` to port 8000. `npm run dev -- --port 5173` remains available for ordinary local development; port 8000 is the API, not the frontend. `npm run build` creates `dist/`; production hosting must rewrite frontend routes to `index.html` and proxy `/api` to FastAPI on the same origin.
 
 ### Explicit local-development accounts
 
@@ -144,8 +139,8 @@ This is a working development implementation, **not a production-readiness claim
 - Extracted topics are draft suggestions, not automatic expertise updates. Completion and attendance are declared participation records, not certification. Admins can manually hide/restore reported posts and projects, separately from report resolution; there is no automated content-removal system.
 - Demo browser data is not automatically migrated to accounts. There are no push updates, email delivery, chat threads or GitHub/CV ingestion.
 
-The historical design audit remains in `docs/SYSTEM_DESIGN_AUDIT.md`; its old implementation-status table is superseded by this README and `docs/IMPLEMENTATION_STATUS.md`.
+The limitations above are the current ones; this README supersedes any older audit or status summary.
 
 ### Embedded-preview sign-in fallback
 
-The running Arena preview opts into a tab-scoped preview session because some embedded browsers block cookies entirely. It still uses real PostgreSQL sessions, CSRF and role/ownership checks; no account authorization is bypassed. Its short-lived token is stored in sessionStorage, not the demo data store. It is explicitly labelled on Account. This is a development-preview fallback, disabled by default in the backend and not recommended instead of first-party HttpOnly cookies in production. See backend setup documentation for `ALLOW_PREVIEW_SESSION`. A separate tab may require sign-in again in this mode.
+Embedded previews can opt into a tab-scoped preview session, because some embedded browsers block cookies entirely. It still uses real PostgreSQL sessions, CSRF and role/ownership checks; no account authorization is bypassed. Its short-lived token is stored in sessionStorage, not the demo data store. It is explicitly labelled on Account. This is a development-preview fallback, disabled by default in the backend and not recommended instead of first-party HttpOnly cookies in production. See backend setup documentation for `ALLOW_PREVIEW_SESSION`. A separate tab may require sign-in again in this mode.

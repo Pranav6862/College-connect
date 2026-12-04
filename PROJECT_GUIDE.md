@@ -133,7 +133,7 @@ The model's downloaded weights live under `MODEL_CACHE`, defaulting to a user-ho
 - **API terminal:** startup, request errors and backend exceptions.
 - **Database viewer:** pgAdmin/DBeaver or psql, connected with the DB role/password—not the demo login email. Prefer read-only queries while learning.
 - **Hosted service:** `journalctl -u college-connect -f`; Nginx logs show proxy/static/TLS issues. Hosting examples are in `HOSTING_GUIDE.md`.
-- **Tests and evidence:** `backend/tests/`, `checks/`, `docs/verification/`.
+- **Tests:** `backend/tests/` for the API and `checks/` for the browser suites.
 
 ## 8. Safe change routine
 

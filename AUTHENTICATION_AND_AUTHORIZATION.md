@@ -94,11 +94,11 @@ Resetting another user's password is a trusted-operator action after identity ve
 
 For the **three dedicated demo emails only**, `python -m backend.app.seed --demo --repair-demo-accounts` restores the known development passwords/roles/active status while preserving IDs/content. That is deliberately distinct from resetting the entire database. Do not run it against repurposed real accounts or a production installation.
 
-## 8. Arena embedded preview mode — not the default Mac setup
+## 8. Embedded-preview mode — not the default setup
 
-Some cross-site Arena iframes need secure `SameSite=None; Partitioned` cookies. An explicit `ALLOW_PREVIEW_SESSION=true` can also enable the same opaque server session as a JavaScript-readable eight-hour token in tab-scoped `sessionStorage`, sent as `X-CC-Preview-Session`. CSRF and all server authorization checks still apply, but JS-readable tokens have different XSS exposure from HttpOnly cookies.
+A cross-site iframe may need secure `SameSite=None; Partitioned` cookies. An explicit `ALLOW_PREVIEW_SESSION=true` can also enable the same opaque server session as a JavaScript-readable eight-hour token in tab-scoped `sessionStorage`, sent as `X-CC-Preview-Session`. CSRF and all server authorization checks still apply, but JS-readable tokens have different XSS exposure from HttpOnly cookies.
 
-**Keep `ALLOW_PREVIEW_SESSION=false` for normal Mac local/first-party production use.** Do not copy Arena cookie flags onto plain local HTTP: Secure/None cookies can be rejected or not sent. The download's Mac guide uses ordinary HttpOnly-cookie sessions and the clean-install browser verification explicitly checked that no preview token was stored.
+**Keep `ALLOW_PREVIEW_SESSION=false` for normal Mac local/first-party production use.** Do not copy embedded-preview cookie flags onto plain local HTTP: Secure/None cookies can be rejected or not sent. The download's Mac guide uses ordinary HttpOnly-cookie sessions and the clean-install browser verification explicitly checked that no preview token was stored.
 
 ## 9. Production/security limitations
 

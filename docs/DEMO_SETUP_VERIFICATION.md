@@ -47,7 +47,7 @@ These are existing development passwords verified by real sign-ins, not newly in
 | Final ZIP extraction/restore | The actual ZIP was extracted and its full SHA-256 manifest checked; its included dump was restored into a new DB. All three real demo logins/backend roles and all uploaded byte hashes passed under Python 3.11, with no saved sessions. |
 | Frontend secrets/design | Every existing React source file matched the previously delivered ZIP byte-for-byte. No demo password literal was present in `src/` or built assets. |
 
-Nonsecret logs are under `docs/verification/demo-setup/`. Old audit/fix logs remain historical evidence, not claims of additional tests rerun in this setup task.
+Re-run the suites with `npm run check` and `npm run check:connected` to reproduce this scope on your own instance.
 
 ## What was NOT tested
 

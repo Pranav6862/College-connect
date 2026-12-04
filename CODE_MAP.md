@@ -126,11 +126,11 @@ For exact commands see `COMMANDS_CHEATSHEET.md`. Tests create/modify data, so us
 - `src/services/projectSearch.js`: pure project filtering and deterministic ordering; unit checks in `checks/project-discovery.mjs`.
 - `backend/tests/test_project_catalog.py`: actual role occupancy and batched catalog-query regression checks. No migration/schema changes were needed.
 
-See [UI_UX_CHANGE_REPORT.md](UI_UX_CHANGE_REPORT.md) and [the detailed file inventory](docs/UI_UX_MODIFIED_FILES.md).
+The unit checks for this area live in `checks/`.
 
 ### Dashboard composition in the latest redesign
 
-`src/components/DashboardHero.jsx` owns the welcome/search area and direct workflow shortcuts. `src/pages/Dashboard.jsx` still owns its data-driven team/recommendation/activity sections. `src/workspace.css` is now the visibly distinct forest-green workspace layer; edit this file for the current shell/cards/responsive appearance. No extra style library or third stylesheet was added. See [VISUAL_REDESIGN_REPORT.md](VISUAL_REDESIGN_REPORT.md).
+`src/components/DashboardHero.jsx` owns the welcome/search area and direct workflow shortcuts. `src/pages/Dashboard.jsx` still owns its data-driven team/recommendation/activity sections. `src/workspace.css` is the visibly distinct forest-green workspace layer; edit this file for the current shell/cards/responsive appearance. No extra style library or third stylesheet was added.
 
 
 ## Selective premium depth (5 November 2026)
@@ -145,7 +145,7 @@ The approved green workspace remains in `workspace.css`. Additive depth styles l
 - Lightweight account/dashboard mark: `DepthMark.jsx` (CSS only).
 - Real compatibility badge: `MatchExplanation` in `src/components/LiveRecommendations.jsx`; use the existing returned score, never invented percentages.
 - Checks: `npm run check:depth`; real score comparison: `check:depth:connected` with private test credentials and a restored isolated demo instance.
-- Actual before/after and measured results: `Premium-3D-Before-and-After.html` / `PREMIUM_3D_REPORT.md`.
+- Measure the current result with `npm run check:depth` before and after a change.
 
 Do not import Three.js into forms, dashboard, shared UI or the application entry point. Keep geometry decorative, and preserve reduced-motion/Save-Data/low-memory/static fallback and all resource cleanup.
 
@@ -159,6 +159,6 @@ Do not import Three.js into forms, dashboard, shared UI or the application entry
 - Account-scoped styling/motion/responsiveness: `src/account.css`.
 - Full-response timeout and transport errors: `src/services/api.js`; preserve cookies, CSRF and opt-in preview sessions.
 - Focused tests: `checks/auth-timeout.mjs` and `checks/auth-access.mjs` (isolated database required for signup).
-- Actual report/comparison: `ACCOUNT_AUTH_REPORT.md` and `Account-Before-and-After.html`.
+- Run `npm run check:auth` to exercise both suites.
 
 No backend auth API or role policy changed. Do not duplicate registration when only workspace loading failed.
