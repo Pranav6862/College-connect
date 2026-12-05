@@ -17,7 +17,8 @@
     "mobile:check": "node mobile/scripts/check.mjs",
     "mobile:sync": "node mobile/scripts/build-native.mjs",
     "mobile:release:check": "node mobile/scripts/release-check.mjs",
-    "mobile:toolchain": "node mobile/scripts/toolchain-check.mjs"
+    "mobile:toolchain": "node mobile/scripts/toolchain-check.mjs",
+    "check:a11y": "node checks/accessibility.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",
@@ -38,6 +39,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.2",
+    "axe-playwright": "^2.2.2",
     "playwright": "^1.64.1"
   },
   "engines": {

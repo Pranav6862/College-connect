@@ -390,7 +390,7 @@ a.primary:hover {
   justify-content: center;
   background: #ecefe7;
   border: 1px solid #e4e8dd;
-  color: #64715e;
+  color: #616e5b;
   border-radius: 50%;
   font-size: 12px;
   font-weight: 600;
@@ -403,19 +403,19 @@ a.primary:hover {
 }
 .sage {
   background: #e8eee0 !important;
-  color: #657a44 !important;
+  color: #5c6f3d !important;
 }
 .lavender {
   background: #ece8f7 !important;
-  color: #81709b !important;
+  color: #6f5f89 !important;
 }
 .peach {
   background: #f7eae0 !important;
-  color: #a77c5a !important;
+  color: #876142 !important;
 }
 .blue {
   background: #e6edf2 !important;
-  color: #647d93 !important;
+  color: #54697d !important;
 }
 .app-body {
   margin-left: 239px;
@@ -434,7 +434,7 @@ a.primary:hover {
   display: flex;
   gap: 14px;
   font-size: 11px;
-  color: #90958d;
+  color: #6f746c;
 }
 .breadcrumb strong {
   font-weight: 500;
@@ -607,7 +607,7 @@ main {
   align-items: center;
   gap: 7px;
   font-size: 10px;
-  color: #8b9480;
+  color: #6d765f;
   margin: -6px 0 18px;
 }
 .recommend-note > svg {
@@ -616,7 +616,7 @@ main {
 .recommend-note a {
   margin-left: auto;
   font-size: 9px;
-  color: #82916f;
+  color: #677358;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -674,7 +674,7 @@ main {
 .eyebrow {
   font-size: 9px;
   letter-spacing: 0.3px;
-  color: #8b9480;
+  color: #6d765f;
   margin-bottom: 8px;
   display: block;
 }
@@ -815,7 +815,7 @@ main {
 }
 .mini-skill {
   font-size: 8px;
-  color: #929a88;
+  color: #6e7663;
   margin-top: 11px;
 }
 .person-mini .person-link {
@@ -901,7 +901,7 @@ main {
   gap: 7px;
   font-size: 8px;
   letter-spacing: 0.6px;
-  color: #b09c6b;
+  color: #8a7845;
   margin-bottom: 13px;
 }
 .tiny-icon {
@@ -1051,7 +1051,7 @@ main {
   font-size: 7px;
   letter-spacing: 0.8px;
   margin-bottom: 5px;
-  color: #9aa58b;
+  color: #707865;
 }
 .workshop-info h3 {
   font-size: 11px;
@@ -2633,7 +2633,7 @@ td select {
   padding: 15px 17px;
   border-radius: 7px;
   margin-bottom: 22px;
-  color: #5f7650;
+  color: #5c724e;
   font-size: 12px;
 }
 .post-profile-notice > span {
@@ -2848,7 +2848,7 @@ td select {
 }
 .timeline-skills {
   font-size: 11px;
-  color: #6d7f60;
+  color: #68795b;
 }
 .timeline-marker {
   width: 7px;

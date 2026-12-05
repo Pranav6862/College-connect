@@ -80,7 +80,10 @@ export default function WorkspaceTopbar({
           saving={saving}
           dismissKey={dismissKey}
         />
-        <Link to="/profile" aria-label="My profile">
+        <Link
+          to="/profile"
+          aria-label={`My profile — ${initials(data.profile.name)}`}
+        >
           <Avatar name={initials(data.profile.name)} small />
         </Link>
       </div>

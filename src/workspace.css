@@ -392,7 +392,7 @@ main {
   color: #6f8b4a;
 }
 .dashboard-subtitle {
-  color: #5f7453;
+  color: #4f6245;
   font-size: 14px;
   margin: 10px 0 0;
   line-height: 1.6;
@@ -490,7 +490,7 @@ main {
 }
 .workspace-shortcuts small {
   display: block;
-  color: #6c7c61;
+  color: #6a7a5f;
   font-size: 10px;
   margin-top: 5px;
   line-height: 1.5;
@@ -537,7 +537,7 @@ main {
   color: #61735a;
 }
 .workspace div > span {
-  color: #667b5b;
+  color: #5d7053;
   font-size: 10px;
 }
 .count {
@@ -546,7 +546,7 @@ main {
   font-size: 10px;
 }
 .recommend-note {
-  color: #607b4e;
+  color: #5c764b;
   font-size: 11px;
   margin-bottom: 16px;
 }
@@ -764,7 +764,7 @@ main {
 .results-line {
   margin: 22px 0 18px;
   font-size: 12px;
-  color: #667b5b;
+  color: #5d7053;
 }
 .results-line strong {
   color: #344e33;
@@ -812,11 +812,11 @@ main {
 }
 .attention-type {
   font-size: 9px;
-  color: #8a7542;
+  color: #836f3f;
 }
 .tiny-icon {
   background: #eee6ce;
-  color: #8a7542;
+  color: #836f3f;
 }
 .attention-item > strong {
   font-size: 15px;
@@ -849,7 +849,7 @@ main {
   font-size: 12px;
 }
 .application-note div span {
-  color: #7d755e;
+  color: #79715b;
   font-size: 10px;
 }
 .attention-clear {
@@ -882,7 +882,7 @@ main {
 .workshop-date {
   background: #eef3e4;
   border: 0;
-  color: #708b4f;
+  color: #5d7342;
 }
 .dashboard-post-list {
   background: #fff;
@@ -928,7 +928,7 @@ main {
 .mini-skill {
   font-size: 10px;
   margin-top: 5px;
-  color: #718160;
+  color: #6a795a;
 }
 .person-mini .person-link {
   margin-top: 9px;
@@ -966,7 +966,7 @@ main {
 }
 .profile-header p {
   font-size: 13px;
-  color: #5d7451;
+  color: #586e4d;
 }
 .profile-header .state {
   background: #f4f8eb;
@@ -1130,7 +1130,7 @@ td select {
 }
 .page-footer {
   margin-top: 27px;
-  color: #697f5b;
+  color: #617554;
   font-size: 10px;
 }
 @media (min-width: 701px) {
