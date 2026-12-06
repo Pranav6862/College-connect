@@ -33,10 +33,21 @@ function validate(fields, register) {
  * to sign up again, or they would create a duplicate account.
  */
 function explainFailure(error, { register, sessionCreated }) {
-  if (sessionCreated) {
-    const done = register ? "Your account was created" : "You are signed in";
-    return `${done}, but your workspace could not load. ${error.message} Use “Retry loading workspace” below; do not create another account.`;
-  }
+  const stage = error.stage || (sessionCreated ? "workspace" : "account");
+
+  // The account exists but the browser kept no session. Signing in again is the
+  // right next step; creating another account would only make a duplicate.
+  if (stage === "session")
+    return `${register ? "Your account was created" : "You signed in"}, but the browser did not keep the session. ${error.message}${
+      register ? " Do not create another account." : ""
+    }`;
+
+  // Account created (or signed in) and the session is fine; only the data load
+  // failed. Say so, and point at the retry rather than at signing up again.
+  if (stage === "workspace")
+    return `${register ? "Your account was created" : "You are signed in"}, but your workspace could not load. ${error.message} Use “Retry loading workspace” below; do not create another account.`;
+
+  // Account creation itself was refused.
   if (error.message === "Email is already registered")
     return "This email already has an account. Choose “I have an account” below to sign in.";
   return error.message;
@@ -152,6 +163,9 @@ export default function useAccountAccess({
       setFields((current) => ({ ...current, password: "" }));
       await loadWorkspace(session);
     } catch (err) {
+      // No session object means the request itself failed: account stage.
+      if (!session && !err.stage)
+        err = new api.AccessError("account", err.message);
       setError(explainFailure(err, { register, sessionCreated: Boolean(session) }));
     } finally {
       lock.current = false;
@@ -168,8 +182,12 @@ export default function useAccountAccess({
     try {
       await loadWorkspace(authenticated);
     } catch (err) {
+      // Never claim the session was saved: a "session" stage failure means it
+      // was not, and saying otherwise sends the user round the same loop.
       setError(
-        `Your session is saved in this tab, but your workspace could not load. ${err.message} If the session expired, reload this page and sign in again.`,
+        err.stage === "session"
+          ? `You are still not signed in on this browser. ${err.message}`
+          : `You are signed in, but your workspace could not load. ${err.message} If the session expired, reload this page and sign in again.`,
       );
     } finally {
       lock.current = false;

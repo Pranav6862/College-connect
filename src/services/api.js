@@ -24,6 +24,38 @@ const AI_TIMEOUT_MS = 180000;
 let csrf = "";
 
 /**
+ * A message from the server explaining that the browser will refuse the
+ * session cookie (for example a Secure cookie sent over http). Set by the
+ * sign-in response, cleared on sign-out, so the UI can tell the user what
+ * actually happened instead of guessing.
+ */
+let sessionWarning = "";
+
+export function getSessionWarning() {
+  return sessionWarning;
+}
+
+/**
+ * A failure at one specific stage of signing in.
+ *
+ * Sign-in has three stages that fail for completely different reasons, and the
+ * user needs to know which one broke:
+ *   "account"   the server refused to create the account (email taken, weak
+ *               password, server error) — retrying may be pointless
+ *   "session"   the account exists but no usable session came back, so every
+ *               later request will be unauthorised — retrying sign-in is right
+ *   "workspace" signed in fine, but loading the campus data failed — the
+ *               account and session are good, only the load needs retrying
+ */
+export class AccessError extends Error {
+  constructor(stage, message) {
+    super(message);
+    this.name = "AccessError";
+    this.stage = stage;
+  }
+}
+
+/**
  * Some sandboxed previews block cookies. In that mode the server returns a
  * session token that the client repeats in a header instead. Native builds never
  * use this path.
@@ -40,6 +72,15 @@ function authHeaders() {
 function clearSession() {
   sessionStorage.removeItem(PREVIEW_KEY);
   csrf = "";
+}
+
+/**
+ * Signing out is the only thing that discards the warning. It is deliberately
+ * NOT cleared on a 401: that 401 is usually the very symptom the warning
+ * explains, so wiping it there would throw away the diagnosis.
+ */
+function forgetSessionWarning() {
+  sessionWarning = "";
 }
 
 /** AI calls are genuinely slower than a normal save, so they get more time. */
@@ -124,11 +165,16 @@ export async function request(path, { method = "GET", body } = {}) {
     );
 
   if (payload.csrf) csrf = payload.csrf;
+  // A sign-in response always states the position, including "" when the cookie
+  // is fine, so a successful sign-in clears any earlier warning.
+  if (path.startsWith("/auth/register") || path.startsWith("/auth/login"))
+    sessionWarning = payload.session_warning || "";
   if (!isNative() && payload.preview_session)
     sessionStorage.setItem(PREVIEW_KEY, payload.preview_session);
 
   if (path === "/auth/logout") {
     clearSession();
+    forgetSessionWarning();
     if (isNative()) {
       const { purgeEvidenceCache } = await import("../mobile/files.js");
       await purgeEvidenceCache().catch(() =>

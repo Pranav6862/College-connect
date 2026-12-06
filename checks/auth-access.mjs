@@ -207,7 +207,7 @@ try {
     .getByRole("button", { name: "Retry connection", exact: true })
     .click();
   await offline.page
-    .getByText("Campus server connected", { exact: true })
+    .getByText("Campus server reachable", { exact: true })
     .waitFor();
   await offline.page.route("**/api/auth/login", (route) => route.abort());
   await credentials(offline.page);

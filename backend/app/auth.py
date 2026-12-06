@@ -15,6 +15,7 @@ import hashlib, hmac, secrets, os, re
 from .rate_limit import check, address
 from fastapi import APIRouter, HTTPException, Request, Response, Depends
 from pydantic import BaseModel, Field, field_validator, ConfigDict
+from .cookies import cookie_options, partition_session_cookie, session_cookie_problem
 from .db import connection
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
@@ -95,45 +96,7 @@ def public(current):
     return {k: current[k] for k in ["id", "name", "email", "role", "college_id"]}
 
 
-def cookie_options():
-    # Embedded HTTPS previews need a partitioned cross-site cookie (CHIPS).
-    # Keep ordinary local/first-party deployments on SameSite=Lax by default.
-    partitioned = os.getenv("COOKIE_PARTITIONED", "false").lower() == "true"
-    same_site = os.getenv("COOKIE_SAMESITE", "lax").lower()
-    if same_site not in ("lax", "strict", "none"):
-        raise RuntimeError("Invalid COOKIE_SAMESITE")
-    if partitioned:
-        same_site = "none"
-    secure = (
-        os.getenv("COOKIE_SECURE", "false").lower() == "true" or same_site == "none"
-    )
-    return dict(
-        httponly=True,
-        secure=secure,
-        samesite=same_site,
-        path="/",
-    )
-
-
-def partition_session_cookie(response):
-    # Emit the standard CHIPS attribute without requiring Python 3.14's
-    # SimpleCookie support. Starlette still handles all escaping/other flags.
-    if os.getenv("COOKIE_PARTITIONED", "false").lower() == "true":
-        response.raw_headers[:] = [
-            (
-                name,
-                (
-                    value + b"; Partitioned"
-                    if name.lower() == b"set-cookie"
-                    and value.startswith(b"cc_session=")
-                    else value
-                ),
-            )
-            for name, value in response.raw_headers
-        ]
-
-
-def session(current, response):
+def session(current, request, response):
     token = secrets.token_urlsafe(32)
     csrf = digest("csrf:" + token)
     with connection() as db:
@@ -151,14 +114,20 @@ def session(current, response):
                 ),
             ),
         )
+    options = cookie_options(request)
     response.set_cookie(
         "cc_session",
         token,
         max_age=28800 if preview_sessions_enabled() else 604800,
-        **cookie_options(),
+        **options,
     )
     partition_session_cookie(response)
     result = {"user": public(current), "csrf": csrf}
+    # Tell the browser up front when its own cookie rules will drop this. The
+    # alternative is a 201 followed by an unexplained 401.
+    warning = session_cookie_problem(request, options["secure"])
+    if warning:
+        result["session_warning"] = warning
     if preview_sessions_enabled():
         result["preview_session"] = token
     return result
@@ -181,7 +150,7 @@ def register(body: Signup, response: Response, request: Request):
             (college, email, body.name.strip(), password_hash(body.password)),
         ).fetchone()
         db.execute("INSERT INTO profiles(user_id) VALUES(%s)", (current["id"],))
-    return session(current, response)
+    return session(current, request, response)
 
 
 @router.post("/login")
@@ -194,7 +163,7 @@ def login(body: Credentials, response: Response, request: Request):
         ).fetchone()
     if not current or not verify(body.password, current["password_hash"]):
         raise HTTPException(401, "Invalid email or password")
-    return session(current, response)
+    return session(current, request, response)
 
 
 @router.get("/session")
@@ -218,6 +187,6 @@ def logout(request: Request, response: Response, current=Depends(user)):
             "DELETE FROM sessions WHERE token_hash=%s",
             (digest(session_token(request)),),
         )
-    response.delete_cookie("cc_session", **cookie_options())
+    response.delete_cookie("cc_session", **cookie_options(request))
     partition_session_cookie(response)
     return {"ok": True}

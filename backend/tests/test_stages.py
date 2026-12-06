@@ -14,9 +14,13 @@ The GitHub tests never touch the network: the parser and the skill mapping are
 pure functions, and the endpoint tests only exercise validation and cache lookup.
 """
 
+import os
+
 import pytest
+from fastapi.testclient import TestClient
 
 from backend.app import github, recommendations
+from backend.app.main import app
 
 
 def make_project(client, **over):
@@ -535,3 +539,147 @@ def test_unavailable_student_keeps_a_reachable_profile(account):
     listing = client.get("/api/students").json()
     row = next(person for person in listing if person["id"] == uid)
     assert row["details"]["open_to_projects"] is False
+
+
+# ---------------------------------------------------------------------------
+# Session cookie flags: http, LAN http, and https
+# ---------------------------------------------------------------------------
+
+
+def _options(scheme, forwarded=None, **env):
+    """cookie_options() for a fake request, with a controlled environment."""
+    from starlette.requests import Request
+
+    from backend.app.cookies import cookie_options
+
+    headers = []
+    if forwarded:
+        headers.append((b"x-forwarded-proto", forwarded.encode()))
+    scope = {
+        "type": "http",
+        "scheme": scheme,
+        "method": "GET",
+        "path": "/",
+        "headers": headers,
+        "server": ("testserver", 80),
+        "client": ("127.0.0.1", 1234),
+        "query_string": b"",
+    }
+    saved = {key: os.environ.get(key) for key in env}
+    try:
+        for key, value in env.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+        return cookie_options(Request(scope))
+    finally:
+        for key, value in saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+def test_http_cookies_are_not_secure():
+    """A Secure cookie over http is discarded by every browser that is not localhost."""
+    options = _options("http", COOKIE_SECURE=None)
+    assert options["secure"] is False
+    assert options["samesite"] == "lax"
+    assert options["httponly"] is True
+
+
+def test_https_cookies_are_secure_without_being_configured():
+    """HTTPS must get Secure automatically; nobody should have to remember."""
+    options = _options("https", COOKIE_SECURE=None)
+    assert options["secure"] is True
+    assert options["samesite"] == "lax"
+    assert options["httponly"] is True
+
+
+def test_https_behind_a_proxy_is_detected_from_forwarded_proto():
+    options = _options("http", forwarded="https", COOKIE_SECURE=None)
+    assert options["secure"] is True
+    options = _options("http", forwarded="http", COOKIE_SECURE=None)
+    assert options["secure"] is False
+
+
+def test_explicit_override_still_wins_for_unusual_deployments():
+    assert _options("http", COOKIE_SECURE="true")["secure"] is True
+    assert _options("https", COOKIE_SECURE="false")["secure"] is False
+
+
+def test_secure_over_http_is_reported_before_it_silently_fails():
+    from starlette.requests import Request
+
+    from backend.app.cookies import cookie_options, session_cookie_problem
+
+    scope = {"type": "http", "scheme": "http", "method": "GET", "path": "/",
+             "headers": [], "server": ("lan", 80), "client": ("10.0.0.9", 1),
+             "query_string": b""}
+    request = Request(scope)
+    saved = os.environ.get("COOKIE_SECURE")
+    os.environ["COOKIE_SECURE"] = "true"
+    try:
+        problem = session_cookie_problem(request, cookie_options(request)["secure"])
+    finally:
+        if saved is None:
+            os.environ.pop("COOKIE_SECURE", None)
+        else:
+            os.environ["COOKIE_SECURE"] = saved
+    assert "Secure" in problem and "http" in problem
+
+
+def test_no_warning_when_the_cookie_will_be_accepted():
+    from starlette.requests import Request
+
+    from backend.app.cookies import session_cookie_problem
+
+    for scheme in ("http", "https"):
+        scope = {"type": "http", "scheme": scheme, "method": "GET", "path": "/",
+                 "headers": [], "server": ("host", 80), "client": ("10.0.0.9", 1),
+                 "query_string": b""}
+        assert session_cookie_problem(Request(scope), scheme == "https") == ""
+
+
+def test_register_over_http_sets_a_usable_cookie(account):
+    """Register must return a cookie the browser will actually store."""
+    client = TestClient(app)
+    response = client.post(
+        "/api/auth/register",
+        json={"email": "cookie-http@college.test", "password": "CookiePass!2026", "name": "Cookie Http"},
+    )
+    assert response.status_code == 201
+    cookie = response.headers["set-cookie"].lower()
+    assert "cc_session=" in cookie
+    assert "secure" not in cookie, "a Secure cookie over http is dropped by the browser"
+    assert "samesite=lax" in cookie
+    assert "httponly" in cookie
+    assert "session_warning" not in response.json()
+
+
+def test_register_over_https_marks_the_cookie_secure(account):
+    client = TestClient(app, base_url="https://testserver")
+    response = client.post(
+        "/api/auth/register",
+        json={"email": "cookie-https@college.test", "password": "CookiePass!2026", "name": "Cookie Https"},
+    )
+    assert response.status_code == 201
+    cookie = response.headers["set-cookie"].lower()
+    assert "secure" in cookie
+    assert "session_warning" not in response.json()
+
+
+def test_the_session_cookie_actually_authenticates_the_next_request(account):
+    """The regression itself: register, then use the cookie on a second call."""
+    client = TestClient(app)
+    registered = client.post(
+        "/api/auth/register",
+        json={"email": "cookie-flow@college.test", "password": "CookiePass!2026", "name": "Cookie Flow"},
+    )
+    assert registered.status_code == 201
+    assert registered.cookies.get("cc_session")
+    session = client.get("/api/auth/session")
+    assert session.status_code == 200
+    assert session.json()["user"]["email"] == "cookie-flow@college.test"
+    assert session.json()["transport"] == "cookie"

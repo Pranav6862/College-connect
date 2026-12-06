@@ -401,14 +401,28 @@ def test_invitation_acceptance_creates_actual_membership(account):
     assert owner.get("/api/invitations").json()[0]["status"] == "Accepted"
 
 
+def _http_request():
+    """A minimal request object: cookie flags now depend on the scheme."""
+    from starlette.requests import Request
+
+    return Request(
+        {
+            "type": "http", "scheme": "http", "method": "GET", "path": "/",
+            "headers": [], "server": ("testserver", 80),
+            "client": ("127.0.0.1", 1234), "query_string": b"",
+        }
+    )
+
+
 def test_embedded_cookie_flags_and_logout(monkeypatch):
-    from backend.app.auth import cookie_options, partition_session_cookie
+    from backend.app.cookies import cookie_options, partition_session_cookie
     from starlette.responses import Response
 
     monkeypatch.setenv("COOKIE_PARTITIONED", "true")
+    monkeypatch.delenv("COOKIE_SECURE", raising=False)
     response = Response()
     cached_headers = response.headers
-    response.set_cookie("cc_session", "test-token", **cookie_options())
+    response.set_cookie("cc_session", "test-token", **cookie_options(_http_request()))
     partition_session_cookie(response)
     value = cached_headers["set-cookie"]
     assert (
@@ -418,7 +432,7 @@ def test_embedded_cookie_flags_and_logout(monkeypatch):
         and "SameSite=none" in value
     )
     response = Response()
-    response.delete_cookie("cc_session", **cookie_options())
+    response.delete_cookie("cc_session", **cookie_options(_http_request()))
     partition_session_cookie(response)
     assert (
         "Partitioned" in response.headers["set-cookie"]

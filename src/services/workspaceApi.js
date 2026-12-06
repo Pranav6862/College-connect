@@ -19,8 +19,36 @@ const initialFor = (name) =>
     .split(" ")
     .map((s) => s[0])
     .join("");
+/**
+ * Confirm the browser really kept the session before loading anything.
+ *
+ * A sign-in can succeed and still leave no usable session if the browser
+ * refuses the cookie (most often a Secure cookie delivered over http from a
+ * LAN address). Checking here means that case is reported as a session problem
+ * rather than surfacing as a confusing 401 half way through loading.
+ *
+ * The server's own explanation wins when it has one, because it knows why the
+ * cookie was marked the way it was.
+ */
+async function confirmedSession(knownSession) {
+  try {
+    return await api.get("/auth/session");
+  } catch (error) {
+    const warning = api.getSessionWarning();
+    if (knownSession?.user && error && /sign in required/i.test(error.message)) {
+      throw new api.AccessError(
+        "session",
+        warning ||
+          "The browser did not keep the session cookie, so every request is still unauthorised. " +
+            "Allow cookies for this site and sign in again.",
+      );
+    }
+    throw error;
+  }
+}
+
 export async function fetchWorkspace(knownSession) {
-  const session = knownSession || (await api.get("/auth/session"));
+  const session = await confirmedSession(knownSession);
   const user = session.user;
   /**
    * Every collection the workspace needs, with the key each one is stored under.
@@ -45,11 +73,17 @@ export async function fetchWorkspace(knownSession) {
 
   // Load them with a bounded number of parallel requests.
   const keys = Object.keys(endpoints);
-  const responses = await mapConcurrent(
-    keys.map((key) => endpoints[key]),
-    4,
-    api.get,
-  );
+  let responses;
+  try {
+    responses = await mapConcurrent(
+      keys.map((key) => endpoints[key]),
+      4,
+      api.get,
+    );
+  } catch (error) {
+    // The account and session are fine at this point; only the data load failed.
+    throw new api.AccessError("workspace", error.message);
+  }
   const loaded = Object.fromEntries(keys.map((key, i) => [key, responses[i]]));
 
   const {

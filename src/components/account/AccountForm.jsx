@@ -85,17 +85,19 @@ export default function AccountForm({ access }) {
       </h2>
       <p className="account-form-intro">
         {authenticated
-          ? "Your sign-in succeeded. Let’s finish opening your workspace."
+          ? "Your sign-in was accepted. Let’s finish opening your workspace."
           : register
             ? "Create a student account and find your people."
             : "Sign in to pick up where your ideas left off."}
       </p>
+      {/* The dot reports the API, not the account: it must not read as
+          "connected" when the session itself is what failed. */}
       <div className={`account-server-status ${health}`} role="status">
         <span />
         {health === "checking"
           ? "Checking server connection…"
           : health === "ready"
-            ? "Campus server connected"
+            ? "Campus server reachable"
             : "Campus server is unavailable"}
         {health === "offline" && (
           <button type="button" onClick={retryConnection}>

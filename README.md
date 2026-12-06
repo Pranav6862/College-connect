@@ -132,7 +132,11 @@ export EVIDENCE_STORAGE="$PWD/evidence-files"
 export MODEL_CACHE="$HOME/.cache/college-connect-models"
 export HF_HUB_DISABLE_TELEMETRY=1
 export TOKENIZERS_PARALLELISM=false
-export COOKIE_SECURE=false   # local HTTP only; set true behind HTTPS
+# COOKIE_SECURE is optional. By default the Secure flag follows the request:
+# https gets Secure, plain http does not, so the same configuration works on
+# localhost, a LAN address and a deployed HTTPS site. Set it only to override:
+#   COOKIE_SECURE=true    force Secure (requires https)
+#   COOKIE_SECURE=false   force non-Secure (development only)
 ```
 
 The model downloads on first use. Setting `MODEL_CACHE` keeps it out of the repository.

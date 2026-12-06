@@ -64,7 +64,9 @@ export EVIDENCE_STORAGE="$PWD/evidence-files"
 export MODEL_CACHE="$HOME/.cache/college-connect-models"
 export HF_HUB_DISABLE_TELEMETRY=1
 export TOKENIZERS_PARALLELISM=false
-export COOKIE_SECURE=false        # true only behind HTTPS
+# COOKIE_SECURE is optional: the Secure flag follows the request scheme, so
+# https deployments get Secure automatically and http never does. Override only
+# if a proxy setup needs it.
 ```
 
 `MODEL_CACHE` keeps the 88 MB of model weights out of the repository.
@@ -202,7 +204,7 @@ Sign-up requires a payment card for identity verification. It is not charged unl
    sudo certbot --nginx -d your.domain.example
    ```
 
-   Then set `COOKIE_SECURE=true` in `/etc/college-connect.env` and restart. Session cookies are `HttpOnly` and `SameSite`, and must be marked `Secure` over HTTPS.
+   Session cookies become `HttpOnly` and `Secure` automatically once requests arrive over HTTPS (directly or via `X-Forwarded-Proto`), so no extra setting is needed. `COOKIE_SECURE=true` remains available to pin the flag explicitly.
 
 ### Before any public deployment
 

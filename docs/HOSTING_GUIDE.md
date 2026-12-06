@@ -152,7 +152,8 @@ EVIDENCE_STORAGE=/srv/college-connect/data/evidence-files
 MODEL_CACHE=/srv/college-connect/data/model-cache
 HF_HUB_DISABLE_TELEMETRY=1
 TOKENIZERS_PARALLELISM=false
-COOKIE_SECURE=true
+# COOKIE_SECURE is not required: it follows the request scheme automatically.
+# Set COOKIE_SECURE=true only if you want to pin it.
 COOKIE_SAMESITE=lax
 COOKIE_PARTITIONED=false
 ALLOW_PREVIEW_SESSION=false
