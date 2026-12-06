@@ -204,6 +204,8 @@ docs/           Architecture, auth, database, hosting and command references
 
 | Document | Contents |
 |---|---|
+| [docs/AI_SYSTEM.md](docs/AI_SYSTEM.md) | How recommendations are scored, and what the system does not do |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running locally and hosting on a server |
 | [docs/CODE_MAP.md](docs/CODE_MAP.md) | Which file to edit for a given change |
 | [docs/AUTHENTICATION_AND_AUTHORIZATION.md](docs/AUTHENTICATION_AND_AUTHORIZATION.md) | Sessions, cookies, CSRF and role policy |
 | [docs/DATABASE_BACKUP_AND_RESTORE.md](docs/DATABASE_BACKUP_AND_RESTORE.md) | Database structure, backups, restores and safe resets |
