@@ -46,6 +46,16 @@ def profile(current=Depends(user)):
 
 MAX_LINKS = 10
 
+# A student who has switched themselves to "not available" should not be handed
+# out as a recommended teammate. `profiles.details` is JSONB, so the flag is read
+# with ->>. COALESCE keeps everyone else visible: a profile saved before this
+# flag existed has no key at all and must not disappear.
+#
+# Deliberately NOT applied to GET /students. That is the directory, and an
+# unavailable student still has a profile page that teammates may link to; the
+# teammate pickers filter instead (see availablePeople in workspaceCatalog.js).
+OPEN_TO_PROJECTS = "COALESCE(NULLIF(p.details->>'open_to_projects', '')::boolean, TRUE)"
+
 
 def clean_links(links):
     """Validate and normalise the optional personal links.

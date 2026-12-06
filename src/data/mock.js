@@ -170,6 +170,7 @@ export const initial = {
     interests: "Sustainability, education",
     role: "Frontend developer",
     availability: "4–6 hours / week",
+    open_to_projects: true,
     bio: "I enjoy building thoughtful, accessible web experiences.",
     portfolio: "",
   },

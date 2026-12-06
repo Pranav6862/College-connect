@@ -32,6 +32,13 @@ export const Tags = ({ items }) => (
     ))}
   </div>
 );
+// Whether a person wants to be put forward for new projects. One component so
+// the wording and the amber "not available" styling stay the same everywhere.
+export const AvailabilityBadge = ({ open = true }) => (
+  <span className={`state${open ? "" : " amber"}`}>
+    {open ? "Available for projects" : "Not available"}
+  </span>
+);
 export function ProjectCard({ project: p }) {
   const location = useLocation();
   const source = { from: location.pathname + location.search };

@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from .auth import user, require_role
 from .rate_limit import check
 from .db import connection
+from .profiles import OPEN_TO_PROJECTS
 from .projects import project
 from .recommendations import rank_pair, model, skills
 
@@ -138,7 +139,9 @@ def recommend_members(pid: int, current=Depends(user)):
             return []
         p = project_data(db, record)
         candidates = db.execute(
-            "SELECT id,name FROM users WHERE college_id=%s AND role='student' AND active AND id<>%s AND NOT EXISTS(SELECT 1 FROM team_members WHERE project_id=%s AND user_id=users.id) LIMIT 100",
+            "SELECT u.id,u.name FROM users u LEFT JOIN profiles p ON p.user_id=u.id WHERE u.college_id=%s AND u.role='student' AND u.active AND u.id<>%s AND NOT EXISTS(SELECT 1 FROM team_members WHERE project_id=%s AND user_id=u.id) AND (p.user_id IS NULL OR "
+            + OPEN_TO_PROJECTS
+            + ") LIMIT 100",
             (current["college_id"], current["id"], pid),
         ).fetchall()
         inputs = [(s, profile_data(db, s["id"])) for s in candidates]

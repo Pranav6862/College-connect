@@ -350,6 +350,9 @@ export async function persistField(key, next, previous, data) {
       bio: next.bio || "",
       portfolio: next.portfolio || "",
       links: next.links || [],
+      // Not "|| true": an explicit false must survive, otherwise unchecking the
+      // box could never be saved.
+      open_to_projects: next.open_to_projects !== false,
     });
   if (key === "profileReviews") {
     for (const [id, review] of Object.entries(next))

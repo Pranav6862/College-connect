@@ -5,7 +5,7 @@ import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
-import { Heading, Tags, Avatar } from "../../components/UI";
+import { Heading, Tags, Avatar, AvailabilityBadge } from "../../components/UI";
 
 export default function MyProfile({ data, update, notify }) {
   const [editing, setEditing] = useState(false);
@@ -13,6 +13,12 @@ export default function MyProfile({ data, update, notify }) {
     [saving, setSaving] = useState(false);
   // Links are a list, so they cannot ride along in FormData like a text field.
   const [links, setLinks] = useState(() => data.profile.links || []);
+  // A checkbox also cannot ride along in FormData the way a text field can:
+  // an unchecked box is simply absent, which would read as "cleared" on every
+  // save. Keep it in state so the saved value is always explicit.
+  const [openToProjects, setOpenToProjects] = useState(
+    data.profile.open_to_projects !== false,
+  );
   const p = data.profile;
   return (
     <>
@@ -36,7 +42,7 @@ export default function MyProfile({ data, update, notify }) {
             {p.course} · {p.year}
           </p>
         </div>
-        <span className="state">Open to projects</span>
+        <AvailabilityBadge open={p.open_to_projects !== false} />
       </div>
       {editing ? (
         <form
@@ -50,6 +56,7 @@ export default function MyProfile({ data, update, notify }) {
                 ...data.profile,
                 ...Object.fromEntries(new FormData(e.currentTarget)),
                 links,
+                open_to_projects: openToProjects,
               });
               setEditing(false);
               notify("Profile saved");
@@ -87,6 +94,16 @@ export default function MyProfile({ data, update, notify }) {
             <textarea name="bio" defaultValue={p.bio} />
           </label>
           <LinkEditor value={links} onChange={setLinks} />
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              name="open_to_projects"
+              checked={openToProjects}
+              onChange={(e) => setOpenToProjects(e.target.checked)}
+            />
+            Available for new projects. Unchecked shows "Not available" on your
+            profile and hides you from Find Teammates.
+          </label>
           {error && (
             <p className="error" role="alert">
               {error}

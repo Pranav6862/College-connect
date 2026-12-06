@@ -1312,6 +1312,10 @@ main {
   align-items: center;
   gap: 20px;
   margin-bottom: 26px;
+  /* The header carries the avatar, name, availability badge and an action
+     button. Allowing it to wrap means a long name or a wider badge pushes the
+     button onto its own line instead of forcing the page to scroll sideways. */
+  flex-wrap: wrap;
 }
 .profile-header > .avatar {
   width: 65px;
@@ -1353,6 +1357,23 @@ main {
   font-weight: 400;
   font-size: 12px;
   width: 100%;
+}
+/* The availability checkbox sits in a vertical label; the box and its text
+   should line up on one row like the other checkboxes in the app. */
+.profile-form label.checkbox-label {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+.profile-form label.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--green);
 }
 .profile-form > .primary {
   margin-top: 10px;

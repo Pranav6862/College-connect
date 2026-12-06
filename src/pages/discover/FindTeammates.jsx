@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Search, Clock } from "lucide-react";
 import useQueryState from "../../hooks/useQueryState";
-import { allPeople } from "../../services/workspaceCatalog";
+import { availablePeople } from "../../services/workspaceCatalog";
 import {
   Heading,
   Avatar,
@@ -11,7 +11,7 @@ import {
 } from "../../components/UI";
 
 export default function Teammates({ data, open }) {
-  const people = allPeople(data).filter(
+  const people = availablePeople(data).filter(
     (p) => !data.remote || p.id !== data.user.id,
   );
   const location = useLocation();

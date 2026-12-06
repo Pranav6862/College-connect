@@ -41,6 +41,10 @@ class Profile(Input):
     # Stored as a list rather than fixed columns because students show very
     # different sets of links. Blank entries are dropped before saving.
     links: list[Link] = Field(default_factory=list, max_length=10)
+    # Whether the student wants to be shown as open to new projects. Defaults
+    # to True so existing profiles keep behaving exactly as they did before the
+    # field existed, and so a profile saved without it is not silently hidden.
+    open_to_projects: bool = True
 
 
 class Post(Input):

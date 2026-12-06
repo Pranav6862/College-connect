@@ -453,3 +453,85 @@ def test_score_badge_denominator_comes_from_the_backend():
     )
     assert match["factorTotal"] == len(recommendations.WEIGHTS)
     assert 0 < len(match["weights"]) <= match["factorTotal"]
+
+
+# ---------------------------------------------------------------------------
+# Available / not available for projects
+# ---------------------------------------------------------------------------
+
+
+def test_availability_flag_defaults_to_available(account):
+    """A profile saved without the flag must not become invisible.
+
+    Every profile written before this field existed has no key at all, so the
+    default has to be "available" rather than "missing".
+    """
+    client, _ = account("default-available@college.demo", "student")
+    payload = profile_payload()
+    assert "open_to_projects" not in payload
+    assert client.put("/api/profile", json=payload).status_code == 200
+    assert client.get("/api/profile").json()["open_to_projects"] is True
+
+
+def test_unchecking_availability_is_saved_and_readable(account):
+    client, uid = account("not-available@college.demo", "student")
+    payload = profile_payload(open_to_projects=False)
+    assert client.put("/api/profile", json=payload).status_code == 200
+    assert client.get("/api/profile").json()["open_to_projects"] is False
+
+    # Saved as a real JSON boolean, not the string "false".
+    from backend.app.db import connection
+
+    with connection() as db:
+        details = db.execute(
+            "SELECT details FROM profiles WHERE user_id=%s", (uid,)
+        ).fetchone()["details"]
+    assert details["open_to_projects"] is False
+
+
+def test_unavailable_student_is_not_recommended_as_a_member(account):
+    """The flag's whole point: do not put an unavailable person forward."""
+    owner, owner_id = account("owner-rec@college.demo", "student")
+    member, member_id = account("member-rec@college.demo", "student")
+    member.put("/api/profile", json=profile_payload(open_to_projects=False))
+
+    project = owner.post(
+        "/api/projects",
+        json={
+            "title": "Availability filter project",
+            "summary": "Checks that unavailable students are not suggested",
+            "category": "Research",
+            "skills": ["Python"],
+            "capacity": 3,
+            "roles": [
+                {
+                    "name": "Developer",
+                    "required_skills": ["Python"],
+                    "desired_skills": [],
+                    "vacancies": 1,
+                }
+            ],
+        },
+    ).json()
+    rows = owner.get(f"/api/projects/{project['id']}/recommended-members").json()
+    ids = {row["student_id"] for row in rows}
+    assert member_id not in ids
+
+    # And flipping the flag back makes them eligible again, so the filter is
+    # driven by the stored preference rather than by a one-way side effect.
+    member.put("/api/profile", json=profile_payload(open_to_projects=True))
+    rows = owner.get(f"/api/projects/{project['id']}/recommended-members").json()
+    assert member_id in {row["student_id"] for row in rows}
+
+
+def test_unavailable_student_keeps_a_reachable_profile(account):
+    """Hiding someone from a picker must not delete them from the directory.
+
+    GET /students backs /people/:id. Filtering it would 404 the person's own
+    profile page the moment they switched themselves off.
+    """
+    client, uid = account("still-listed@college.demo", "student")
+    client.put("/api/profile", json=profile_payload(open_to_projects=False))
+    listing = client.get("/api/students").json()
+    row = next(person for person in listing if person["id"] == uid)
+    assert row["details"]["open_to_projects"] is False

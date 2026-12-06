@@ -3,7 +3,7 @@ import { Link, useParams, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import ActivityProfile from "../../components/ActivityProfile";
 import { allPeople, campusActivity } from "../../services/workspaceCatalog";
-import { Avatar, Tags, Empty } from "../../components/UI";
+import { Avatar, Tags, Empty, AvailabilityBadge } from "../../components/UI";
 import { LinkList } from "../../components/ProfileLinks";
 
 export default function PersonProfile({ data, open }) {
@@ -29,6 +29,7 @@ export default function PersonProfile({ data, open }) {
           <h1>{p.name}</h1>
           <p>{p.course}</p>
         </div>
+        <AvailabilityBadge open={p.open_to_projects !== false} />
         <button className="primary" onClick={() => open("invite", p)}>
           Invite to team
         </button>
