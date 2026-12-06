@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import ActivityProfile from "../../components/ActivityProfile";
 import { allPeople, campusActivity } from "../../services/workspaceCatalog";
 import { Avatar, Tags, Empty } from "../../components/UI";
+import { LinkList } from "../../components/ProfileLinks";
 
 export default function PersonProfile({ data, open }) {
   const people = allPeople(data),
@@ -42,6 +43,12 @@ export default function PersonProfile({ data, open }) {
           <p>{p.experience}</p>
           <h2>Availability</h2>
           <p>{p.availability}</p>
+          {p.links?.length > 0 && (
+            <>
+              <h2>Links</h2>
+              <LinkList links={p.links} />
+            </>
+          )}
         </section>
         <section className="panel">
           <h2>Project interests</h2>

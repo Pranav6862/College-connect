@@ -12,10 +12,19 @@ from pydantic import BaseModel, Field, ConfigDict, StringConstraints, field_vali
 
 
 Skill = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+# A link's label is optional so a student can paste a bare URL.
+LinkLabel = Annotated[str, StringConstraints(strip_whitespace=True, max_length=40)]
 
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Link(Input):
+    """One optional personal link shown on the student's profile."""
+
+    label: LinkLabel = ""
+    url: str = Field(default="", max_length=300)
 
 
 class Profile(Input):
@@ -28,6 +37,10 @@ class Profile(Input):
     availability: str = ""
     bio: str = Field(default="", max_length=2000)
     portfolio: str = Field(default="", max_length=2000)
+    # Optional personal links: website, GitHub, LinkedIn, or anything else.
+    # Stored as a list rather than fixed columns because students show very
+    # different sets of links. Blank entries are dropped before saving.
+    links: list[Link] = Field(default_factory=list, max_length=10)
 
 
 class Post(Input):

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Pencil, ExternalLink, ArrowUpRight } from "lucide-react";
 import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
+import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
 import { Heading, Tags, Avatar } from "../../components/UI";
 
@@ -10,6 +11,8 @@ export default function MyProfile({ data, update, notify }) {
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState(""),
     [saving, setSaving] = useState(false);
+  // Links are a list, so they cannot ride along in FormData like a text field.
+  const [links, setLinks] = useState(() => data.profile.links || []);
   const p = data.profile;
   return (
     <>
@@ -46,6 +49,7 @@ export default function MyProfile({ data, update, notify }) {
               await update("profile", {
                 ...data.profile,
                 ...Object.fromEntries(new FormData(e.currentTarget)),
+                links,
               });
               setEditing(false);
               notify("Profile saved");
@@ -82,6 +86,7 @@ export default function MyProfile({ data, update, notify }) {
             About you
             <textarea name="bio" defaultValue={p.bio} />
           </label>
+          <LinkEditor value={links} onChange={setLinks} />
           {error && (
             <p className="error" role="alert">
               {error}
@@ -114,6 +119,12 @@ export default function MyProfile({ data, update, notify }) {
                 Portfolio <ExternalLink size={15} />
               </a>
             )}
+              {p.links?.length > 0 && (
+                <>
+                  <h2>Links</h2>
+                  <LinkList links={p.links} />
+                </>
+              )}
           </section>
           <section>
             <div className="panel">

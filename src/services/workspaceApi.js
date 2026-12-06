@@ -349,6 +349,7 @@ export async function persistField(key, next, previous, data) {
       availability: next.availability || "",
       bio: next.bio || "",
       portfolio: next.portfolio || "",
+      links: next.links || [],
     });
   if (key === "profileReviews") {
     for (const [id, review] of Object.entries(next))

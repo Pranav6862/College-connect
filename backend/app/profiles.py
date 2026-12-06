@@ -44,14 +44,47 @@ def profile(current=Depends(user)):
     }
 
 
+MAX_LINKS = 10
+
+
+def clean_links(links):
+    """Validate and normalise the optional personal links.
+
+    Same rules as every other stored URL in the app: http or https only, a real
+    hostname, no embedded credentials and no control characters. Blank rows are
+    dropped so an empty input never becomes a broken link, and duplicates are
+    removed because the same page twice is noise on a profile.
+    """
+    out, seen = [], set()
+    for link in links:
+        url = (link.url or "").strip()
+        if not url:
+            continue
+        validate_link(url)
+        if url in seen:
+            continue
+        seen.add(url)
+        out.append({"label": (link.label or "").strip(), "url": url})
+    if len(out) > MAX_LINKS:
+        raise HTTPException(422, f"A profile can show at most {MAX_LINKS} links")
+    return out
+
+
 @router.put("/profile")
 def edit_profile(body: Profile, current=Depends(user)):
     validate_link(body.portfolio)
+    links = clean_links(body.links)
     with connection() as db:
         db.execute("UPDATE users SET name=%s WHERE id=%s", (body.name, current["id"]))
         db.execute(
             "INSERT INTO profiles(user_id,details) VALUES(%s,%s) ON CONFLICT(user_id) DO UPDATE SET details=excluded.details,updated_at=now()",
-            (current["id"], Jsonb(body.model_dump(exclude={"name", "skills"}))),
+            (
+                current["id"],
+                Jsonb(
+                    body.model_dump(exclude={"name", "skills", "links"})
+                    | {"links": links}
+                ),
+            ),
         )
         db.execute("DELETE FROM profile_skills WHERE user_id=%s", (current["id"],))
         for skill in {s.strip() for s in body.skills if s.strip()}:

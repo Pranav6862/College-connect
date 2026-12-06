@@ -1,6 +1,6 @@
 # API reference
 
-All 62 endpoints, generated from the route decorators in `backend/app/` at `67f9bbd`.
+All 62 endpoints, generated from the route decorators in `backend/app/` at `02276ec`.
 
 FastAPI also serves an interactive reference at **`/docs`** (Swagger UI) and a machine
 readable schema at **`/openapi.json`** while the API is running. Both are generated from

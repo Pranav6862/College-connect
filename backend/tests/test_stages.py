@@ -258,3 +258,114 @@ def test_security_headers_are_present(account):
     assert headers["referrer-policy"] == "same-origin"
     assert "frame-ancestors 'none'" in headers["content-security-policy"]
     assert "camera=()" in headers["permissions-policy"]
+
+
+# ---------------------------------------------------------------------------
+# Optional profile links
+# ---------------------------------------------------------------------------
+
+
+def profile_payload(**over):
+    body = {
+        "name": "Link Tester",
+        "course": "Computer Science",
+        "year": "3rd year",
+        "skills": ["Python"],
+        "interests": "",
+        "role": "Developer",
+        "availability": "",
+        "bio": "",
+        "portfolio": "",
+        "links": [],
+    }
+    body.update(over)
+    return body
+
+
+def test_links_are_optional_and_saved(account):
+    client, _ = account("links@college.demo", "student")
+
+    assert client.put("/api/profile", json=profile_payload()).status_code == 200
+    assert client.get("/api/profile").json().get("links") == []
+
+    saved = profile_payload(
+        links=[
+            {"label": "Website", "url": "https://example.com"},
+            {"label": "GitHub", "url": "https://github.com/psf"},
+        ]
+    )
+    assert client.put("/api/profile", json=saved).status_code == 200
+    stored = client.get("/api/profile").json()["links"]
+    assert [link["url"] for link in stored] == [
+        "https://example.com",
+        "https://github.com/psf",
+    ]
+    assert stored[0]["label"] == "Website"
+
+
+def test_blank_link_rows_are_dropped(account):
+    client, _ = account("blanklinks@college.demo", "student")
+    payload = profile_payload(
+        links=[
+            {"label": "Real", "url": "https://example.com"},
+            {"label": "", "url": ""},
+            {"label": "Spaces", "url": "   "},
+        ]
+    )
+    assert client.put("/api/profile", json=payload).status_code == 200
+    assert len(client.get("/api/profile").json()["links"]) == 1
+
+
+def test_duplicate_links_collapse(account):
+    client, _ = account("dupelinks@college.demo", "student")
+    payload = profile_payload(
+        links=[
+            {"label": "One", "url": "https://same.example.com"},
+            {"label": "Two", "url": "https://same.example.com"},
+        ]
+    )
+    assert client.put("/api/profile", json=payload).status_code == 200
+    assert len(client.get("/api/profile").json()["links"]) == 1
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "javascript:alert(1)",
+        "data:text/html,<script>alert(1)</script>",
+        "https://user:password@example.com",
+        "not a url at all",
+        "ftp://example.com/file",
+    ],
+)
+def test_dangerous_or_invalid_links_are_rejected(account, url):
+    client, _ = account(f"bad{abs(hash(url)) % 99999}@college.demo", "student")
+    response = client.put(
+        "/api/profile", json=profile_payload(links=[{"label": "x", "url": url}])
+    )
+    assert response.status_code == 422
+
+
+def test_at_most_ten_links(account):
+    client, _ = account("toomany@college.demo", "student")
+    eleven = [{"label": f"L{i}", "url": f"https://site{i}.example.com"} for i in range(11)]
+    assert client.put("/api/profile", json=profile_payload(links=eleven)).status_code == 422
+
+    ten = eleven[:10]
+    assert client.put("/api/profile", json=profile_payload(links=ten)).status_code == 200
+    assert len(client.get("/api/profile").json()["links"]) == 10
+
+
+def test_links_do_not_disturb_other_profile_fields(account):
+    client, _ = account("mixed@college.demo", "student")
+    client.put(
+        "/api/profile",
+        json=profile_payload(
+            bio="About me", portfolio="https://portfolio.example.com",
+            links=[{"label": "Site", "url": "https://example.com"}],
+        ),
+    )
+    profile = client.get("/api/profile").json()
+    assert profile["bio"] == "About me"
+    assert profile["portfolio"] == "https://portfolio.example.com"
+    assert profile["links"][0]["url"] == "https://example.com"
