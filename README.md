@@ -204,6 +204,8 @@ docs/           Architecture, auth, database, hosting and command references
 
 | Document | Contents |
 |---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System, AI, ER, use-case and sequence diagrams |
+| [docs/API.md](docs/API.md) | Every endpoint with method, path and access level |
 | [docs/AI_SYSTEM.md](docs/AI_SYSTEM.md) | How recommendations are scored, and what the system does not do |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running locally and hosting on a server |
 | [docs/CODE_MAP.md](docs/CODE_MAP.md) | Which file to edit for a given change |

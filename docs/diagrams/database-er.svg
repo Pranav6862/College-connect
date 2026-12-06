@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240" role="img" aria-label="College Connect — database ER diagram">
+<title>College Connect — database ER diagram</title>
+<rect width="1800" height="1240" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<text x="900.0" y="34.0" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">College Connect — database ER diagram</text>
+<rect x="90" y="120" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="210.0" y="140.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">IDENTITY</text>
+<rect x="430" y="120" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="550.0" y="140.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">CONTENT</text>
+<rect x="770" y="120" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="890.0" y="140.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">PROJECTS</text>
+<rect x="1110" y="120" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1230.0" y="140.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">LEARNING</text>
+<rect x="1450" y="120" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1570.0" y="140.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">ADMINISTRATION</text>
+<rect x="90" y="255" width="240" height="64" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="90" y1="279" x2="330" y2="279" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="272.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">colleges</text>
+<text x="98.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="322.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="98.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">name</text>
+<rect x="90" y="360" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="90" y1="384" x2="330" y2="384" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="377.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">users</text>
+<text x="98.0" y="396.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="322.0" y="396.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="98.0" y="411.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">college_id</text>
+<text x="322.0" y="411.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="98.0" y="426.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">email</text>
+<text x="322.0" y="426.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">unique</text>
+<text x="98.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">role</text>
+<rect x="90" y="495" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="90" y1="519" x2="330" y2="519" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="512.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">sessions</text>
+<text x="98.0" y="531.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">token_hash</text>
+<text x="322.0" y="531.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="98.0" y="546.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="322.0" y="546.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="98.0" y="561.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">csrf_hash</text>
+<text x="98.0" y="576.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">expires_at</text>
+<rect x="90" y="630" width="240" height="64" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="90" y1="654" x2="330" y2="654" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="647.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">profiles</text>
+<text x="98.0" y="666.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="322.0" y="666.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="98.0" y="681.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">details</text>
+<text x="322.0" y="681.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">JSONB</text>
+<rect x="90" y="735" width="240" height="64" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="90" y1="759" x2="330" y2="759" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="752.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">skills</text>
+<text x="98.0" y="771.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="322.0" y="771.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="98.0" y="786.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">canonical</text>
+<text x="322.0" y="786.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">unique</text>
+<rect x="90" y="840" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="90" y1="864" x2="330" y2="864" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="857.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">profile_skills</text>
+<text x="98.0" y="876.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="322.0" y="876.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="98.0" y="891.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">skill_id</text>
+<text x="322.0" y="891.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="98.0" y="906.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">source</text>
+<rect x="430" y="255" width="240" height="109" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="430" y1="279" x2="670" y2="279" stroke="#000000" stroke-width="1"/>
+<text x="550.0" y="272.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">posts</text>
+<text x="438.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="662.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="438.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">author_id</text>
+<text x="662.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="438.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">title</text>
+<text x="438.0" y="336.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">category</text>
+<text x="438.0" y="351.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">visibility</text>
+<rect x="430" y="405" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="430" y1="429" x2="670" y2="429" stroke="#000000" stroke-width="1"/>
+<text x="550.0" y="422.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">profile_reviews</text>
+<text x="438.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="662.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="438.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">post_id</text>
+<text x="662.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="438.0" y="471.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">skill</text>
+<text x="438.0" y="486.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<rect x="430" y="540" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="430" y1="564" x2="670" y2="564" stroke="#000000" stroke-width="1"/>
+<text x="550.0" y="557.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">files</text>
+<text x="438.0" y="576.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="662.0" y="576.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="438.0" y="591.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">owner_id</text>
+<text x="662.0" y="591.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="438.0" y="606.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">post_id</text>
+<text x="662.0" y="606.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="438.0" y="621.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">size</text>
+<rect x="430" y="690" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="430" y1="714" x2="670" y2="714" stroke="#000000" stroke-width="1"/>
+<text x="550.0" y="707.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">notifications</text>
+<text x="438.0" y="726.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="662.0" y="726.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="438.0" y="741.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="662.0" y="741.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="438.0" y="756.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">read</text>
+<rect x="430" y="810" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="430" y1="834" x2="670" y2="834" stroke="#000000" stroke-width="1"/>
+<text x="550.0" y="827.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">embeddings</text>
+<text x="438.0" y="846.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">entity_type</text>
+<text x="662.0" y="846.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="438.0" y="861.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">entity_id</text>
+<text x="662.0" y="861.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="438.0" y="876.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">values[384]</text>
+<rect x="770" y="255" width="240" height="109" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="279" x2="1010" y2="279" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="272.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">projects</text>
+<text x="778.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1002.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="778.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">college_id</text>
+<text x="1002.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">owner_id</text>
+<text x="1002.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="336.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<text x="778.0" y="351.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">capacity</text>
+<rect x="770" y="405" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="429" x2="1010" y2="429" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="422.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">project_roles</text>
+<text x="778.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1002.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="778.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">project_id</text>
+<text x="1002.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="471.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">vacancies</text>
+<rect x="770" y="525" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="549" x2="1010" y2="549" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="542.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">applications</text>
+<text x="778.0" y="561.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1002.0" y="561.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="778.0" y="576.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">project_id</text>
+<text x="1002.0" y="576.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="591.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">student_id</text>
+<text x="1002.0" y="591.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="606.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<rect x="770" y="660" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="684" x2="1010" y2="684" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="677.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">invitations</text>
+<text x="778.0" y="696.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1002.0" y="696.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="778.0" y="711.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">project_id</text>
+<text x="1002.0" y="711.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="726.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">recipient_id</text>
+<text x="1002.0" y="726.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="778.0" y="741.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<rect x="770" y="795" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="819" x2="1010" y2="819" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="812.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">team_members</text>
+<text x="778.0" y="831.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">project_id</text>
+<text x="1002.0" y="831.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="778.0" y="846.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="1002.0" y="846.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="778.0" y="861.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">role</text>
+<rect x="770" y="915" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="939" x2="1010" y2="939" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="932.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">contributions</text>
+<text x="778.0" y="951.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">project_id</text>
+<text x="1002.0" y="951.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="778.0" y="966.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="1002.0" y="966.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="778.0" y="981.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">done</text>
+<rect x="770" y="1035" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="770" y1="1059" x2="1010" y2="1059" stroke="#000000" stroke-width="1"/>
+<text x="890.0" y="1052.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">completions</text>
+<text x="778.0" y="1071.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">project_id</text>
+<text x="1002.0" y="1071.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="778.0" y="1086.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">completed_on</text>
+<text x="778.0" y="1101.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">recorded_by</text>
+<text x="1002.0" y="1101.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<rect x="1110" y="255" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="1110" y1="279" x2="1350" y2="279" stroke="#000000" stroke-width="1"/>
+<text x="1230.0" y="272.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">workshops</text>
+<text x="1118.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1342.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="1118.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">college_id</text>
+<text x="1342.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1118.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">host_id</text>
+<text x="1342.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1118.0" y="336.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<rect x="1110" y="390" width="240" height="79" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="1110" y1="414" x2="1350" y2="414" stroke="#000000" stroke-width="1"/>
+<text x="1230.0" y="407.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">registrations</text>
+<text x="1118.0" y="426.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">workshop_id</text>
+<text x="1342.0" y="426.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="1118.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">user_id</text>
+<text x="1342.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK FK</text>
+<text x="1118.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<rect x="1110" y="510" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="1110" y1="534" x2="1350" y2="534" stroke="#000000" stroke-width="1"/>
+<text x="1230.0" y="527.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">exchanges</text>
+<text x="1118.0" y="546.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1342.0" y="546.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="1118.0" y="561.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">owner_id</text>
+<text x="1342.0" y="561.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1118.0" y="576.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">kind</text>
+<text x="1118.0" y="591.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">active</text>
+<rect x="1110" y="645" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="1110" y1="669" x2="1350" y2="669" stroke="#000000" stroke-width="1"/>
+<text x="1230.0" y="662.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">connections</text>
+<text x="1118.0" y="681.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1342.0" y="681.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="1118.0" y="696.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">exchange_id</text>
+<text x="1342.0" y="696.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1118.0" y="711.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">recipient_id</text>
+<text x="1342.0" y="711.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1118.0" y="726.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">status</text>
+<rect x="1450" y="255" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="1450" y1="279" x2="1690" y2="279" stroke="#000000" stroke-width="1"/>
+<text x="1570.0" y="272.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">content_reports</text>
+<text x="1458.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1682.0" y="291.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="1458.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">reporter_id</text>
+<text x="1682.0" y="306.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1458.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">college_id</text>
+<text x="1682.0" y="321.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1458.0" y="336.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">entity_type</text>
+<rect x="1450" y="390" width="240" height="94" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+<line x1="1450" y1="414" x2="1690" y2="414" stroke="#000000" stroke-width="1"/>
+<text x="1570.0" y="407.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">moderation_actions</text>
+<text x="1458.0" y="426.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">id</text>
+<text x="1682.0" y="426.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">PK</text>
+<text x="1458.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">report_id</text>
+<text x="1682.0" y="441.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1458.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">actor_id</text>
+<text x="1682.0" y="456.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="end">FK</text>
+<text x="1458.0" y="471.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">action</text>
+<rect x="430" y="160" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="550.0" y="180.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">users</text>
+<rect x="770" y="160" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="890.0" y="180.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">users</text>
+<rect x="1110" y="160" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1230.0" y="180.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">users</text>
+<rect x="1450" y="160" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1570.0" y="180.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">users</text>
+<rect x="770" y="196" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="890.0" y="216.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">colleges</text>
+<rect x="1110" y="196" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1230.0" y="216.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">colleges</text>
+<rect x="1450" y="196" width="240" height="30" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1570.0" y="216.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">colleges</text>
+<path d="M210.0,360.0 L210.0,319.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M210.0,495.0 L210.0,454.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M90.0,662.0 L76.0,662.0 L76.0,407.0 L90.0,407.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M90.0,879.5 L62.0,879.5 L62.0,407.0 L90.0,407.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M210.0,840.0 L210.0,799.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M430.0,309.5 L416.0,309.5 L416.0,175.0 L430.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M500.0,405.0 L500.0,364.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M430.0,452.0 L402.0,452.0 L402.0,175.0 L430.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M430.0,540.0 L370.0,540.0 L370.0,364.0 L470.0,364.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M430.0,587.0 L388.0,587.0 L388.0,175.0 L430.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M430.0,729.5 L374.0,729.5 L374.0,175.0 L430.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,309.5 L756.0,309.5 L756.0,175.0 L770.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,309.5 L686.0,309.5 L686.0,211.0 L770.0,211.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M850.0,405.0 L850.0,364.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1010.0,525.0 L1024.0,525.0 L1024.0,364.0 L890.0,364.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,572.0 L742.0,572.0 L742.0,175.0 L770.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1010.0,660.0 L1038.0,660.0 L1038.0,364.0 L925.0,364.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,707.0 L728.0,707.0 L728.0,175.0 L770.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1010.0,795.0 L1052.0,795.0 L1052.0,364.0 L955.0,364.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,834.5 L714.0,834.5 L714.0,175.0 L770.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M850.0,915.0 L850.0,874.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,1074.5 L700.0,1074.5 L700.0,175.0 L770.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M770.0,1074.5 L672.0,1074.5 L672.0,211.0 L770.0,211.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1110.0,302.0 L1096.0,302.0 L1096.0,175.0 L1110.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1110.0,302.0 L1040.0,302.0 L1040.0,211.0 L1110.0,211.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1190.0,390.0 L1190.0,349.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1110.0,429.5 L1082.0,429.5 L1082.0,175.0 L1110.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1110.0,557.0 L1068.0,557.0 L1068.0,175.0 L1110.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1190.0,645.0 L1190.0,604.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1110.0,692.0 L1026.0,692.0 L1026.0,175.0 L1110.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1450.0,302.0 L1436.0,302.0 L1436.0,175.0 L1450.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1450.0,302.0 L1394.0,302.0 L1394.0,211.0 L1450.0,211.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1570.0,390.0 L1570.0,349.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M1450.0,437.0 L1422.0,437.0 L1422.0,175.0 L1450.0,175.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<text x="24.0" y="1210.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">Dashed chips repeat a table defined in the Identity column. Arrows point from the foreign key to the table it references. college_id is an FK on projects, workshops and content_reports; drawn for projects and workshops only.</text>
+<text x="24.0" y="1228.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="start">Generated from source at 852120d by scripts/make_diagrams.py</text>
+</svg>

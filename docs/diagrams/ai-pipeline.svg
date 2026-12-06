@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="850" viewBox="0 0 1120 850" role="img" aria-label="College Connect — recommendation pipeline">
+<title>College Connect — recommendation pipeline</title>
+<rect width="1120" height="850" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<text x="560.0" y="34.0" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">College Connect — recommendation pipeline</text>
+<rect x="60" y="60" width="250" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="185.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">Project text</text>
+<text x="185.0" y="103.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">title · summary · required skills</text>
+<rect x="750" y="60" width="250" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="875.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">Student profile text</text>
+<text x="875.0" y="103.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">skills · activity · role preference</text>
+<rect x="370" y="175" width="300" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="520.0" y="200.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">KeyBERT</text>
+<text x="520.0" y="218.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">keyphrases, suggestions only</text>
+<rect x="370" y="275" width="300" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="520.0" y="300.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">all-MiniLM-L6-v2</text>
+<text x="520.0" y="318.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">one 384-number vector per text</text>
+<rect x="370" y="375" width="300" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="520.0" y="400.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">cosine_similarity (scikit-learn)</text>
+<text x="520.0" y="418.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">semantic similarity, clipped 0–1</text>
+<rect x="370" y="475" width="300" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="520.0" y="500.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">five-factor weighted score</text>
+<text x="520.0" y="518.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">weights rescaled when a factor is missing</text>
+<rect x="370" y="575" width="300" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="520.0" y="600.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">result</text>
+<text x="520.0" y="618.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">score + components + weights used</text>
+<rect x="370" y="675" width="300" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="520.0" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">MatchExplanation</text>
+<text x="520.0" y="718.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">reasons and limitations in the UI</text>
+<rect x="740" y="380" width="330" height="200" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="905.0" y="431.0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">weights</text>
+<text x="905.0" y="449.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">semantic similarity  0.35</text>
+<text x="905.0" y="467.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">skills compatibility  0.30</text>
+<text x="905.0" y="485.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">role compatibility  0.15</text>
+<text x="905.0" y="503.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">availability  0.15</text>
+<text x="905.0" y="521.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">experience  0.05</text>
+<text x="905.0" y="539.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="middle">sum 1.00</text>
+<path d="M185.0,118.0 L185.0,150.0 L330.0,150.0 L330.0,204.0 L370.0,204.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M875.0,118.0 L875.0,150.0 L710.0,150.0 L710.0,204.0 L670.0,204.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M520.0,233.0 L520.0,275.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M520.0,333.0 L520.0,375.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M520.0,433.0 L520.0,475.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M520.0,533.0 L520.0,575.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M520.0,633.0 L520.0,675.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M670.0,478.0 L740.0,478.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
+<text x="24.0" y="820.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">Cold model load is about 7.6 s; a warm request is about 7 ms.</text>
+<text x="24.0" y="838.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="start">Generated from source at 852120d by scripts/make_diagrams.py</text>
+</svg>
