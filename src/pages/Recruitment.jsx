@@ -1,5 +1,7 @@
 import ApplicantReview from "../components/ApplicantReview";
-import React from "react";
+import React, { useState } from "react";
+import ConfirmationDialog from "../components/ConfirmationDialog";
+import { remove } from "../services/api";
 import { Link, useLocation } from "react-router-dom";
 import { Plus, Users, ArrowRight } from "lucide-react";
 import { Heading, Tags, Empty, Avatar } from "../components/UI";
@@ -12,6 +14,10 @@ export default function Recruitment({
   notify,
   pending = false,
 }) {
+  // Project removal. The server only allows an owner to withdraw a project that
+  // nobody has joined; an administrator can withdraw any project in the college.
+  const [removing, setRemoving] = useState(null);
+
   const people = allPeople(data);
   const location = useLocation();
   const [tabKey, setTabKey] = useQueryState("tab", "requirements");
@@ -99,6 +105,11 @@ export default function Recruitment({
                     onClick={() => open("requirement", p)}
                   >
                     Edit requirement
+                  </button>
+                )}
+                {p.status !== "Completed" && (
+                  <button className="text-link" onClick={() => setRemoving(p)}>
+                    Remove project
                   </button>
                 )}
                 <button
@@ -192,6 +203,51 @@ export default function Recruitment({
         Prototype: invitations are saved in this browser, not delivered to other
         students.
       </p>
+      {removing && (
+        <ConfirmationDialog
+          title="Remove this project?"
+          confirmLabel="Remove project"
+          onClose={() => setRemoving(null)}
+          onConfirm={async () => {
+            await remove(`/projects/${removing.id}`);
+            await update("requirements", (rows) =>
+              (rows || []).filter((x) => x.id !== removing.id),
+            );
+          }}
+        >
+          <p>
+            <strong>{removing.title}</strong> will be withdrawn from the project
+            list. Applications, memberships and contributions stay in the
+            database, so nothing is lost.
+          </p>
+          <p className="muted">
+            A project with members can only be withdrawn by an administrator.
+          </p>
+        </ConfirmationDialog>
+      )}
     </>
   );
+
+      {removing && (
+        <ConfirmationDialog
+          title="Remove this project?"
+          confirmLabel="Remove project"
+          onClose={() => setRemoving(null)}
+          onConfirm={async () => {
+            await remove(`/projects/${removing.id}`);
+            await update("requirements", (rows) =>
+              (rows || []).filter((x) => x.id !== removing.id),
+            );
+          }}
+        >
+          <p>
+            <strong>{removing.title}</strong> will be withdrawn from the project
+            list. Applications, memberships and contributions stay in the
+            database, so nothing is lost.
+          </p>
+          <p className="muted">
+            A project with members can only be withdrawn by an administrator.
+          </p>
+        </ConfirmationDialog>
+      )}
 }

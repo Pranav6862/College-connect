@@ -9,6 +9,8 @@ overfill a role.
 """
 from datetime import date
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
 from psycopg.types.json import Jsonb
 from .db import connection
 from .notifications import add as notify
@@ -70,12 +72,52 @@ def add_member(db, p, current, recipient, role):
     )
 
 
+SORTS = {
+    "newest": "p.created_at DESC",
+    "oldest": "p.created_at ASC",
+    "title": "p.title ASC",
+    "members": "members DESC",
+}
+
+
 @router.get("/projects")
-def all_projects(current=Depends(user)):
+def all_projects(
+    q: str = "",
+    sort: str = "newest",
+    limit: int = 0,
+    offset: int = 0,
+    current=Depends(user),
+):
+    """List projects, optionally searched, sorted and paged.
+
+    limit=0 means "everything", which is what the existing screens expect. A
+    caller that wants pages passes limit and offset and receives X-Total-Count.
+    Search is a case-insensitive match on title, summary and skills.
+    """
+    order = SORTS.get(sort, SORTS["newest"])
+    limit = max(0, min(int(limit), 200))
+    offset = max(0, int(offset))
+    where = ["NOT p.moderation_hidden", "p.college_id=%s", "p.status<>'Archived'"]
+    params = [current["college_id"]]
+    term = (q or "").strip()
+    if term:
+        where.append(
+            "(p.title ILIKE %s OR p.summary ILIKE %s OR EXISTS "
+            "(SELECT 1 FROM unnest(p.skills) AS s WHERE s ILIKE %s))"
+        )
+        like = f"%{term}%"
+        params += [like, like, like]
+    clause = " AND ".join(where)
     with connection() as db:
+        total = db.execute(
+            f"SELECT count(*) AS n FROM projects p WHERE {clause}", params
+        ).fetchone()["n"]
+        page = f" LIMIT {limit} OFFSET {offset}" if limit else ""
         records = db.execute(
-            "SELECT p.*,u.name AS owner,(SELECT count(*) FROM team_members tm WHERE tm.project_id=p.id) AS members FROM projects p JOIN users u ON u.id=p.owner_id WHERE NOT p.moderation_hidden AND p.college_id=%s AND p.status<>'Archived' ORDER BY p.created_at DESC",
-            (current["college_id"],),
+            "SELECT p.*,u.name AS owner,(SELECT count(*) FROM team_members tm WHERE tm.project_id=p.id) AS members FROM projects p JOIN users u ON u.id=p.owner_id WHERE "
+            + clause
+            + f" ORDER BY {order}{page}",
+            params,
         ).fetchall()
         # One batched query instead of a query per project. Include actual role
         # occupancy so the existing frontend never presents filled roles as open.
@@ -91,7 +133,9 @@ def all_projects(current=Depends(user)):
             by_project.setdefault(role["project_id"], []).append(role)
         for record in records:
             record["roles"] = by_project.get(record["id"], [])
-        return records
+    return JSONResponse(
+        jsonable_encoder(records), headers={"X-Total-Count": str(total)}
+    )
 
 
 @router.post("/projects", status_code=201)
@@ -107,7 +151,11 @@ def create(body: Project, current=Depends(user)):
                 body.category,
                 body.skills,
                 body.capacity,
-                Jsonb({"availability": body.availability, "level": body.level}),
+                Jsonb({
+                      "availability": body.availability,
+                      "level": body.level,
+                      "url": body.url,
+                  }),
             ),
         ).fetchone()
         if len({r.name for r in body.roles}) != len(body.roles):
@@ -287,11 +335,26 @@ def teams(current=Depends(user)):
             "SELECT p.*,c.completed_on FROM projects p JOIN team_members m ON m.project_id=p.id LEFT JOIN completions c ON c.project_id=p.id WHERE NOT p.moderation_hidden AND m.user_id=%s AND p.college_id=%s",
             (current["id"], current["college_id"]),
         ).fetchall()
-        for p in records:
-            p["members"] = db.execute(
-                "SELECT u.id,u.name,COALESCE(c.role,m.role) AS role,c.contribution FROM team_members m JOIN users u ON u.id=m.user_id LEFT JOIN contributions c ON c.project_id=m.project_id AND c.user_id=m.user_id WHERE m.project_id=%s",
-                (p["id"],),
+        # One query for every team's members, grouped in Python, instead of one
+        # query per team. The old shape issued 1 + N queries.
+        if records:
+            rows = db.execute(
+                "SELECT m.project_id,u.id,u.name,COALESCE(c.role,m.role) AS role,c.contribution "
+                "FROM team_members m JOIN users u ON u.id=m.user_id "
+                "LEFT JOIN contributions c ON c.project_id=m.project_id AND c.user_id=m.user_id "
+                "WHERE m.project_id=ANY(%s) ORDER BY m.project_id,u.name",
+                ([p["id"] for p in records],),
             ).fetchall()
+            grouped = {}
+            for row in rows:
+                grouped.setdefault(row["project_id"], []).append(
+                    {k: row[k] for k in ("id", "name", "role", "contribution")}
+                )
+            for p in records:
+                p["members"] = grouped.get(p["id"], [])
+        else:
+            for p in records:
+                p["members"] = []
     return records
 
 
@@ -343,6 +406,45 @@ def team_update(pid: int, body: Message, current=Depends(user)):
     return {"ok": True}
 
 
+@router.delete("/projects/{pid}")
+def delete_project(pid: int, current=Depends(user)):
+    """Withdraw a project from view without destroying its history.
+
+    A project that students have applied to, or joined, cannot simply be removed:
+    applications, invitations, memberships and contributions all reference it, and
+    a missing row would turn those records into dangling references. So deletion
+    hides the project, the same mechanism moderation already uses. Owners may
+    withdraw their own project while nobody has joined; admins may withdraw any
+    project in their college. Completed projects are records and cannot be
+    withdrawn.
+    """
+    with connection() as db:
+        p = project(db, pid, current, owner=False, lock=True)
+        is_admin = current["role"] == "admin"
+        if p["owner_id"] != current["id"] and not is_admin:
+            raise HTTPException(403, "Only the owner or an administrator can remove a project")
+        if p["status"] == "Completed":
+            raise HTTPException(409, "Completed projects are records and cannot be removed")
+        if not is_admin:
+            members = db.execute(
+                "SELECT count(*) AS n FROM team_members WHERE project_id=%s AND user_id<>%s",
+                (pid, current["id"]),
+            ).fetchone()["n"]
+            if members:
+                raise HTTPException(
+                    409, "This project has members. Ask an administrator to withdraw it."
+                )
+        db.execute(
+            "UPDATE projects SET moderation_hidden=TRUE, status='Archived' WHERE id=%s",
+            (pid,),
+        )
+        db.execute(
+            "INSERT INTO notifications(user_id,text,path) VALUES(%s,%s,%s)",
+            (p["owner_id"], "Your project was withdrawn: " + p["title"], "/projects"),
+        )
+    return {"ok": True, "id": pid}
+
+
 @router.put("/projects/{pid}")
 def edit_project(pid: int, body: Project, current=Depends(user)):
     with connection() as db:
@@ -381,7 +483,11 @@ def edit_project(pid: int, body: Project, current=Depends(user)):
                 body.category,
                 body.skills,
                 body.capacity,
-                Jsonb({"availability": body.availability, "level": body.level}),
+                Jsonb({
+                      "availability": body.availability,
+                      "level": body.level,
+                      "url": body.url,
+                  }),
                 pid,
             ),
         )

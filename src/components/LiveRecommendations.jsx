@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { get } from "../services/api";
 import { Compass } from "lucide-react";
+import { ScoreCoverage } from "./ScoreCoverage";
 import { Tags } from "./UI";
 const labels = {
   semantic: "Semantic relevance",
@@ -21,6 +22,7 @@ export function MatchExplanation({ match }) {
         <div>
           <strong>Hybrid compatibility</strong>
           <span>Not ability or probability</span>
+            <ScoreCoverage match={match} />
         </div>
       </div>
       <p>

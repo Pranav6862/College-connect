@@ -69,6 +69,10 @@ export COOKIE_SECURE=false        # true only behind HTTPS
 
 `MODEL_CACHE` keeps the 88 MB of model weights out of the repository.
 
+`GITHUB_TOKEN` is optional. Without it, GitHub allows 60 repository lookups per hour per
+address, which the 24-hour cache makes sufficient for normal use. Setting it raises the
+limit; leaving it unset means no credential exists to leak.
+
 ### 4. Start the API
 
 ```sh
@@ -76,7 +80,10 @@ python -m backend.app.seed --demo
 python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 ```
 
-The schema is created automatically on startup from `backend/sql/`. Both the API and the seed script run it, and it is idempotent.
+The schema is created automatically on startup from `backend/sql/`. Each file is applied
+once and recorded in a `schema_migrations` table, so restarting does not re-run work that
+has already been done. The statements are idempotent as well, which is what makes an
+existing database safe to upgrade.
 
 ### 5. Start the frontend
 

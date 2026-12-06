@@ -23,8 +23,9 @@ python3 scripts/make_diagrams.py
 
 [Editable version](diagrams/system-architecture.drawio)
 
-The dashed GitHub box is deliberate: no code in this repository calls the GitHub API. See
-[AI_SYSTEM.md](AI_SYSTEM.md).
+The GitHub box is no longer dashed: `backend/app/github.py` now reads public repository
+metadata through the GitHub REST API, cached in `github_repos` for 24 hours. Regenerate
+the diagrams with `python3 scripts/make_diagrams.py` after changing that behaviour.
 
 ## AI recommendation pipeline
 

@@ -70,6 +70,7 @@ class Project(Input):
     roles: list[Role] = Field(min_length=1, max_length=20)
     availability: str = ""
     level: str = "Beginners welcome"
+    url: str = Field(default="", max_length=300)
 
 
 class Application(Input):

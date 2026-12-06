@@ -8,7 +8,9 @@ export. No student-level drill-down is exposed to faculty.
 """
 from collections import Counter, defaultdict
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import Field
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 from typing import Literal
 from .auth import user, require_role
 from .db import connection
@@ -92,20 +94,57 @@ def faculty_gaps(current=Depends(user)):
 
 
 @router.get("/notifications")
-def notifications(current=Depends(user)):
+def notifications(
+    limit: int = 0, offset: int = 0, unread: bool = False, current=Depends(user)
+):
+    """The signed-in user's notifications, newest first.
+
+    limit=0 returns everything, which is what the workspace loader expects.
+    `unread=true` powers the bell badge so it can poll one small response instead
+    of reloading the whole workspace.
+    """
+    limit = max(0, min(int(limit), 200))
+    offset = max(0, int(offset))
+    where = "user_id=%s" + (" AND NOT read" if unread else "")
     with connection() as db:
-        return db.execute(
-            "SELECT id,text,path,read,created_at FROM notifications WHERE user_id=%s ORDER BY created_at DESC",
+        total = db.execute(
+            f"SELECT count(*) AS n FROM notifications WHERE {where}", (current["id"],)
+        ).fetchone()["n"]
+        page = f" LIMIT {limit} OFFSET {offset}" if limit else ""
+        rows = db.execute(
+            "SELECT id,text,path,read,created_at FROM notifications WHERE "
+            + where
+            + " ORDER BY created_at DESC"
+            + page,
             (current["id"],),
         ).fetchall()
+    return JSONResponse(
+        jsonable_encoder(rows), headers={"X-Total-Count": str(total)}
+    )
+
+
+class ReadRequest(BaseModel):
+    ids: list[int] = Field(default_factory=list)
 
 
 @router.post("/notifications/read")
-def read_notifications(current=Depends(user)):
+def read_notifications(body: ReadRequest | None = None, current=Depends(user)):
+    """Mark notifications read.
+
+    With no body every notification is marked read, which is the old behaviour
+    and what the notifications panel still sends. With `ids` only those are
+    marked, so opening one item no longer silently clears the rest.
+    """
     with connection() as db:
-        db.execute(
-            "UPDATE notifications SET read=true WHERE user_id=%s", (current["id"],)
-        )
+        if body and body.ids:
+            db.execute(
+                "UPDATE notifications SET read=true WHERE user_id=%s AND id=ANY(%s)",
+                (current["id"], body.ids),
+            )
+        else:
+            db.execute(
+                "UPDATE notifications SET read=true WHERE user_id=%s", (current["id"],)
+            )
     return {"ok": True}
 
 

@@ -65,7 +65,29 @@ def connection():
 
 
 def migrate():
+    """Apply each SQL file once, tracked in schema_migrations.
+
+    Files are named NNN_name.sql and run in order. A file that has already been
+    recorded is skipped, so startup cost stays flat as migrations accumulate. The
+    statements themselves remain idempotent, which is what makes an existing
+    database safe to upgrade: the first run on old data simply re-applies what is
+    already there and records it.
+    """
     directory = Path(__file__).resolve().parents[1] / "sql"
     with connection() as db:
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS schema_migrations("
+            "version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+        )
+        applied = {
+            row["version"]
+            for row in db.execute("SELECT version FROM schema_migrations").fetchall()
+        }
         for script in sorted(directory.glob("*.sql")):
+            if script.name in applied:
+                continue
             db.execute(script.read_text())
+            db.execute(
+                "INSERT INTO schema_migrations(version) VALUES(%s) ON CONFLICT DO NOTHING",
+                (script.name,),
+            )

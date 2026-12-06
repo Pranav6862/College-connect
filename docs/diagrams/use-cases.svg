@@ -79,5 +79,5 @@
 <path d="M1160.0,635.0 L1075.0,635.0 L1075.0,663.0 L950.0,663.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
 <path d="M1160.0,635.0 L1075.0,635.0 L1075.0,749.0 L950.0,749.0" fill="none" stroke="#000000" stroke-width="1.1" marker-end="url(#arrow)"/>
 <text x="24.0" y="850.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">Roles are enforced on the server by require_role(), not only in the UI.</text>
-<text x="24.0" y="868.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="start">Generated from source at 852120d by scripts/make_diagrams.py</text>
+<text x="24.0" y="868.0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#555555" text-anchor="start">Generated from source at 67f9bbd by scripts/make_diagrams.py</text>
 </svg>

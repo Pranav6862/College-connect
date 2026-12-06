@@ -4,6 +4,7 @@ import { isNative } from "./mobile/config.js";
 import useMediaQuery from "./hooks/useMediaQuery";
 import useBodyScrollLock from "./hooks/useBodyScrollLock";
 import useWorkspaceData from "./hooks/useWorkspaceData";
+import useNotificationPoll from "./hooks/useNotificationPoll";
 import { saveData } from "./services/localWorkspaceStore";
 import { get } from "./services/api";
 import { trapFocus } from "./services/focusTrap";
@@ -15,7 +16,7 @@ import WorkspaceTopbar from "./components/layout/WorkspaceTopbar";
 import MobileBottomNav from "./components/layout/MobileBottomNav";
 import NativeSignInGate from "./components/layout/NativeSignInGate";
 import Toast from "./components/layout/Toast";
-import TeamCompletion from "./components/TeamCompletion";
+import AppDialogs from "./components/layout/AppDialogs";
 import Forms from "./components/Forms";
 import { Empty } from "./components/UI";
 import LandingPage from "./pages/manage/LandingPage";
@@ -91,6 +92,7 @@ export default function App() {
     disconnect,
     settleRestore,
     afterWrites,
+    applyData,
   } = useWorkspaceData(fail);
 
   /* ------------------------------------------------------------------ *
@@ -256,6 +258,21 @@ export default function App() {
   ).length;
 
   /**
+   * Keep notifications current.
+   *
+   * The server already writes notification rows; without this poll they were
+   * only visible after a manual reload. Items are replaced by the fresh list,
+   * which always reflects the server's own read flags.
+   */
+  useNotificationPoll({
+    enabled: Boolean(data.remote),
+    onMerge: (latest) => {
+      if (!data.remote) return;
+      applyData({ ...data, notifications: latest });
+    },
+  });
+
+  /**
    * The shared contract every page receives. Keeping it in one object means a
    * new screen needs one line in AppRoutes.jsx and nothing else.
    */
@@ -384,24 +401,7 @@ export default function App() {
       </div>
 
       {/* Dialogs render outside the inert shell so they stay interactive. */}
-      {modal?.type === "complete" ? (
-        <TeamCompletion
-          team={modal.item}
-          data={data}
-          update={update}
-          notify={notify}
-          onClose={() => setModal(null)}
-        />
-      ) : (
-        modal && (
-          <Forms
-            key={modal.type + (modal.item?.id || "")}
-            modal={modal}
-            close={() => setModal(null)}
-            {...props}
-          />
-        )
-      )}
+      <AppDialogs modal={modal} props={props} close={() => setModal(null)} />
 
       <Toast
         message={toast}

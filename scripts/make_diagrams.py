@@ -300,7 +300,7 @@ def save(d: Diagram, commit: str):
 
 def system_architecture():
     d = Diagram("system-architecture", "College Connect — system architecture", 1120, 700,
-                "The GitHub box is drawn dashed because no code calls it. See docs/AI_SYSTEM.md.")
+                "Repository metadata is read from GitHub and cached; see docs/AI_SYSTEM.md.")
     browser = d.box("rect", 310, 56, 500, 62, ["Browser", "React 18 single-page app · Vite · 24 routes"])
     api = d.box("rect", 310, 168, 500, 92, ["FastAPI application", "60 endpoints across 7 routers",
                                            "auth · profiles · projects · learning · files · reports · ai",
@@ -311,12 +311,14 @@ def system_architecture():
                                            "single connection pool"])
     fs = d.box("rect", 790, 330, 270, 120, ["Evidence storage", "local filesystem", "10 MB per file",
                                             "magic-byte checked"])
-    gh = d.box("note", 60, 500, 270, 62, ["GitHub REST API", "not implemented — no code", "makes this call"])
+    gh = d.box("rect", 425, 500, 270, 62, ["GitHub REST API", "public repositories only", "cached 24 h in github_repos"])
 
     d.edge(browser, api, start=(560, 118), end=(560, 168), label="")
     d.edge(api, ai, start=(430, 260), end=(195, 330), points=[(195, 296)])
     d.edge(api, pg, start=(560, 260), end=(560, 330))
     d.edge(api, fs, start=(690, 260), end=(925, 330), points=[(925, 296)])
+    # GitHub hangs off the storage row so no line crosses a box.
+    d.edge(api, gh, start=(560, 260), end=(560, 500), points=[(1060, 296), (1060, 531)])
     return d
 
 

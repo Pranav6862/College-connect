@@ -1528,3 +1528,97 @@ td select {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Repository card and score coverage
+   Added for the GitHub integration and AI score disclosure. Same palette as the
+   rest of the workspace: cream surfaces, sage accents, no new colours.
+   --------------------------------------------------------------------------- */
+.repository-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.repository-link {
+  overflow-wrap: anywhere;
+  margin: 4px 0 10px;
+}
+.repository-name {
+  margin: 6px 0 10px;
+}
+.repository-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+.repository-facts li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.suggested-skills {
+  border-top: 1px solid var(--line, #e2dfd4);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.suggested-skills h3 {
+  font-size: 0.95rem;
+  margin: 0 0 2px;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.tag {
+  border: 1px solid var(--line, #d8d4c6);
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tag:hover:not(:disabled) {
+  border-color: var(--sage, #5c6f3d);
+}
+.tag-on {
+  background: #eef1e6;
+  border-color: var(--sage, #5c6f3d);
+  cursor: default;
+}
+.score-coverage {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #d8d4c6);
+  margin-top: 4px;
+}
+/* A thin or partial score is flagged, never hidden: the number is still shown. */
+.score-coverage-thin {
+  background: #fdf1e4;
+  border-color: #876142;
+  color: #6b4c33;
+}
+.score-coverage-partial {
+  background: #f6f4ea;
+  color: #4a4a3a;
+}
+.score-coverage-full {
+  background: #eef1e6;
+  color: #4b5a31;
+}
+.muted.small,
+.small {
+  font-size: 0.82rem;
+}

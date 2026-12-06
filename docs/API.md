@@ -1,6 +1,6 @@
 # API reference
 
-All 59 endpoints, generated from the route decorators in `backend/app/` at `852120d`.
+All 62 endpoints, generated from the route decorators in `backend/app/` at `67f9bbd`.
 
 FastAPI also serves an interactive reference at **`/docs`** (Swagger UI) and a machine
 readable schema at **`/openapi.json`** while the API is running. Both are generated from
@@ -30,6 +30,8 @@ the same decorators, so they cannot drift from this table.
 | `files` | `POST` | `/api/posts/{pid}/files` | session | `upload` |
 | `files` | `GET` | `/api/files/{fid}` | session | `download` |
 | `files` | `DELETE` | `/api/files/{fid}` | session | `remove` |
+| `github` | `POST` | `/api/github/preview` | session | `preview` |
+| `github` | `GET` | `/api/projects/{pid}/repository` | session | `project_repository` |
 | `learning` | `GET` | `/api/exchanges` | session | `exchanges` |
 | `learning` | `POST` | `/api/exchanges` | session | `create_exchange` |
 | `learning` | `PUT` | `/api/exchanges/{eid}` | session | `edit_exchange` |
@@ -67,6 +69,7 @@ the same decorators, so they cannot drift from this table.
 | `projects` | `GET` | `/api/teams` | session | `teams` |
 | `projects` | `POST` | `/api/projects/{pid}/completion` | session | `complete` |
 | `projects` | `POST` | `/api/projects/{pid}/updates` | session | `team_update` |
+| `projects` | `DELETE` | `/api/projects/{pid}` | session | `delete_project` |
 | `projects` | `PUT` | `/api/projects/{pid}` | session | `edit_project` |
 | `reports` | `GET` | `/api/faculty/skill-gaps` | faculty · admin | `faculty_gaps` |
 | `reports` | `GET` | `/api/notifications` | session | `notifications` |

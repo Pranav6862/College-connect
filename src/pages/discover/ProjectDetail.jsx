@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import RecommendedMembers from "../../components/RecommendedMembers";
+import RepositoryCard from "../../components/RepositoryCard";
 import { allProjects } from "../../services/workspaceCatalog";
 import {
   Heading,
@@ -83,6 +84,7 @@ export default function ProjectDetail({ data, open }) {
               </span>
             </div>
           ))}
+          <RepositoryCard projectId={p.id} url={p.url} remote={data.remote} />
           <h2>{data.remote ? "Project owner" : "Current members"}</h2>
           <div className="member-list">
             <Avatar name={p.initials} />

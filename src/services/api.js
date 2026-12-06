@@ -140,7 +140,20 @@ export async function request(path, { method = "GET", body } = {}) {
   return payload;
 }
 
-export const get = (path) => request(path);
+/**
+ * Build a query string from an object, dropping empty values.
+ * get("/projects", { q: "api", limit: 20 }) -> "/projects?q=api&limit=20"
+ */
+export function withQuery(path, params = {}) {
+  const search = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && v !== "")
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+    .join("&");
+  return search ? `${path}${path.includes("?") ? "&" : "?"}${search}` : path;
+}
+
+export const get = (path, params) =>
+  request(params ? withQuery(path, params) : path);
 export const post = (path, body) => request(path, { method: "POST", body });
 export const put = (path, body) => request(path, { method: "PUT", body });
 export const patch = (path, body) => request(path, { method: "PATCH", body });

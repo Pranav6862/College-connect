@@ -41,7 +41,10 @@ def test_catalog_batches_roles_and_returns_real_occupancy(account, monkeypatch):
     assert records[ids[1]]["roles"][0]["filled"] == 0
     assert records[ids[0]]["members"] == 2
     assert all(row["created_at"] for row in records.values())
-    assert len(statements) == 2, "Catalog should use two queries, not one per project"
+    # Three queries regardless of how many projects exist: the count for the
+    # X-Total-Count header, the page itself, and one batched roles query. The
+    # point of the assertion is that the cost does not grow with the catalogue.
+    assert len(statements) == 3, "Catalog cost must be constant, not one query per project"
 
 
 def test_empty_project_catalog(account):

@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from psycopg import IntegrityError, OperationalError
 from psycopg_pool import PoolTimeout, TooManyRequests
-from . import auth, profiles, projects, learning, files, reports, ai
+from . import auth, profiles, projects, learning, files, reports, ai, github
 from .db import migrate, connection, close_pool
 
 
@@ -28,7 +28,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="College Connect API", version="0.1.0", lifespan=lifespan)
-for module in [auth, profiles, projects, learning, files, reports, ai]:
+for module in [auth, profiles, projects, learning, files, reports, ai, github]:
     app.include_router(module.router)
 
 
@@ -74,4 +74,14 @@ async def safety(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    # The API only ever returns JSON, so nothing it serves may load a resource.
+    # This is deliberately strict: it is the API's policy, not the web app's.
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+    )
+    if request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
