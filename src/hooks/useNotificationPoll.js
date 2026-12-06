@@ -13,8 +13,7 @@
  *   - Paused while the tab is hidden, and refreshed immediately when it becomes
  *     visible again, so a background tab costs nothing and returning to it shows
  *     current data.
- *   - Merged by id, never replaced wholesale, so an item being read locally is
- *     not undone by an in-flight response.
+ *   - One poll at a time. A slow request is never overlapped by the next tick.
  */
 import { useEffect, useRef } from "react";
 import { get } from "../services/api";
@@ -22,21 +21,26 @@ import { get } from "../services/api";
 const INTERVAL_MS = 30000;
 
 export default function useNotificationPoll({ enabled, onMerge }) {
+  // A ref keeps the latest callback without restarting the timer on every render.
   const mergeRef = useRef(onMerge);
   mergeRef.current = onMerge;
 
   useEffect(() => {
     if (!enabled) return undefined;
+
     let timer = null;
+    let running = false;
     let cancelled = false;
 
     const tick = async () => {
-      if (document.hidden || cancelled) return;
+      if (cancelled || document.hidden || running) return;
+      running = true;
       try {
-        const latest = await get("/notifications", { limit: 50 });
-        if (!cancelled) mergeRef.current(latest);
+        mergeRef.current(await get("/notifications", { limit: 50 }));
       } catch {
         // A failed poll is not worth a toast. The next tick retries.
+      } finally {
+        running = false;
       }
     };
 
@@ -44,15 +48,20 @@ export default function useNotificationPoll({ enabled, onMerge }) {
       if (timer) return;
       timer = setInterval(tick, INTERVAL_MS);
     };
+
+    // Clearing an interval does not clear the handle, so it must be reset here.
+    // Without this, a stop followed by a start leaves the timer looking alive
+    // while nothing is scheduled.
     const stop = () => {
       clearInterval(timer);
       timer = null;
     };
 
     const onVisibility = () => {
-      if (document.hidden) stop();
-      else {
-        tick();
+      if (document.hidden) {
+        stop();
+      } else {
+        tick(); // catch up immediately rather than waiting out the interval
         start();
       }
     };

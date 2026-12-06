@@ -9,10 +9,9 @@ overfill a role.
 """
 from datetime import date
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.encoders import jsonable_encoder
-from fastapi.responses import JSONResponse
 from psycopg.types.json import Jsonb
 from .db import connection
+from .paging import page, sql_limit, window
 from .notifications import add as notify
 from .auth import user, require_role
 from .schemas import Project, Application, Invitation, Decision, Completion, Message
@@ -95,8 +94,7 @@ def all_projects(
     Search is a case-insensitive match on title, summary and skills.
     """
     order = SORTS.get(sort, SORTS["newest"])
-    limit = max(0, min(int(limit), 200))
-    offset = max(0, int(offset))
+    limit, offset = window(limit, offset)
     where = ["NOT p.moderation_hidden", "p.college_id=%s", "p.status<>'Archived'"]
     params = [current["college_id"]]
     term = (q or "").strip()
@@ -112,11 +110,10 @@ def all_projects(
         total = db.execute(
             f"SELECT count(*) AS n FROM projects p WHERE {clause}", params
         ).fetchone()["n"]
-        page = f" LIMIT {limit} OFFSET {offset}" if limit else ""
         records = db.execute(
             "SELECT p.*,u.name AS owner,(SELECT count(*) FROM team_members tm WHERE tm.project_id=p.id) AS members FROM projects p JOIN users u ON u.id=p.owner_id WHERE "
             + clause
-            + f" ORDER BY {order}{page}",
+            + f" ORDER BY {order}{sql_limit(limit, offset)}",
             params,
         ).fetchall()
         # One batched query instead of a query per project. Include actual role
@@ -133,9 +130,7 @@ def all_projects(
             by_project.setdefault(role["project_id"], []).append(role)
         for record in records:
             record["roles"] = by_project.get(record["id"], [])
-    return JSONResponse(
-        jsonable_encoder(records), headers={"X-Total-Count": str(total)}
-    )
+    return page(records, total, limit, offset)
 
 
 @router.post("/projects", status_code=201)

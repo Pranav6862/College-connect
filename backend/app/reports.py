@@ -8,12 +8,11 @@ export. No student-level drill-down is exposed to faculty.
 """
 from collections import Counter, defaultdict
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.encoders import jsonable_encoder
-from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from typing import Literal
 from .auth import user, require_role
 from .db import connection
+from .paging import page, sql_limit, window
 from .schemas import Input, Decision
 
 router = APIRouter(prefix="/api", tags=["Faculty analytics and administration"])
@@ -103,24 +102,20 @@ def notifications(
     `unread=true` powers the bell badge so it can poll one small response instead
     of reloading the whole workspace.
     """
-    limit = max(0, min(int(limit), 200))
-    offset = max(0, int(offset))
+    limit, offset = window(limit, offset)
     where = "user_id=%s" + (" AND NOT read" if unread else "")
     with connection() as db:
         total = db.execute(
             f"SELECT count(*) AS n FROM notifications WHERE {where}", (current["id"],)
         ).fetchone()["n"]
-        page = f" LIMIT {limit} OFFSET {offset}" if limit else ""
         rows = db.execute(
             "SELECT id,text,path,read,created_at FROM notifications WHERE "
             + where
             + " ORDER BY created_at DESC"
-            + page,
+            + sql_limit(limit, offset),
             (current["id"],),
         ).fetchall()
-    return JSONResponse(
-        jsonable_encoder(rows), headers={"X-Total-Count": str(total)}
-    )
+    return page(rows, total, limit, offset)
 
 
 class ReadRequest(BaseModel):

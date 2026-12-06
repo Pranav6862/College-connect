@@ -22,12 +22,12 @@ Design rules:
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
 import urllib.error
 import urllib.request
-from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -128,9 +128,20 @@ def fetch(owner, repo):
         return {"state": "error", "detail": "GitHub returned an unexpected response."}
 
     readme = ""
-    code, text = _get(API.format(owner=owner, repo=repo) + "/readme", raw=True)
+    readme_url = API.format(owner=owner, repo=repo) + "/readme"
+    code, text = _get(readme_url, raw=True)
     if code == 200 and text:
-        readme = text[:4000]
+        # Without an Accept header for raw media the contents endpoint answers with
+        # JSON describing the file. Decode it so the cache holds text, not metadata.
+        try:
+            payload = json.loads(text)
+            if isinstance(payload, dict) and "content" in payload:
+                data = base64.b64decode(payload["content"]).decode("utf-8", "replace")
+            else:
+                data = text
+        except (ValueError, TypeError):
+            data = text
+        readme = data[:4000]
 
     topics = meta.get("topics") or []
     language = meta.get("language")
@@ -182,30 +193,39 @@ def store(owner, repo, data):
         )
 
 
-def resolve(url, refresh=False):
+def shaped(row, cached):
+    """The response shape for a cached repository.
+
+    One function, used by both the lookup and the project endpoint, so the two
+    cannot drift apart.
+    """
+    topics = list(row["topics"])
+    return {
+        "state": row["state"],
+        "owner": row["owner"],
+        "repo": row["repo"],
+        "full_name": row["full_name"],
+        "description": row["description"],
+        "language": row["language"],
+        "topics": topics,
+        "stars": row["stars"],
+        "forks": row["forks"],
+        "url": row["html_url"],
+        "readme": row["readme"],
+        "suggested_skills": suggest_skills(row["language"], topics),
+        "cached": cached,
+    }
+
+
+def resolve(url):
     """Cached lookup for a repository URL. Returns None when the URL is not GitHub."""
     parsed = parse(url)
     if not parsed:
         return None
     owner, repo = parsed
-    if not refresh:
-        row = cached(owner, repo)
-        if row:
-            return {
-                "state": row["state"],
-                "owner": row["owner"],
-                "repo": row["repo"],
-                "full_name": row["full_name"],
-                "description": row["description"],
-                "language": row["language"],
-                "topics": list(row["topics"]),
-                "stars": row["stars"],
-                "forks": row["forks"],
-                "url": row["html_url"],
-                "readme": row["readme"],
-                "suggested_skills": suggest_skills(row["language"], list(row["topics"])),
-                "cached": True,
-            }
+    row = cached(owner, repo)
+    if row:
+        return shaped(row, cached=True)
     data = fetch(owner, repo)
     store(owner, repo, data)
     data["cached"] = False

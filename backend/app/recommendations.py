@@ -202,6 +202,7 @@ def rank_pair(profile, project, role=None):
     keywords = extract_keywords(target)
     return {
         "score": round(score, 6),
+        "factorTotal": len(WEIGHTS),
         "components": {k: round(v, 6) for k, v in parts.items()},
         "weights": active,
         "reasons": reasons,

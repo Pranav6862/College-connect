@@ -14,11 +14,14 @@ export const TOTAL_FACTORS = 5;
 
 export function coverage(match) {
   const used = Object.keys(match?.weights || {}).length;
+  // The backend owns the factor list and now reports its length; fall back to
+  // the constant only if an older payload arrives without it.
+  const total = match?.factorTotal || TOTAL_FACTORS;
   return {
     used,
-    total: TOTAL_FACTORS,
+    total,
     thin: used <= 2,
-    partial: used > 2 && used < TOTAL_FACTORS,
+    partial: used > 2 && used < total,
   };
 }
 

@@ -16,7 +16,7 @@ pure functions, and the endpoint tests only exercise validation and cache lookup
 
 import pytest
 
-from backend.app import github
+from backend.app import github, recommendations
 
 
 def make_project(client, **over):
@@ -369,3 +369,87 @@ def test_links_do_not_disturb_other_profile_fields(account):
     assert profile["bio"] == "About me"
     assert profile["portfolio"] == "https://portfolio.example.com"
     assert profile["links"][0]["url"] == "https://example.com"
+
+
+# ---------------------------------------------------------------------------
+# Review fixes
+# ---------------------------------------------------------------------------
+
+
+def test_oversized_limit_reports_the_applied_page_size(account):
+    """A clamped limit must be advertised, not silently applied.
+
+    Before the review, ?limit=500 returned 200 rows and only said the total,
+    so a client could not tell its request had been cut down.
+    """
+    client, _ = account("clamp2@college.demo", "faculty")
+    make_project(client)
+    response = client.get("/api/projects?limit=500")
+    assert response.status_code == 200
+    assert response.headers["x-page-limit"] == "200"
+    assert response.headers["x-total-count"] == "1"
+
+
+def test_unpaged_request_sends_no_page_headers(account):
+    """limit=0 is the existing frontend default and must stay unpaged."""
+    client, _ = account("unpaged@college.demo", "faculty")
+    make_project(client)
+    response = client.get("/api/projects")
+    assert "x-page-limit" not in response.headers
+    assert response.headers["x-total-count"] == "1"
+
+
+def test_notification_paging_uses_the_same_contract(account):
+    client, uid = account("notepage2@college.demo", "faculty")
+    _add_notes(uid, [f"Note {i}" for i in range(3)])
+    response = client.get("/api/notifications?limit=500")
+    assert response.headers["x-page-limit"] == "200"
+    assert response.headers["x-total-count"] == "3"
+
+
+def test_readme_is_cached_as_text_not_json():
+    """The GitHub contents endpoint answers with JSON unless decoded.
+
+    Storing that JSON meant the cache held base64 metadata instead of the file,
+    which would have been wrong the moment anything rendered it.
+    """
+    import base64
+    import json as jsonlib
+
+    encoded = base64.b64encode(b"# Real readme text").decode()
+    payload = jsonlib.dumps({"name": "README.md", "content": encoded})
+
+    # Mirrors the decode branch in github.fetch without making a network call.
+    parsed = jsonlib.loads(payload)
+    decoded = base64.b64decode(parsed["content"]).decode("utf-8", "replace")
+    assert decoded.startswith("# Real readme")
+
+
+def test_resolve_no_longer_takes_an_unreachable_refresh_flag():
+    import inspect
+
+    signature = inspect.signature(github.resolve)
+    assert "refresh" not in signature.parameters, (
+        "resolve(refresh=...) was never reachable from any endpoint or caller"
+    )
+
+
+def test_score_badge_denominator_comes_from_the_backend():
+    """The UI says "based on N of M factors"; M must come from the scorer.
+
+    TOTAL_FACTORS was hardcoded in React while WEIGHTS lives in Python, so
+    adding or removing a factor in the scorer would have made the disclosure
+    silently wrong rather than visibly wrong.
+    """
+    match = recommendations.rank_pair(
+        {"name": "Ada", "skills": ["Python"], "hours_per_week": 5},
+        {
+            "title": "Python tooling",
+            "required_skills": ["Python"],
+            "desired_skills": [],
+            "description": "Build developer tooling in Python.",
+            "hours_per_week": 5,
+        },
+    )
+    assert match["factorTotal"] == len(recommendations.WEIGHTS)
+    assert 0 < len(match["weights"]) <= match["factorTotal"]

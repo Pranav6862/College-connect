@@ -17,7 +17,6 @@ import MobileBottomNav from "./components/layout/MobileBottomNav";
 import NativeSignInGate from "./components/layout/NativeSignInGate";
 import Toast from "./components/layout/Toast";
 import AppDialogs from "./components/layout/AppDialogs";
-import Forms from "./components/Forms";
 import { Empty } from "./components/UI";
 import LandingPage from "./pages/manage/LandingPage";
 

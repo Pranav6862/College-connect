@@ -77,8 +77,10 @@ async def safety(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "same-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    # The API only ever returns JSON, so nothing it serves may load a resource.
-    # This is deliberately strict: it is the API's policy, not the web app's.
+    # The API serves JSON and downloadable files, never a rendered document.
+    # Evidence files are sent with Content-Disposition: attachment by files.py,
+    # so nothing here is ever displayed inside the API's own origin, and the
+    # strictest policy is also the correct one.
     response.headers["Content-Security-Policy"] = (
         "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
     )
