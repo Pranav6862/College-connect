@@ -241,6 +241,27 @@ button:focus-visible {
 .workspace-v2 .sidebar .icon-button:hover {
   background: #355b43;
 }
+/* The close button is the only icon-button inside the sidebar chrome that must
+   disappear above the drawer breakpoint. .icon-button sets display:inline-flex
+   and workspace.css loads after styles.css, so without this the button stays in
+   the flow above the logo on tablet and desktop widths. */
+.workspace-v2 .sidebar .sidebar-close {
+  display: none;
+}
+@media (max-width: 700px) {
+  /* Transparent, not the shared white icon-button fill: a white block on the
+     dark sidebar hides the cross, which is drawn in a near-white colour. */
+  .workspace-v2 .sidebar .sidebar-close {
+    display: inline-flex;
+    background: transparent;
+    border-color: transparent;
+  }
+  .workspace-v2 .sidebar .sidebar-close:hover,
+  .workspace-v2 .sidebar .sidebar-close:focus-visible {
+    background: #355b43;
+    border-color: transparent;
+  }
+}
 .workspace-v2 .sidebar a:focus-visible,
 .workspace-v2 .sidebar button:focus-visible,
 .workspace-v2 .sidebar select:focus-visible {
