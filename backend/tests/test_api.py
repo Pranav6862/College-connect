@@ -334,6 +334,9 @@ def test_real_ai_excludes_members_and_filled_roles(account):
     student, _ = account("student@test.edu")
     other, _ = account("other@test.edu")
     pid = owner.post("/api/projects", json=project_body()).json()["id"]
+    # The student must evidence a skill the project asks for; an empty profile is
+    # not recommended (see test_recommendations.py).
+    student.put("/api/profile", json={"name": "student", "skills": ["Python"]})
     result = student.get("/api/recommendations/projects")
     assert result.status_code == 200, result.text
     assert any(r["project_id"] == pid and r["dimensions"] == 384 for r in result.json())

@@ -143,9 +143,13 @@ export default function WorkspaceSidebar({
           <Avatar name={initials(data.profile.name)} color="sage" />
           <div>
             <strong>{data.profile.name}</strong>
-            <span>
-              {data.profile.course} · {data.profile.year}
-            </span>
+            {(data.profile.course || data.profile.year) && (
+              <span>
+                {[data.profile.course, data.profile.year]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+            )}
           </div>
           <Settings size={16} />
         </Link>

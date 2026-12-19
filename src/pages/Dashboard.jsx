@@ -123,6 +123,7 @@ export default function Dashboard({ data, open }) {
               </div>
             </section>
           )}
+          {communityPosts.length > 0 && (
           <section className="dashboard-posts-section">
             <div className="section-heading">
               <h2>Student Posts</h2>
@@ -152,6 +153,7 @@ export default function Dashboard({ data, open }) {
               })}
             </div>
           </section>
+          )}
           <section className="teammate-section">
             <div className="section-heading">
               <h2>Meet your next teammate</h2>
@@ -276,7 +278,10 @@ export default function Dashboard({ data, open }) {
               </p>
             </div>
             <Link to="/workshops" className="text-link">
-              View workshop <ArrowUpRight size={16} />
+              {data.remote && !data.workshops[0]
+                ? "Browse workshops"
+                : "View workshop"}{" "}
+              <ArrowUpRight size={16} />
             </Link>
           </section>
         </aside>

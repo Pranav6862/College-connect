@@ -25,13 +25,18 @@ const icons = {
 export const Avatar = ({ name = "", color = "", small = false }) => (
   <span className={`avatar ${color} ${small ? "small" : ""}`}>{name}</span>
 );
-export const Tags = ({ items }) => (
-  <div className="tags">
-    {items.map((x) => (
-      <span key={x}>{x}</span>
-    ))}
-  </div>
-);
+// Empty entries are dropped so a blank skill never renders as an empty pill.
+export const Tags = ({ items = [] }) => {
+  const clean = items.filter((x) => String(x ?? "").trim());
+  if (!clean.length) return null;
+  return (
+    <div className="tags">
+      {clean.map((x) => (
+        <span key={x}>{x}</span>
+      ))}
+    </div>
+  );
+};
 // Whether a person wants to be put forward for new projects. One component so
 // the wording and the amber "not available" styling stay the same everywhere.
 export const AvailabilityBadge = ({ open = true }) => (

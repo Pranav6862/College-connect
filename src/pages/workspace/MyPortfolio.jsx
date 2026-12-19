@@ -49,7 +49,9 @@ export default function MyPortfolio({ data }) {
           <Link to="/posts">Create your first post</Link>
         </Empty>
       )}
-      <h2 className="section-title">Completed team projects</h2>
+      {data.teams.some((t) => t.status === "Completed") && (
+        <h2 className="section-title">Completed team projects</h2>
+      )}
       {data.teams
         .filter((t) => t.status === "Completed")
         .map((t) => (

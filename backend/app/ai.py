@@ -13,6 +13,7 @@ from .auth import user, require_role
 from .rate_limit import check
 from .db import connection
 from .profiles import OPEN_TO_PROJECTS
+from .recommendations_eligibility import eligible
 from .projects import project
 from .recommendations import rank_pair, model, skills
 
@@ -119,6 +120,7 @@ def recommend_projects(current=Depends(user)):
         {"project_id": p["id"], **compute(profile, p, r)}
         for p in candidates
         for r in p["roles"]
+        if eligible(profile, p, r)
     ]
     return sorted(results, key=lambda r: r["score"], reverse=True)
 
@@ -144,7 +146,13 @@ def recommend_members(pid: int, current=Depends(user)):
             + ") LIMIT 100",
             (current["college_id"], current["id"], pid),
         ).fetchall()
-        inputs = [(s, profile_data(db, s["id"])) for s in candidates]
+        # Score only candidates who can evidence a skill this project asks for.
+        # Everything below is unchanged for eligible students.
+        inputs = []
+        for s in candidates:
+            profile = profile_data(db, s["id"])
+            if any(eligible(profile, p, r) for r in p["roles"]):
+                inputs.append((s, profile))
     results = [
         {"student_id": s["id"], "name": s["name"], **compute(profile, p, r)}
         for s, profile in inputs

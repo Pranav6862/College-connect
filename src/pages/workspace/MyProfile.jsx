@@ -38,9 +38,9 @@ export default function MyProfile({ data, update, notify }) {
         />
         <div>
           <h1>{p.name}</h1>
-          <p>
-            {p.course} · {p.year}
-          </p>
+          {(p.course || p.year) && (
+            <p>{[p.course, p.year].filter(Boolean).join(" · ")}</p>
+          )}
         </div>
         <AvailabilityBadge open={p.open_to_projects !== false} />
       </div>
@@ -116,16 +116,36 @@ export default function MyProfile({ data, update, notify }) {
       ) : (
         <div className="detail-grid">
           <section className="panel">
-            <h2>About</h2>
-            <p>{p.bio}</p>
-            <h2>Self-declared skills</h2>
-            <Tags items={p.skills.split(",").map((x) => x.trim())} />
-            <h2>Interests</h2>
-            <p>{p.interests}</p>
-            <h2>Preferred role</h2>
-            <p>{p.role}</p>
-            <h2>Availability</h2>
-            <p>{p.availability}</p>
+            {p.bio && (
+              <>
+                <h2>About</h2>
+                <p>{p.bio}</p>
+              </>
+            )}
+            {p.skills.trim() && (
+              <>
+                <h2>Self-declared skills</h2>
+                <Tags items={p.skills.split(",").map((x) => x.trim())} />
+              </>
+            )}
+            {p.interests && (
+              <>
+                <h2>Interests</h2>
+                <p>{p.interests}</p>
+              </>
+            )}
+            {p.role && (
+              <>
+                <h2>Preferred role</h2>
+                <p>{p.role}</p>
+              </>
+            )}
+            {p.availability && (
+              <>
+                <h2>Availability</h2>
+                <p>{p.availability}</p>
+              </>
+            )}
             {p.portfolio && (
               <a
                 href={p.portfolio}
@@ -142,6 +162,19 @@ export default function MyProfile({ data, update, notify }) {
                   <LinkList links={p.links} />
                 </>
               )}
+              {/* An empty panel is worse than a prompt: say what is missing. */}
+              {!p.bio &&
+                !p.skills.trim() &&
+                !p.interests &&
+                !p.role &&
+                !p.availability &&
+                !p.portfolio &&
+                !(p.links?.length > 0) && (
+                  <p className="muted">
+                    Your profile is empty. Add a course, your skills and
+                    availability so teammates can find you.
+                  </p>
+                )}
           </section>
           <section>
             <div className="panel">
@@ -169,6 +202,12 @@ export default function MyProfile({ data, update, notify }) {
           <ActivityProfile posts={data.posts} own />
           <section className="panel">
             <h2>Recorded project participation</h2>
+            {!data.teams.some((t) => t.status === "Completed") && (
+              <p className="muted">
+                No completed team projects yet. Contributions appear here once a
+                project you joined is completed.
+              </p>
+            )}
             {data.teams
               .filter((t) => t.status === "Completed")
               .map((t) => {

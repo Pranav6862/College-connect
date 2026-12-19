@@ -22,7 +22,9 @@ export default function StudentPosts({ data, open }) {
         .split(" ")
         .map((s) => s[0])
         .join(""),
-      course: `${data.profile.course} · ${data.profile.year}`,
+      course: [data.profile.course, data.profile.year]
+        .filter(Boolean)
+        .join(" · "),
     },
   }));
   const all = [

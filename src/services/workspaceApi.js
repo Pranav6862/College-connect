@@ -19,6 +19,12 @@ const initialFor = (name) =>
     .split(" ")
     .map((s) => s[0])
     .join("");
+// Join the profile subtitle without leaving a dangling separator when one half
+// is blank (e.g. a course with no year yet).
+const courseLine = (course, year) => {
+  const parts = [course, year].map((x) => String(x || "").trim()).filter(Boolean);
+  return parts.length ? parts.join(" · ") : "Course not provided";
+};
 /**
  * Confirm the browser really kept the session before loading anything.
  *
@@ -107,7 +113,7 @@ export async function fetchWorkspace(knownSession) {
     name: p.name,
     initials: initialFor(p.name),
     skills: p.skills,
-    course: `${p.details?.course || "Course not provided"} · ${p.details?.year || ""}`,
+    course: courseLine(p.details?.course, p.details?.year),
     experience: "View activity evidence",
     color: "sage",
   });
@@ -321,7 +327,7 @@ export function applySavedProfile(data, saved) {
               ...person,
               ...saved,
               initials: initialFor(saved.name),
-              course: `${saved.course || "Course not provided"} · ${saved.year || ""}`,
+              course: courseLine(saved.course, saved.year),
             }
           : person,
       ),

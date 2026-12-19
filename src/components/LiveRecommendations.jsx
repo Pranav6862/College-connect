@@ -128,7 +128,13 @@ export default function LiveRecommendations({ data, project, open }) {
           {error}
         </p>
       )}
-      {matches?.length === 0 && <p>No eligible open roles found.</p>}
+      {matches?.length === 0 && (
+        <p>
+          No suitable matches yet. Recommendation needs at least one skill you
+          have declared or shown in your activity that this requirement asks
+          for.
+        </p>
+      )}
       {matches?.slice(0, 12).map((match) => {
         const person = project
           ? data.catalog.people.find((p) => p.id === match.student_id)

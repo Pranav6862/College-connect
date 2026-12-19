@@ -27,7 +27,7 @@ export default function PersonProfile({ data, open }) {
         <Avatar name={p.initials} color={p.color} />
         <div>
           <h1>{p.name}</h1>
-          <p>{p.course}</p>
+          {p.course && <p>{p.course}</p>}
         </div>
         <AvailabilityBadge open={p.open_to_projects !== false} />
         <button className="primary" onClick={() => open("invite", p)}>
@@ -36,14 +36,26 @@ export default function PersonProfile({ data, open }) {
       </div>
       <div className="detail-grid">
         <section className="panel">
-          <h2>{p.role}</h2>
+          {p.role && <h2>{p.role}</h2>}
           <Tags items={p.skills} />
-          <h2>Interests</h2>
-          <p>{p.interests}</p>
-          <h2>Project experience</h2>
-          <p>{p.experience}</p>
-          <h2>Availability</h2>
-          <p>{p.availability}</p>
+          {p.interests && (
+            <>
+              <h2>Interests</h2>
+              <p>{p.interests}</p>
+            </>
+          )}
+          {p.experience && (
+            <>
+              <h2>Project experience</h2>
+              <p>{p.experience}</p>
+            </>
+          )}
+          {p.availability && (
+            <>
+              <h2>Availability</h2>
+              <p>{p.availability}</p>
+            </>
+          )}
           {p.links?.length > 0 && (
             <>
               <h2>Links</h2>

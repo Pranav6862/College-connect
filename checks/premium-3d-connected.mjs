@@ -25,6 +25,28 @@ try {
   await page
     .getByText("student · Connected to PostgreSQL", { exact: true })
     .waitFor();
+  // Recommendations require at least one skill the student can evidence. The
+  // demo snapshot only stores course/role text, so declare one here; this is
+  // the same profile edit a student makes in the UI.
+  const profile = await page.request.get(baseURL + "/api/profile");
+  const { csrf } = await (
+    await page.request.get(baseURL + "/api/auth/session")
+  ).json();
+  assert.ok(profile.ok(), "Signed-in profile must be readable");
+  const original = await profile.json();
+  const declared = await page.request.put(baseURL + "/api/profile", {
+    headers: { "X-CSRF-Token": csrf },
+    data: { ...original, skills: ["Python"] },
+  });
+  assert.ok(declared.ok(), "Demo student must accept a declared skill");
+  // Put the profile back after the run so the check leaves no trace.
+  const restore = async () => {
+    await page.request.put(baseURL + "/api/profile", {
+      headers: { "X-CSRF-Token": csrf },
+      data: original,
+    });
+  };
+  process.once("exit", restore);
   await page.locator("a.brand").click();
   const responsePromise = page.waitForResponse((response) =>
     response.url().endsWith("/recommendations/projects"),
@@ -56,6 +78,7 @@ try {
     ),
     false,
   );
+  await restore();
   await page.goto(baseURL + "/account");
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   console.log(
