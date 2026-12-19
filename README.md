@@ -162,7 +162,7 @@ Open `http://localhost:5173`. For a production-style local run, use `npm run ser
 ## Testing
 
 ```sh
-# API tests: 31 tests against a separate database
+# API tests: 98 tests against a separate database
 export TEST_DATABASE_URL='postgresql://college_connect:CHANGE_ME@127.0.0.1:5432/college_connect_test'
 python -m pip install -r backend/requirements-dev.txt
 python -m pytest backend/tests -q

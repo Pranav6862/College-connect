@@ -154,7 +154,7 @@ BASE_URL=http://localhost:8081 npm run check:connected
 BASE_URL=http://localhost:8081 DEMO_PASSWORD='CollegeDemo!2026' npm run check:ui:connected
 ```
 
-Local browser tests verify demo UI, not backend persistence. Connected tests require the API/DB/demo setup and create demo records. The additional `npm run check:fixes` targets 8080 and expects explicitly enabled preview-header transport; it isn't a production/local-cookie requirement. See the verification reports for which modes were actually tested.
+Local browser tests verify demo UI, not backend persistence. Connected tests require the API/DB/demo setup and create demo records. The additional `npm run check:fixes` targets 8080 and expects explicitly enabled preview-header transport; it isn't a production/local-cookie requirement. `npm run check:auth` runs two scripts: `auth-timeout.mjs` needs only the running API, while `auth-access.mjs` creates real signup records and stops with a guard unless `AUTH_TEST_ISOLATED=true` is set against a dedicated test database and upload folder. See the verification reports for which modes were actually tested.
 
 ## 8. Hosted server commands
 
