@@ -154,6 +154,7 @@ export default function Dashboard({ data, open }) {
             </div>
           </section>
           )}
+          {people.length > 0 && (
           <section className="teammate-section">
             <div className="section-heading">
               <h2>Meet your next teammate</h2>
@@ -177,6 +178,7 @@ export default function Dashboard({ data, open }) {
               ))}
             </div>
           </section>
+          )}
         </div>
         <aside className="right-column">
           <section className="attention-panel">
