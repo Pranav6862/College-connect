@@ -2,6 +2,7 @@
   "appId": "com.example.collegeconnect",
   "appName": "College Connect",
   "webDir": "dist",
+  "android": { "minWebViewVersion": 111 },
   "server": { "androidScheme": "https", "cleartext": false },
   "plugins": {
     "CapacitorHttp": { "enabled": true },
