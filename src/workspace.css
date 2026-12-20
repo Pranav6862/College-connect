@@ -677,7 +677,7 @@ main {
   color: #486938;
   background: #fbfdf5;
   border-radius: 5px;
-  font-size: 9px;
+  font-size: 11px;
   gap: 4px;
   white-space: nowrap;
 }
@@ -690,7 +690,7 @@ main {
   background: #faf5e7;
 }
 .card-title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 650;
   color: #2a422f;
   line-height: 1.4;
@@ -702,7 +702,7 @@ main {
   color: #74896b;
 }
 .summary {
-  font-size: 12px;
+  font-size: 14px;
   color: #68795e;
   line-height: 1.75;
   min-height: 0;
@@ -718,7 +718,7 @@ main {
   background: #f0f4e9;
   color: #526943;
   border-radius: 5px;
-  font-size: 10px;
+  font-size: 11px;
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -726,7 +726,7 @@ main {
 .card-bottom {
   margin: 23px 0 16px;
   gap: 10px;
-  font-size: 10px;
+  font-size: 11px;
   color: #647959;
   align-items: center;
 }
@@ -746,7 +746,7 @@ main {
   padding: 15px 0;
   border-color: #e3e9dc;
   color: #587345;
-  font-size: 10px;
+  font-size: 12px;
   gap: 10px;
 }
 .card-view {
@@ -1415,13 +1415,13 @@ td select {
     min-height: 78px;
   }
   .project-cover .status {
-    font-size: 9px;
+    font-size: 11px;
   }
   .card-title {
     font-size: 19px;
   }
   .summary {
-    font-size: 13px;
+    font-size: 14px;
   }
   .tags > span {
     font-size: 11px;
@@ -1431,7 +1431,7 @@ td select {
     flex-wrap: wrap;
   }
   .card-foot {
-    font-size: 11px;
+    font-size: 12px;
   }
   .filter-panel {
     padding: 15px;
