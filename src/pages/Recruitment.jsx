@@ -227,27 +227,4 @@ export default function Recruitment({
       )}
     </>
   );
-
-      {removing && (
-        <ConfirmationDialog
-          title="Remove this project?"
-          confirmLabel="Remove project"
-          onClose={() => setRemoving(null)}
-          onConfirm={async () => {
-            await remove(`/projects/${removing.id}`);
-            await update("requirements", (rows) =>
-              (rows || []).filter((x) => x.id !== removing.id),
-            );
-          }}
-        >
-          <p>
-            <strong>{removing.title}</strong> will be withdrawn from the project
-            list. Applications, memberships and contributions stay in the
-            database, so nothing is lost.
-          </p>
-          <p className="muted">
-            A project with members can only be withdrawn by an administrator.
-          </p>
-        </ConfirmationDialog>
-      )}
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap } from "lucide-react";
-import { projects, people } from "../../data/mock";
+import { projects } from "../../data/mock";
 import CollaborationVisual from "../../components/experience/CollaborationVisual";
 import { ProjectCard } from "../../components/UI";
 

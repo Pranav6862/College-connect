@@ -3,7 +3,6 @@ import React from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Plus, Search, ArrowUpRight, FileText, Users } from "lucide-react";
 import useQueryState from "../hooks/useQueryState";
-import { communityPosts } from "../data/community";
 import { allPeople, campusActivity } from "../services/workspaceCatalog";
 import { Heading, Avatar, Tags, Empty } from "../components/UI";
 export default function StudentPosts({ data, open }) {

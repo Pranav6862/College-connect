@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, ArrowRight } from "lucide-react";
-import { projects, people } from "../../data/mock";
 import { allProjects, allPeople } from "../../services/workspaceCatalog";
 import ApplicantReview from "../../components/ApplicantReview";
 import { Heading, ProjectCard } from "../../components/UI";

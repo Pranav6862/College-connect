@@ -162,10 +162,12 @@ export default function useAccountAccess({
       // Never keep the password in memory after authentication succeeds.
       setFields((current) => ({ ...current, password: "" }));
       await loadWorkspace(session);
-    } catch (err) {
+    } catch (caught) {
       // No session object means the request itself failed: account stage.
-      if (!session && !err.stage)
-        err = new api.AccessError("account", err.message);
+      const err =
+        !session && !caught.stage
+          ? new api.AccessError("account", caught.message)
+          : caught;
       setError(explainFailure(err, { register, sessionCreated: Boolean(session) }));
     } finally {
       lock.current = false;

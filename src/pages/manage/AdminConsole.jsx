@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../../data/mock";
 import { allProjects } from "../../services/workspaceCatalog";
 import AdminUsers from "../../components/AdminUsers";
 import { Heading } from "../../components/UI";

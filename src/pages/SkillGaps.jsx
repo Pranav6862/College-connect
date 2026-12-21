@@ -4,13 +4,12 @@ import {
   Search,
   ArrowUpRight,
   CalendarDays,
-  ArrowRight,
   Users,
   FolderKanban,
   Info,
   Download,
 } from "lucide-react";
-import { Heading, Empty, Modal, Avatar } from "../components/UI";
+import { Heading, Empty, Modal } from "../components/UI";
 import { buildSkillGaps, normalizeSkill } from "../services/skillGapReport";
 
 /**

@@ -9,7 +9,7 @@
  * dropped by the server, so a student who has nothing to share is never forced
  * to invent a URL. Labels are optional too: a bare URL displays its hostname.
  */
-import React, { useState } from "react";
+import React from "react";
 import { ExternalLink, Plus, X } from "lucide-react";
 
 const MAX_LINKS = 10;

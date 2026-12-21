@@ -7,7 +7,6 @@
  * by backend/app/reports.py; this file keeps the local demo consistent with it.
  */
 import { projects, people } from "../data/mock";
-import { communityPosts } from "../data/community";
 import { splitSkills, normalize } from "./profileSignals";
 export const normalizeSkill = normalize;
 export const MIN_REPORT_GROUP = 5;

@@ -291,7 +291,7 @@ export async function fetchWorkspace(knownSession) {
       direction: c.sender_id === user.id ? "outgoing" : "incoming",
     })),
     workshops: workshops.map((w) => ({ ...w, skills: w.skills.join(", ") })),
-    registrations: registrations.map((r, i) => ({
+    registrations: registrations.map((r) => ({
       ...r,
       id: `${r.workshop_id}:${r.user_id}`,
       workshopId: r.workshop_id,

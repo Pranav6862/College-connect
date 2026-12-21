@@ -3,7 +3,7 @@ import { get } from "../services/api";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Users, ArrowUpRight } from "lucide-react";
 import { allProjects } from "../services/workspaceCatalog";
-import { Heading, Empty, Avatar } from "../components/UI";
+import { Heading, Empty } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { studentGaps, mentionsSkill } from "../services/studentGapAnalysis";
 export default function StudentSkillGaps({ data, open }) {

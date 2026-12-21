@@ -147,10 +147,13 @@ export async function request(path, { method = "GET", body } = {}) {
       if (controller.signal.aborted) throw error;
       throw new Error(
         "The server returned an unexpected response. Check the API connection and try again.",
+        { cause: error },
       );
     }
   } catch (error) {
-    throw new Error(describeFailure(error, path, controller.signal.aborted));
+    throw new Error(describeFailure(error, path, controller.signal.aborted), {
+      cause: error,
+    });
   } finally {
     clearTimeout(timer);
   }
