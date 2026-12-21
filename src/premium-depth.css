@@ -124,7 +124,7 @@
   height: 24%;
   left: 12%;
   top: 15%;
-  border-radius: 5px;
+  border-radius: 4px;
   background: #376548;
 }
 .static-stack em {
@@ -152,7 +152,7 @@
   height: 9%;
   background: #acc395;
   position: absolute;
-  border-radius: 3px;
+  border-radius: 4px;
   bottom: 11%;
   left: 12%;
 }
@@ -218,7 +218,7 @@
   background: #eef2e4;
   top: 65%;
   left: 20%;
-  border-radius: 6px;
+  border-radius: 4px;
   transform: rotate(-25deg) skew(8deg);
   box-shadow:
     5px 5px 0 #ccd7bb,
@@ -241,7 +241,7 @@
   height: 36px;
   left: 16px;
   top: 17px;
-  border-radius: 7px;
+  border-radius: 8px;
   background: #aac399;
   transform: rotate(-24deg) skew(12deg);
   box-shadow:
@@ -271,7 +271,7 @@
   background: #87a274;
   width: 19px;
   margin: 3px 0;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 .depth-mark b:last-child {
   width: 12px;
@@ -327,7 +327,7 @@
 .compatibility-score {
   padding: 10px 12px;
   border: 1px solid #c8d9b9;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #eaf1e2;
   color: #315d3d;
   font-size: 21px;

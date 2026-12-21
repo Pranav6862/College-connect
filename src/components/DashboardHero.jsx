@@ -67,7 +67,7 @@ export default function DashboardHero({ name, open }) {
               Post a Project Requirement
             </button>
             <button className="primary" onClick={() => open("post")}>
-              <Plus size={17} />
+              <Plus size={16} />
               Create Post
             </button>
           </div>

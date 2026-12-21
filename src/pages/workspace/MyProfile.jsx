@@ -189,10 +189,12 @@ export default function MyProfile({ data, update, notify }) {
               {!data.posts.length && (
                 <Link to="/posts">Add your first post</Link>
               )}
+              {/* Kept inside the panel so it shares the panel's padding and
+                  lines up with the content above instead of floating below. */}
+              <Link className="secondary portfolio-link" to="/portfolio">
+                View portfolio <ArrowUpRight size={15} />
+              </Link>
             </div>
-            <Link className="secondary" to="/portfolio">
-              View portfolio <ArrowUpRight size={15} />
-            </Link>
           </section>
         </div>
       )}

@@ -7,8 +7,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
   background: #fff;
-  border: 1px solid #dfe6d7;
-  border-radius: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 12px 32px #193e3008;
 }
@@ -149,7 +149,7 @@
   width: 100%;
   height: 46px;
   background: #fff;
-  border: 1px solid #d5dece;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 12px;
   padding: 12px 13px;
@@ -181,7 +181,7 @@
   inset: 1px 1px 1px auto;
   width: 44px;
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
   color: #7b8972;
   display: grid;
@@ -247,7 +247,7 @@
   color: #6f7667;
   margin: 24px 0 0;
   padding-top: 18px;
-  border-top: 1px solid #edf0e8;
+  border-top: 1px solid var(--border);
 }
 .account-private-note svg {
   flex-shrink: 0;
@@ -295,7 +295,7 @@
   height: 64px;
   background: #eaf1e1;
   color: #457043;
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 0 4px 0 #d9e5cc;
 }
 .account-connected > .eyebrow {
@@ -314,9 +314,9 @@
 .account-identity {
   padding: 20px;
   margin: 24px 0;
-  border: 1px solid #e0e7d8;
+  border: 1px solid var(--border);
   background: #f6f8f2;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow-wrap: anywhere;
 }
 .account-identity > strong,
@@ -418,7 +418,7 @@
   place-items: center;
   width: 49px;
   height: 45px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #38664a;
   color: #edf6e4;
   box-shadow: 0 3px 0 #224d35;
@@ -428,7 +428,7 @@
   width: 39px;
   height: 5px;
   background: #98b481;
-  border-radius: 3px;
+  border-radius: 4px;
   top: 35px;
   right: 23px;
 }
@@ -447,7 +447,7 @@
   background: #d8e3ca;
   display: block;
   margin: 9px 0;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 .account-art-lines b:nth-child(2) {
   width: 78%;
@@ -482,7 +482,7 @@
   place-items: center;
   width: 23px;
   height: 23px;
-  border-radius: 7px;
+  border-radius: 8px;
   background: #edf3e5;
   color: #688a4e;
 }
@@ -496,7 +496,7 @@
   color: #6e8d55;
   right: -45px;
   top: -12px;
-  border-radius: 11px;
+  border-radius: 12px;
   transform: translateZ(37px) rotate(13deg);
   box-shadow:
     0 5px 0 #c3d4b2,
@@ -579,7 +579,7 @@
 @media (max-width: 700px) {
   .account-access {
     grid-template-columns: minmax(0, 1fr);
-    border-radius: 14px;
+    border-radius: 12px;
   }
   .account-form-panel {
     grid-row: 1;

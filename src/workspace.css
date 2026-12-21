@@ -1,17 +1,9 @@
 /* College Connect / visual workspace revision.
    Base feature styles and breakpoint behaviour stay in styles.css. This single
    layer owns the shared shell, dashboard, discovery cards and visual tokens. */
-:root {
-  --bg: #f5f6f0;
-  --surface: #fff;
-  --ink: #243b2e;
-  --muted: #617064;
-  --border: #dde4d9;
-  --radius: 14px;
-  --forest: #193e30;
-  --sidebar-width: 248px;
-  --surface-soft: #edf1e7;
-}
+/* Design tokens live in one place only: the :root block at the top of
+   styles.css. Nothing is duplicated here, so a token can never be defined
+   twice with two different values. */
 body {
   -webkit-font-smoothing: antialiased;
 }
@@ -40,7 +32,7 @@ select {
 input,
 textarea,
 select {
-  border-color: #d6dfd0;
+  border-color: var(--border);
   border-radius: 8px;
   min-height: 42px;
   font-size: 13px;
@@ -71,7 +63,7 @@ button:focus-visible {
 }
 .secondary {
   background: #fff;
-  border-color: #d4ddcd;
+  border-color: var(--border);
   color: #354e37;
 }
 .secondary:hover {
@@ -81,7 +73,7 @@ button:focus-visible {
 .icon-button {
   width: 38px;
   min-height: 38px;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 .text-link {
   font-size: 12px;
@@ -110,7 +102,7 @@ button:focus-visible {
   color: #254c35;
   width: 36px;
   height: 38px;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 .workspace-v2 .brand small {
   color: #b4c9a8;
@@ -121,7 +113,7 @@ button:focus-visible {
 .workspace-v2 .campus-switch {
   background: #244b3b;
   border: 1px solid #3c6048;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 13px 11px;
   margin: 30px 0 0;
 }
@@ -152,14 +144,14 @@ button:focus-visible {
   padding: 13px 14px;
   min-height: 46px;
   font-size: 13px;
-  border-radius: 9px;
+  border-radius: 8px;
   gap: 13px;
   border: 1px solid transparent;
 }
 .workspace-v2 .main-nav a.active {
   color: #244731;
   background: #e8efdc;
-  border-color: #e8efdc;
+  border-color: var(--border);
   font-weight: 650;
 }
 .workspace-v2 .main-nav a:hover:not(.active) {
@@ -169,7 +161,7 @@ button:focus-visible {
 .workspace-v2 .nav-count {
   color: #304c2c;
   background: #cfdcba;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 .workspace-v2 .sidebar-create {
   border-color: #43634d;
@@ -297,8 +289,8 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #e0e6d8;
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   padding: 7px 10px;
   color: #506649;
   font-size: 10px;
@@ -337,8 +329,8 @@ main {
   display: inline-flex;
   max-width: 100%;
   background: #e9eee2;
-  border: 1px solid #dde5d3;
-  border-radius: 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   gap: 3px;
   padding: 4px;
   margin: 0 0 27px;
@@ -350,7 +342,7 @@ main {
   font-size: 12px;
   color: #5b6f51;
   border: 0;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 .section-navigation > a.active {
   color: #244c32;
@@ -365,7 +357,7 @@ main {
 .dashboard-hero {
   padding: 27px 30px 28px;
   background: #e8eddd;
-  border: 1px solid #d9e2cd;
+  border: 1px solid var(--border);
   border-radius: 16px;
   margin-bottom: 18px;
 }
@@ -424,7 +416,6 @@ main {
   justify-content: flex-end;
 }
 .home-create-actions > .secondary {
-  font-size: 11px;
   background: #f8faf3;
   border-color: #cbd8be;
   max-width: none;
@@ -434,7 +425,7 @@ main {
   background: #fff;
   height: 51px;
   border: 1px solid #d2ddc5;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 6px 8px 6px 16px;
   color: #718463;
   gap: 12px;
@@ -459,7 +450,7 @@ main {
   place-items: center;
   background: #244f35;
   color: #fff;
-  border-radius: 7px;
+  border-radius: 8px;
 }
 .search-submit:hover {
   background: #173e29;
@@ -498,7 +489,7 @@ main {
   place-items: center;
   background: #eef3e5;
   color: #58743e;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .workspace-shortcuts > a > span:nth-child(2) {
   min-width: 0;
@@ -522,11 +513,11 @@ main {
 .dashboard-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 285px;
-  gap: 26px;
+  gap: 24px;
 }
 .section-heading {
   gap: 12px;
-  margin-bottom: 17px;
+  margin-bottom: 16px;
 }
 .section-heading h2 {
   font-size: 17px;
@@ -536,7 +527,7 @@ main {
   font-size: 11px;
 }
 .home-workspace {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 .workspace {
   padding: 19px;
@@ -547,7 +538,7 @@ main {
 .workspace-icon {
   background: #e8efdc;
   color: #57753c;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 .workspace strong {
   font-size: 14px;
@@ -601,8 +592,8 @@ main {
   align-items: flex-start;
 }
 .member-recommendation {
-  border: 1px solid #dce5d3;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   padding: 20px;
   margin-top: 16px;
   background: #fbfcf8;
@@ -619,8 +610,8 @@ main {
   display: flex;
   flex-direction: column;
   background: #fff;
-  border: 1px solid #dce4d5;
-  border-radius: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 0 21px;
   overflow: hidden;
   box-shadow: 0 2px 4px #18351d03;
@@ -641,7 +632,7 @@ main {
   padding: 18px 20px;
   margin: 0 -21px 21px;
   background: #eef2e6;
-  border-bottom: 1px solid #e1e7d8;
+  border-bottom: 1px solid var(--border);
 }
 .project-cover[data-theme="shield"] {
   background: #f2eee3;
@@ -660,7 +651,7 @@ main {
   height: 35px;
   background: #ffffff9e;
   color: #5a7543;
-  border-radius: 9px;
+  border-radius: 8px;
   flex: 0 0 35px;
 }
 .project-category {
@@ -676,7 +667,7 @@ main {
   border: 1px solid #ccdabd;
   color: #486938;
   background: #fbfdf5;
-  border-radius: 5px;
+  border-radius: 4px;
   font-size: 11px;
   gap: 4px;
   white-space: nowrap;
@@ -717,7 +708,7 @@ main {
   padding: 5px 8px;
   background: #f0f4e9;
   color: #526943;
-  border-radius: 5px;
+  border-radius: 4px;
   font-size: 11px;
   max-width: 100%;
   white-space: normal;
@@ -744,7 +735,7 @@ main {
 .card-foot {
   margin-top: auto;
   padding: 15px 0;
-  border-color: #e3e9dc;
+  border-color: var(--border);
   color: #587345;
   font-size: 12px;
   gap: 10px;
@@ -764,8 +755,8 @@ main {
 }
 .filter-panel {
   background: #fff;
-  border: 1px solid #dde5d5;
-  border-radius: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 20px;
   box-shadow: none;
 }
@@ -798,8 +789,8 @@ main {
 }
 .panel {
   background: #fff;
-  border-color: #dfe6d8;
-  border-radius: 13px;
+  border-color: var(--border);
+  border-radius: 12px;
   padding: 25px;
   box-shadow: none;
 }
@@ -814,8 +805,8 @@ main {
   font-size: 10px;
 }
 .right-column section {
-  border-radius: 13px;
-  margin-bottom: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
 }
 .attention-panel {
   border-color: #e2ddcb;
@@ -823,7 +814,7 @@ main {
 }
 .attention-panel > .section-heading {
   padding: 20px;
-  border-color: #e8e4d7;
+  border-color: var(--border);
 }
 .attention-panel h2 {
   font-size: 14px;
@@ -863,7 +854,7 @@ main {
 .application-note {
   padding: 19px 20px;
   color: #8c825f;
-  border-color: #e8e4d7;
+  border-color: var(--border);
 }
 .application-note strong {
   color: #6c654d;
@@ -907,8 +898,8 @@ main {
 }
 .dashboard-post-list {
   background: #fff;
-  border-radius: 13px;
-  border-color: #dde5d6;
+  border-radius: 12px;
+  border-color: var(--border);
   padding: 0 18px;
 }
 .dashboard-post-list > a {
@@ -922,9 +913,9 @@ main {
   color: #677d5b;
 }
 .people-row {
-  border-radius: 13px;
+  border-radius: 12px;
   background: #fff;
-  border-color: #dde5d6;
+  border-color: var(--border);
 }
 .person-mini {
   display: grid;
@@ -978,7 +969,7 @@ main {
   height: 76px;
   font-size: 24px;
   background: #fffdf6;
-  border: 3px solid #f8faf1;
+  border: 3px solid var(--border);
   color: #58753e;
 }
 .profile-header h1 {
@@ -1004,7 +995,7 @@ main {
 .state {
   background: #eaf2df;
   color: #54713e;
-  border-radius: 5px;
+  border-radius: 4px;
   font-size: 11px;
 }
 .state.amber {
@@ -1025,7 +1016,7 @@ th {
 td {
   font-size: 12px;
   padding: 19px 20px;
-  border-color: #e2e9da;
+  border-color: var(--border);
 }
 tbody tr:hover {
   background: #f8fbf3;
@@ -1051,7 +1042,7 @@ td select {
 .empty {
   background: #edf2e5;
   border: 1px dashed #c4d5b2;
-  border-radius: 13px;
+  border-radius: 12px;
   padding: 50px 20px;
   margin: 24px 0;
 }
@@ -1069,7 +1060,7 @@ td select {
 .notification-popover {
   width: 380px;
   max-width: calc(100vw - 24px);
-  border-radius: 13px;
+  border-radius: 12px;
   padding: 0;
   overflow: hidden;
   box-shadow: 0 10px 36px #14321d20;
@@ -1144,7 +1135,7 @@ td select {
 }
 .toast {
   max-width: calc(100vw - 32px);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .toast-error {
   background: #803b2e;
@@ -1239,7 +1230,7 @@ td select {
     gap: 8px;
     align-items: center;
     border: 1px solid #ded7be;
-    border-radius: 7px;
+    border-radius: 8px;
     background: #fbf8ef;
     color: #776332;
     padding: 9px 12px;
@@ -1301,7 +1292,7 @@ td select {
   }
   .dashboard-hero {
     padding: 22px 19px 20px;
-    border-radius: 13px;
+    border-radius: 12px;
   }
   .hero-eyebrow {
     margin-bottom: 23px;
@@ -1353,7 +1344,7 @@ td select {
   .workspace-shortcuts {
     margin-bottom: 26px;
     grid-template-columns: 1fr;
-    border-radius: 11px;
+    border-radius: 12px;
   }
   .workspace-shortcuts > a {
     padding: 14px 16px;
@@ -1362,7 +1353,7 @@ td select {
     gap: 12px;
   }
   .workspace-shortcuts > a:first-child {
-    border-radius: 11px 11px 0 0;
+    border-radius: 12px 12px 0 0;
   }
   .workspace-shortcuts > a:last-child {
     border: 0;
@@ -1651,7 +1642,7 @@ td select {
    --------------------------------------------------------------------------- */
 .profile-links-editor {
   border: 1px solid var(--line, #e2dfd4);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 14px 16px 16px;
   margin: 4px 0 16px;
 }
