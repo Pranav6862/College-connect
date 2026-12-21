@@ -1,0 +1,108 @@
+name: CI
+
+# Lint, test and build on every push and pull request to main.
+# No deployment: this workflow only proves the code still works.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: college_connect
+          POSTGRES_PASSWORD: college_connect
+          POSTGRES_DB: college_connect_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://college_connect:college_connect@127.0.0.1:5432/college_connect_ci
+      TEST_DATABASE_URL: postgresql://college_connect:college_connect@127.0.0.1:5432/college_connect_test
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # CPU wheel only; the default PyPI build pulls ~500 MB of CUDA.
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Lint Python (Ruff)
+        run: ruff check backend/
+
+      - name: Backend tests
+        run: |
+          python - <<'PY'
+          import psycopg
+          admin = "postgresql://college_connect:college_connect@127.0.0.1:5432/postgres"
+          with psycopg.connect(admin, autocommit=True) as conn:
+              if not conn.execute(
+                  "SELECT 1 FROM pg_database WHERE datname = 'college_connect_test'"
+              ).fetchone():
+                  conn.execute("CREATE DATABASE college_connect_test OWNER college_connect")
+          print("test database ready")
+          PY
+          python -m pytest backend/tests -q
+
+      - name: Lint frontend (ESLint)
+        run: npx eslint src
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Start API and preview server
+        run: |
+          nohup python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > /tmp/api.log 2>&1 &
+          nohup python scripts/serve-preview.py > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/docs > /dev/null \
+               && curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "servers failed to start"
+          tail -50 /tmp/api.log /tmp/preview.log
+          exit 1
+
+      - name: Browser checks
+        run: npm run check
