@@ -8,6 +8,8 @@ import "./styles.css";
 import "./workspace.css";
 import "./premium-depth.css";
 import "./account.css";
+// Tailwind goes last so it can see the tokens defined by the sheets above.
+import "./tailwind.css";
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <NativeLifecycle />

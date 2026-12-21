@@ -1,0 +1,54 @@
+/*
+ * Tailwind CSS — loaded last, after every hand-written stylesheet.
+ *
+ * Two deliberate choices:
+ *
+ * 1. Preflight (Tailwind's CSS reset) is NOT imported yet. The existing
+ *    stylesheets were written without it, so switching it on would silently
+ *    change list bullets, heading sizes, button chrome and image display on
+ *    pages that were never checked against a reset. It gets enabled only when
+ *    an actual component is migrated and verified.
+ *
+ * 2. The project palette is re-exposed as Tailwind theme values, so utilities
+ *    such as bg-surface, text-ink and border-line use exactly the same
+ *    colours as the hand-written CSS. One palette, two ways to write it.
+ *
+ * Until components are migrated, existing markup is untouched and nothing
+ * renders differently.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  /* ---- the project's own palette, as utilities ---- */
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-brand: var(--green);
+  --color-brand-dark: var(--green-dark);
+  --color-brand-soft: var(--green-light);
+  --color-line: var(--border);
+  --radius-card: var(--radius);
+
+  /* ---- the names shadcn/ui components expect, pointing at the SAME
+     colours above. There is one palette here, not a second one: adding a
+     shadcn component can never introduce a colour the app does not already
+     use. ---- */
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-primary: var(--green);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--green-light);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: #eef1ec;
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--green-light);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: #b42318;
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--green);
+}
