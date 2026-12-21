@@ -7,15 +7,17 @@ this module assembles the authorised input data, applies visibility and
 eligibility rules, and never invents scores, skills or achievements.
 """
 import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from .auth import user, require_role
-from .rate_limit import check
+
+from .auth import user
 from .db import connection
 from .profiles import OPEN_TO_PROJECTS
-from .recommendations_eligibility import eligible
 from .projects import project
-from .recommendations import rank_pair, model, skills
+from .rate_limit import check
+from .recommendations import rank_pair, skills
+from .recommendations_eligibility import eligible
 
 router = APIRouter(prefix="/api", tags=["Hybrid recommendations"])
 

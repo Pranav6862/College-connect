@@ -10,13 +10,19 @@ Session model: an opaque random token is stored in an HttpOnly cookie, and only
 its SHA-256 digest is kept in PostgreSQL, so a database leak cannot be replayed
 as a live login.
 """
+import hashlib
+import hmac
+import os
+import re
+import secrets
 from datetime import datetime, timedelta, timezone
-import hashlib, hmac, secrets, os, re
-from .rate_limit import check, address
-from fastapi import APIRouter, HTTPException, Request, Response, Depends
-from pydantic import BaseModel, Field, field_validator, ConfigDict
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
 from .cookies import cookie_options, partition_session_cookie, session_cookie_problem
 from .db import connection
+from .rate_limit import address, check
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 

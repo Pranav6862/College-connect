@@ -8,13 +8,15 @@ inside transactions with row locks so two simultaneous acceptances cannot
 overfill a role.
 """
 from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException
 from psycopg.types.json import Jsonb
+
+from .auth import require_role, user
 from .db import connection
-from .paging import page, sql_limit, window
 from .notifications import add as notify
-from .auth import user, require_role
-from .schemas import Project, Application, Invitation, Decision, Completion, Message
+from .paging import page, sql_limit, window
+from .schemas import Application, Completion, Decision, Invitation, Message, Project
 
 router = APIRouter(prefix="/api", tags=["Projects and participation"])
 
@@ -388,7 +390,9 @@ def complete(pid: int, body: Completion, current=Depends(user)):
 @router.post("/projects/{pid}/updates")
 def team_update(pid: int, body: Message, current=Depends(user)):
     with connection() as db:
-        p = project(db, pid, current)
+        # project() authorises: it raises 404 when the project is missing or
+        # hidden from this college. The row itself is not needed here.
+        project(db, pid, current)
         if not db.execute(
             "SELECT 1 FROM team_members WHERE project_id=%s AND user_id=%s",
             (pid, current["id"]),

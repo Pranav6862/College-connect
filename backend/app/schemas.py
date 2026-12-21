@@ -5,11 +5,11 @@ Request validation lives here when more than one router needs it. Validation in
 these models is a server-side guarantee; the matching HTML attributes are only a
 first line of feedback for the user.
 """
-from typing import Literal, Annotated
-from datetime import date
 import re
-from pydantic import BaseModel, Field, ConfigDict, StringConstraints, field_validator
+from datetime import date
+from typing import Annotated, Literal
 
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 Skill = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 # A link's label is optional so a student can paste a bare URL.

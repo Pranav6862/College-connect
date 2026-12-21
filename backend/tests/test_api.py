@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
-from backend.app.main import app
+
 from backend.app.db import connection
+from backend.app.main import app
 
 
 def post_body(**changes):
@@ -298,9 +299,12 @@ def test_private_file_bytes_removed_with_source(account):
 
 
 def test_rate_limiter():
-    from backend.app.rate_limit import check
+    import uuid
+
+    import pytest
     from fastapi import HTTPException
-    import pytest, uuid
+
+    from backend.app.rate_limit import check
 
     key = uuid.uuid4().hex
     check(key, 2, 60)
@@ -418,8 +422,9 @@ def _http_request():
 
 
 def test_embedded_cookie_flags_and_logout(monkeypatch):
-    from backend.app.cookies import cookie_options, partition_session_cookie
     from starlette.responses import Response
+
+    from backend.app.cookies import cookie_options, partition_session_cookie
 
     monkeypatch.setenv("COOKIE_PARTITIONED", "true")
     monkeypatch.delenv("COOKIE_SECURE", raising=False)

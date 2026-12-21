@@ -7,13 +7,15 @@ inferred, and powers moderation (hide/restore) plus the privacy-preserving CSV
 export. No student-level drill-down is exposed to faculty.
 """
 from collections import Counter, defaultdict
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from typing import Literal
-from .auth import user, require_role
+
+from .auth import require_role, user
 from .db import connection
 from .paging import page, sql_limit, window
-from .schemas import Input, Decision
+from .schemas import Decision, Input
 
 router = APIRouter(prefix="/api", tags=["Faculty analytics and administration"])
 MIN_GROUP = 5

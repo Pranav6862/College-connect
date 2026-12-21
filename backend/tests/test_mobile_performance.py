@@ -1,9 +1,11 @@
-from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+
 import pytest
 from psycopg.errors import DivisionByZero
-from backend.app.db import connection, pool
+
 from backend.app import profiles
+from backend.app.db import connection, pool
 
 
 def test_bounded_pool_reuses_and_resets_transactions():

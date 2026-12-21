@@ -10,6 +10,7 @@ import os
 import threading
 from contextlib import contextmanager
 from pathlib import Path
+
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 

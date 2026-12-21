@@ -6,12 +6,12 @@ review state, moderation), and the evidence files attached to a post or profile.
 Profile saves return the committed row so the UI can display exactly what the
 database accepted.
 """
-import json
 from fastapi import APIRouter, Depends, HTTPException
 from psycopg.types.json import Jsonb
+
 from .auth import user
 from .db import connection
-from .schemas import Profile, Post, Review, Input
+from .schemas import Input, Post, Profile, Review
 
 router = APIRouter(prefix="/api", tags=["Profiles and activity"])
 

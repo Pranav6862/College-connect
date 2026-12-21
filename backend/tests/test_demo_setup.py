@@ -1,10 +1,11 @@
-from fastapi.testclient import TestClient
-from backend.app.main import app
-from backend.app.db import connection
-from backend.app.seed import ensure_demo_accounts, DEMO_PASSWORD
-from backend.app.manage import reset_password, set_role
-from backend.app.auth import password_hash, verify
 import pytest
+from fastapi.testclient import TestClient
+
+from backend.app.auth import password_hash, verify
+from backend.app.db import connection
+from backend.app.main import app
+from backend.app.manage import reset_password, set_role
+from backend.app.seed import DEMO_PASSWORD, ensure_demo_accounts
 
 
 def login(role):

@@ -1,0 +1,32 @@
+# Ruff – Python linting and formatting for the College Connect backend.
+#
+#   ruff check backend/            # lint
+#   ruff check backend/ --fix      # apply the safe fixes
+#   ruff format path/to/file.py    # format a file you are editing
+#
+# The rules are intentionally small: real mistakes (F), style errors (E, W)
+# and import order (I). Nothing here changes how the code runs.
+
+line-length = 100
+target-version = "py310"
+exclude = [".venv", "node_modules", "dist", "build"]
+
+[lint]
+select = [
+    "E",  # pycodestyle errors   – syntax and style mistakes
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes             – unused imports, undefined names
+    "I",  # isort                – import order
+]
+
+ignore = [
+    # Line length is left out on purpose. The existing code is written at
+    # roughly 100–120 columns; reflowing it would produce a large diff that
+    # has nothing to do with the change being made.
+    "E501",
+]
+
+[lint.per-file-ignores]
+# Tests group imports under section headings so each block reads as one
+# topic. Keep that layout instead of forcing every import to the top.
+"backend/tests/*" = ["E402"]

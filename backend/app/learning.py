@@ -6,11 +6,13 @@ with a host, schedule, registration, attendance and a completion state. Host and
 role permissions are enforced here, never only in the browser.
 """
 from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException
-from .auth import user, require_role
+
+from .auth import require_role, user
 from .db import connection
 from .notifications import add as notify
-from .schemas import Exchange, Message, Decision, Workshop
+from .schemas import Decision, Exchange, Message, Workshop
 
 router = APIRouter(prefix="/api", tags=["Skill Exchange and workshops"])
 

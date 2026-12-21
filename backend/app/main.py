@@ -8,14 +8,16 @@ request body limit, security headers, error handling, and every domain router
 Read this file first to see which module owns which URL prefix. Business rules
 live in the routers themselves, not here.
 """
-from contextlib import asynccontextmanager
 import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from psycopg import IntegrityError, OperationalError
 from psycopg_pool import PoolTimeout, TooManyRequests
-from . import auth, profiles, projects, learning, files, reports, ai, github
-from .db import migrate, connection, close_pool
+
+from . import ai, auth, files, github, learning, profiles, projects, reports
+from .db import close_pool, connection, migrate
 
 
 @asynccontextmanager

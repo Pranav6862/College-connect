@@ -1,4 +1,4 @@
-from backend.app.recommendations import rank_pair, model
+from backend.app.recommendations import model, rank_pair
 
 
 def test_real_embeddings_hybrid_and_cold_start():

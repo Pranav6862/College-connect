@@ -25,9 +25,10 @@ Two deliberate rules:
 """
 
 import os
-from pathlib import Path
-from functools import lru_cache
 import re
+from functools import lru_cache
+from pathlib import Path
+
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 

@@ -1,5 +1,6 @@
-from backend.app.db import connection
 from test_api import post_body, project_body
+
+from backend.app.db import connection
 
 
 def test_faculty_role_demand_and_supply(account):

@@ -8,13 +8,14 @@ os.environ["DATABASE_URL"] = os.environ.get(
 os.environ["EVIDENCE_STORAGE"] = str(Path(__file__).resolve().parents[2] / ".cache" / "test-evidence")
 import pytest
 from fastapi.testclient import TestClient
+
+from backend.app.db import connection, migrate
 from backend.app.main import app
-from backend.app.db import migrate, connection
 
 
 @pytest.fixture(autouse=True)
 def clean_database():
-    from backend.app.rate_limit import _lock, _buckets
+    from backend.app.rate_limit import _buckets, _lock
 
     with _lock:
         _buckets.clear()
