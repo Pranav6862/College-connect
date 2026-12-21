@@ -96,6 +96,39 @@ Tests enforce the `_test` database suffix and isolate file bytes under the test 
 
 For fuller limitations and frontend verification, read the root README.
 
+## Malware scanning (ClamAV)
+
+Uploaded evidence files are scanned with ClamAV **before the bytes are written to disk**. An infected upload is refused with `400` and never stored; a file already marked infected is refused with `403` on download.
+
+**ClamAV is optional.** Without configuration nothing is scanned, uploads behave exactly as before, and local development needs no daemon and no extra package. This is what `backend/app/scanner.py` reports as `skipped`.
+
+To enable it for deployment, run `clamd` and set:
+
+```sh
+CLAMAV_HOST=127.0.0.1   # unset = scanning disabled
+CLAMAV_PORT=3310        # default
+CLAMAV_TIMEOUT=10       # seconds
+```
+
+Debian/Ubuntu:
+
+```sh
+sudo apt-get install clamav-daemon
+sudo freshclam          # download signatures
+sudo systemctl enable --now clamav-daemon
+```
+
+The result is stored in `files.scan_status`:
+
+| value | meaning | download |
+|---|---|---|
+| `skipped` | ClamAV not configured (local dev) | allowed |
+| `clean` | scanned, no threat | allowed |
+| `infected` | scanned, threat found | **blocked (403)** |
+| `error` | daemon configured but unreachable/timed out | allowed, failure logged |
+
+`error` fails open on purpose: a scanner outage must not lock students out of their own evidence or take the application down. Infected files are always blocked.
+
 ## Embedded preview session cookies
 
 When the HTTPS app is embedded on another site's page, `SameSite=Lax` cookies are not sent in that iframe. Run the API with `COOKIE_SECURE=true COOKIE_SAMESITE=none COOKIE_PARTITIONED=true` for that environment. The partitioned HttpOnly cookie retains CSRF protection and is cleared with matching flags at logout. Ordinary first-party/local HTTP development should retain the default Lax configuration. If a browser does not support embedded partitioned storage, open the preview in a new tab instead.
