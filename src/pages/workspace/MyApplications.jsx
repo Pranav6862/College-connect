@@ -3,31 +3,38 @@ import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
 import { Heading, Empty } from "../../components/UI";
 import { Button } from "../../components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
 export default function MyApplications({ data, update, notify, pending = false }) {
   const applications = data.remote
     ? data.applications.filter((a) => a.studentId === data.user.id)
     : data.applications;
   const [tabKey, setTabKey] = useQueryState("tab", "applications");
-  const tab = tabKey === "invitations" ? "Invitations" : "Applications";
-  const setTab = (value) => setTabKey(value.toLowerCase());
+  // Radix derives element ids from `value`, so values must be ids (no spaces).
+  const active = tabKey === "invitations" ? "invitations" : "applications";
+  const tab = active === "invitations" ? "Invitations" : "Applications";
   return (
     <>
       <Heading title="Applications & Invitations" />
-      <div className="tabs">
-        {["Applications", "Invitations"].map((x) => (
-          <button
-            className={tab === x ? "active" : ""}
-            onClick={() => setTab(x)}
-            key={x}
-          >
-            {x}{" "}
-            <span className="count">
-              {(x === "Applications" ? applications : data.invitations).length}
-            </span>
-          </button>
-        ))}
-      </div>
+      <Tabs value={active} onValueChange={setTabKey}>
+        <TabsList className="tabs">
+          {[
+            { value: "applications", label: "Applications" },
+            { value: "invitations", label: "Invitations" },
+          ].map((x) => (
+            <TabsTrigger
+              key={x.value}
+              value={x.value}
+              className={x.value === active ? "active" : ""}
+            >
+              {x.label}{" "}
+              <span className="count">
+                {(x.value === "applications" ? applications : data.invitations).length}
+              </span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value={active}>
       {tab === "Applications"
         ? applications.map((a) => (
             <div className="panel application-card" key={a.id}>
@@ -125,6 +132,8 @@ export default function MyApplications({ data, update, notify, pending = false }
       {!(tab === "Applications" ? applications : data.invitations).length && (
         <Empty title={`No ${tab.toLowerCase()} yet`} />
       )}
+        </TabsContent>
+      </Tabs>
     </>
   );
 }

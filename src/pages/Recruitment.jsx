@@ -8,6 +8,7 @@ import { Heading, Tags, Empty, Avatar } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { allPeople } from "../services/workspaceCatalog";
 import { Button } from "../components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
 export default function Recruitment({
   data,
   open,
@@ -22,9 +23,9 @@ export default function Recruitment({
   const people = allPeople(data);
   const location = useLocation();
   const [tabKey, setTabKey] = useQueryState("tab", "requirements");
-  const tab = tabKey === "sent" ? "Sent Invitations" : "My Requirements";
-  const setTab = (value) =>
-    setTabKey(value === "Sent Invitations" ? "sent" : "requirements");
+  // Radix derives element ids from `value`, so values must be ids (no spaces).
+  const active = tabKey === "sent" ? "sent" : "requirements";
+  const tab = active === "sent" ? "Sent Invitations" : "My Requirements";
   return (
     <>
       <Heading title="Project Recruitment">
@@ -33,22 +34,27 @@ export default function Recruitment({
           Post a Project Requirement
         </Button>
       </Heading>
-      <div className="tabs">
-        {["My Requirements", "Sent Invitations"].map((t) => (
-          <button
-            key={t}
-            className={tab === t ? "active" : ""}
-            onClick={() => setTab(t)}
-          >
-            {t}
-            <span className="count">
-              {t === "My Requirements"
-                ? data.requirements.length
-                : (data.sentInvitations || []).length}
-            </span>
-          </button>
-        ))}
-      </div>
+      <Tabs value={active} onValueChange={setTabKey}>
+        <TabsList className="tabs">
+          {[
+            { value: "requirements", label: "My Requirements" },
+            { value: "sent", label: "Sent Invitations" },
+          ].map((t) => (
+            <TabsTrigger
+              key={t.value}
+              value={t.value}
+              className={t.value === active ? "active" : ""}
+            >
+              {t.label}
+              <span className="count">
+                {t.value === "requirements"
+                  ? data.requirements.length
+                  : (data.sentInvitations || []).length}
+              </span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value={active}>
       {data.remote && tab === "My Requirements" && (
         <ApplicantReview
           data={data}
@@ -192,6 +198,8 @@ export default function Recruitment({
           </Link>
         </Empty>
       )}
+        </TabsContent>
+      </Tabs>
       <p className="evidence-notice">
         Prototype: invitations are saved in this browser, not delivered to other
         students.

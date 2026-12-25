@@ -79,10 +79,10 @@ await page
   .getByRole("button", { name: "Invitation saved" })
   .waitFor();
 await page.goto(base + "/recruitment");
-await page.getByRole("button", { name: "Sent Invitations" }).click();
+await page.getByRole("tab", { name: "Sent Invitations" }).click();
 await page.getByRole("heading", { name: "Rohan Das", exact: true }).waitFor();
 await page.reload();
-await page.getByRole("button", { name: "Sent Invitations" }).click();
+await page.getByRole("tab", { name: "Sent Invitations" }).click();
 await page.getByRole("heading", { name: "Rohan Das", exact: true }).waitFor();
 await page.getByRole("button", { name: "Withdraw", exact: true }).click();
 await page.getByText("Withdrawn", { exact: true }).waitFor();

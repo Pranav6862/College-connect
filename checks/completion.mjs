@@ -22,7 +22,7 @@ for (let i = 0; i < (await fields.count()); i++) {
 }
 await p.getByRole("button", { name: "Record completion", exact: true }).click();
 await p
-  .getByRole("button", { name: "Completed Projects", exact: true })
+  .getByRole("tab", { name: "Completed Projects", exact: true })
   .click();
 await p
   .getByText("Implemented accessible library search.", { exact: true })

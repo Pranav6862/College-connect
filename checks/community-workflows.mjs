@@ -9,7 +9,7 @@ await p
   .getByLabel("Message", { exact: true })
   .fill("I would like to learn interface design.");
 await p.getByRole("button", { name: "Save request" }).click();
-await p.getByRole("button", { name: /Connection requests/ }).click();
+await p.getByRole("tab", { name: /Connection requests/ }).click();
 await p.getByText("Pending", { exact: true }).waitFor();
 await p.reload();
 await p.getByRole("button", { name: "Withdraw request" }).click();

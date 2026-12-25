@@ -92,18 +92,18 @@ for (const label of [
     1,
   );
 await page
-  .getByRole("button", { name: "Completed Projects", exact: true })
+  .getByRole("tab", { name: "Completed Projects", exact: true })
   .click();
 await page.reload();
 await page
-  .getByRole("button", { name: "Completed Projects", exact: true })
+  .getByRole("tab", { name: "Completed Projects", exact: true })
   .waitFor();
 assert.match(
   await page.locator(".team-card").first().innerText(),
   /Campus event finder/,
 );
 await teams.getByRole("link", { name: /Applications & Invitations/ }).click();
-await page.getByRole("button", { name: /Invitations/ }).click();
+await page.getByRole("tab", { name: /Invitations/ }).click();
 await page.reload();
 assert.match(
   await page.locator(".application-card").first().innerText(),

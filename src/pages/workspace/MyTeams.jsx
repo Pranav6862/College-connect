@@ -4,31 +4,36 @@ import useQueryState from "../../hooks/useQueryState";
 import { teamParticipants } from "../../services/teamParticipation";
 import { Heading, Empty, Avatar } from "../../components/UI";
 import { Button } from "../../components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
 export default function MyTeams({ data, open }) {
   const [tabKey, setTabKey] = useQueryState("tab", "current");
-  const tab = tabKey === "completed" ? "Completed Projects" : "Current teams";
-  const setTab = (value) =>
-    setTabKey(value === "Completed Projects" ? "completed" : "current");
+  // Radix derives element ids from `value`, so values must be ids (no spaces).
+  const active = tabKey === "completed" ? "completed" : "current";
   const teams = data.teams.filter((t) =>
-    tab === "Completed Projects"
+    active === "completed"
       ? t.status === "Completed"
       : t.status !== "Completed",
   );
   return (
     <>
       <Heading title="My Teams" />
-      <div className="tabs">
-        {["Current teams", "Completed Projects"].map((t) => (
-          <button
-            key={t}
-            className={t === tab ? "active" : ""}
-            onClick={() => setTab(t)}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
+      <Tabs value={active} onValueChange={setTabKey}>
+        <TabsList className="tabs">
+          {[
+            { value: "current", label: "Current teams" },
+            { value: "completed", label: "Completed Projects" },
+          ].map((t) => (
+            <TabsTrigger
+              key={t.value}
+              value={t.value}
+              className={t.value === active ? "active" : ""}
+            >
+              {t.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value={active}>
       {teams.map((t) => (
         <section className="panel team-card" key={t.id}>
           <div className="section-heading">
@@ -100,6 +105,8 @@ export default function MyTeams({ data, open }) {
           </Link>
         </Empty>
       )}
+        </TabsContent>
+      </Tabs>
     </>
   );
 }

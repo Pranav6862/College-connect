@@ -231,7 +231,7 @@ await modal
   .getByRole("button", { name: "Record completion", exact: true })
   .click();
 await modal.waitFor({ state: "hidden" });
-await owner.getByRole("button", { name: /Completed Projects/ }).click();
+await owner.getByRole("tab", { name: /Completed Projects/ }).click();
 await owner
   .getByText("Implemented React charts and keyboard navigation.", {
     exact: true,

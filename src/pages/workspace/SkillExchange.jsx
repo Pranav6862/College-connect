@@ -5,6 +5,7 @@ import ConnectionRequests from "../../components/ConnectionRequests";
 import { Heading, Empty, Avatar } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
 export default function SkillExchange({ data, open, update, notify }) {
   const [tab, setTab] = useQueryState("tab", "discover");
@@ -23,21 +24,23 @@ export default function SkillExchange({ data, open, update, notify }) {
           Offer or request help
         </Button>
       </Heading>
-      <div className="tabs">
-        <button
-          className={tab === "discover" ? "active" : ""}
-          onClick={() => setTab("discover")}
-        >
-          Discover exchanges
-        </button>
-        <button
-          className={tab === "requests" ? "active" : ""}
-          onClick={() => setTab("requests")}
-        >
-          Connection requests{" "}
-          <span className="count">{(data.connections || []).length}</span>
-        </button>
-      </div>
+      <Tabs value={tab} onValueChange={setTab}>
+        <TabsList className="tabs">
+          <TabsTrigger
+            value="discover"
+            className={tab === "discover" ? "active" : ""}
+          >
+            Discover exchanges
+          </TabsTrigger>
+          <TabsTrigger
+            value="requests"
+            className={tab === "requests" ? "active" : ""}
+          >
+            Connection requests{" "}
+            <span className="count">{(data.connections || []).length}</span>
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value={tab}>
       {tab === "requests" ? (
         <ConnectionRequests data={data} update={update} notify={notify} />
       ) : (
@@ -109,6 +112,8 @@ export default function SkillExchange({ data, open, update, notify }) {
           {!list.length && <Empty title="No matching exchanges" />}
         </>
       )}
+        </TabsContent>
+      </Tabs>
     </>
   );
 }
