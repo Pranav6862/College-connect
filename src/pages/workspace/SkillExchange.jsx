@@ -62,7 +62,7 @@ export default function SkillExchange({ data, open, update, notify }) {
               ))}
             </select>
           </div>
-          <div className="people-grid">
+          <div className="people-grid grid grid-cols-2 gap-5">
             {list.map((x) => (
               <article className="panel exchange-card" key={x.id}>
                 <span

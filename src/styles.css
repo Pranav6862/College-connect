@@ -1240,11 +1240,6 @@ main {
   align-items: center;
   gap: 7px;
 }
-.people-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
 .person-card {
   margin: 0;
 }
@@ -1876,12 +1871,12 @@ td select {
   .dashboard-heading h1 {
     font-size: 25px;
   }
-  .detail-grid {
-    grid-template-columns: 1fr;
-  }
   .detail-grid > aside {
     grid-row: 1;
   }
+  /* Inclusive breakpoint kept in CSS on purpose: Tailwind's max-[950px] variant
+     compiles to `not all and (min-width:950px)`, which excludes exactly 950px
+     and would change the layout at that width. */
   .people-grid {
     grid-template-columns: 1fr;
   }

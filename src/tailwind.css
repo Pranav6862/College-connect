@@ -29,6 +29,10 @@
   --color-brand-soft: var(--green-light);
   --color-line: var(--border);
   --radius-card: var(--radius);
+  /* The card surfaces in stylesheets use 12px (workspace.css loads after
+     styles.css and wins). Named explicitly so card utilities cannot silently
+     fall back to Tailwind's own `rounded`, which is 4px. */
+  --radius-panel: 12px;
 
   /* ---- the names shadcn/ui components expect, pointing at the SAME
      colours above. There is one palette here, not a second one: adding a
