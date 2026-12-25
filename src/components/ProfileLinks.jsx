@@ -11,6 +11,7 @@
  */
 import React from "react";
 import { ExternalLink, Plus, X } from "lucide-react";
+import { Button } from "./ui/button";
 
 const MAX_LINKS = 10;
 const EMPTY = { label: "", url: "" };
@@ -78,24 +79,24 @@ export function LinkEditor({ value = [], onChange }) {
             value={row.url}
             onChange={(event) => write(index, { url: event.target.value })}
           />
-          <button
+          <Button
             type="button"
-            className="icon-button"
+             variant="ghost" className="icon-button"
             aria-label={`Remove link ${index + 1}`}
             onClick={() => remove(index)}
           >
             <X size={15} />
-          </button>
+          </Button>
         </div>
       ))}
-      <button
+      <Button
         type="button"
-        className="secondary"
+         variant="secondary"
         onClick={add}
         disabled={rows.length >= MAX_LINKS}
       >
         <Plus size={15} /> Add another link
-      </button>
+      </Button>
       {rows.length >= MAX_LINKS && (
         <p className="muted small">That is the maximum of {MAX_LINKS} links.</p>
       )}

@@ -5,6 +5,7 @@ import { Plus, Search, ArrowUpRight, FileText, Users } from "lucide-react";
 import useQueryState from "../hooks/useQueryState";
 import { allPeople, campusActivity } from "../services/workspaceCatalog";
 import { Heading, Avatar, Tags, Empty } from "../components/UI";
+import { Button } from "../components/ui/button";
 export default function StudentPosts({ data, open }) {
   const people = allPeople(data),
     communityPosts = campusActivity(data);
@@ -47,10 +48,10 @@ export default function StudentPosts({ data, open }) {
   return (
     <>
       <Heading title="Student Posts">
-        <button className="primary" onClick={() => open("post")}>
+        <Button  onClick={() => open("post")}>
           <Plus size={16} />
           Create Post
-        </button>
+        </Button>
       </Heading>
       <div className="posts-layout">
         <div>
@@ -125,7 +126,7 @@ export default function StudentPosts({ data, open }) {
                   </Link>
                   {data.remote && !p.isOwn && (
                     <button
-                      className="text-link"
+                       className="text-link"
                       onClick={() =>
                         open("report", {
                           entity_type: "post",
@@ -148,7 +149,7 @@ export default function StudentPosts({ data, open }) {
             {!filtered.length && (
               <Empty title="No matching posts">
                 <button
-                  className="text-link"
+                   className="text-link"
                   onClick={() => {
                     setParams({});
                   }}
@@ -188,9 +189,9 @@ export default function StudentPosts({ data, open }) {
                 }
               </strong>
             </div>
-            <Link to="/profile" className="secondary full">
+            <Button asChild variant="secondary" className="w-full"><Link to="/profile">
               View Activity & Learning <ArrowUpRight size={15} />
-            </Link>
+            </Link></Button>
             <p className="evidence-notice">
               Post topics stay separate from your self-declared skills.
             </p>
@@ -200,9 +201,9 @@ export default function StudentPosts({ data, open }) {
               <Users size={21} />
             </span>
             <h2>Looking for teammates?</h2>
-            <Link className="primary full" to="/recruitment">
+            <Button asChild className="w-full"><Link to="/recruitment">
               Project Recruitment <ArrowUpRight size={15} />
-            </Link>
+            </Link></Button>
           </section>
         </aside>
       </div>

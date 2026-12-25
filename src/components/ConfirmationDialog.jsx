@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Modal } from "./UI";
+import { Button } from "./ui/button";
 
 export default function ConfirmationDialog({
   title,
@@ -39,12 +40,12 @@ export default function ConfirmationDialog({
         </p>
       )}
       <div className="modal-actions">
-        <button className="secondary" disabled={busy} onClick={onClose}>
+        <Button  variant="secondary" disabled={busy} onClick={onClose}>
           Cancel
-        </button>
-        <button className="primary" disabled={busy} onClick={confirm}>
+        </Button>
+        <Button  disabled={busy} onClick={confirm}>
           {busy ? "Saving…" : confirmLabel}
-        </button>
+        </Button>
       </div>
     </Modal>
   );

@@ -6,6 +6,7 @@ import { people } from "../data/mock";
 import { getMemberSuggestions } from "../services/memberMatching";
 import { communityPosts } from "../data/community";
 import { Avatar, Tags } from "./UI";
+import { Button } from "./ui/button";
 export default function RecommendedMembers(props) {
   return props.data.remote ? (
     <LiveRecommendations {...props} />
@@ -41,9 +42,9 @@ function DemoRecommendedMembers({ project, data, open }) {
             Your roles and skills are saved. Browse students and invite them
             while recommendation services are not connected.
           </p>
-          <Link className="secondary" to="/teammates">
+          <Button asChild variant="secondary"><Link to="/teammates">
             Find Teammates <ArrowUpRight size={15} />
-          </Link>
+          </Link></Button>
         </div>
       ) : (
         suggestions.map((s) => {
@@ -114,8 +115,8 @@ function DemoRecommendedMembers({ project, data, open }) {
                 >
                   View profile
                 </Link>
-                <button
-                  className="secondary"
+                <Button
+                   variant="secondary"
                   disabled={invited || project.status !== "Recruiting"}
                   onClick={() =>
                     open("invite", {
@@ -130,7 +131,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                     : owned
                       ? "Invite to this project"
                       : "Invite to my project"}
-                </button>
+                </Button>
               </div>
             </article>
           );

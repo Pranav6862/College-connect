@@ -11,6 +11,7 @@ import EvidenceFiles from "../../components/EvidenceFiles";
 import useQueryState from "../../hooks/useQueryState";
 import { isFeatured } from "../../services/teamParticipation";
 import { Heading, Empty, Tags } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function MyPosts({ data, open, update, notify }) {
   const [cat, setCat] = useQueryState("category", "All categories");
@@ -20,10 +21,10 @@ export default function MyPosts({ data, open, update, notify }) {
   return (
     <>
       <Heading title="My Posts">
-        <button className="primary" onClick={() => open("post")}>
+        <Button  onClick={() => open("post")}>
           <Plus size={16} />
           Create Post
-        </button>
+        </Button>
       </Heading>
       <div className="post-profile-notice">
         <FileActivityIcon />
@@ -57,25 +58,25 @@ export default function MyPosts({ data, open, update, notify }) {
               {p.visibility === "private" && <span>Only me</span>}
               <time>{p.date}</time>
               <div className="row-actions">
-                <button
-                  className="icon-button"
+                <Button
+                   variant="ghost" className="icon-button"
                   aria-label={`Edit ${p.title}`}
                   onClick={() => open("post", p)}
                 >
                   <Pencil size={17} />
-                </button>
-                <button
-                  className="icon-button"
+                </Button>
+                <Button
+                   variant="ghost" className="icon-button"
                   aria-label={`Delete ${p.title}`}
                   onClick={() => open("delete", p)}
                 >
                   <Trash2 size={17} />
-                </button>
+                </Button>
               </div>
             </div>
             <h2>{p.title}</h2>
             <button
-              className="text-link"
+               className="text-link"
               onClick={() => {
                 update(
                   "posts",
@@ -123,9 +124,9 @@ export default function MyPosts({ data, open, update, notify }) {
         ))}
         {!posts.length && (
           <Empty title="No posts yet">
-            <button className="primary" onClick={() => open("post")}>
+            <Button  onClick={() => open("post")}>
               Create Post
-            </button>
+            </Button>
           </Empty>
         )}
       </div>

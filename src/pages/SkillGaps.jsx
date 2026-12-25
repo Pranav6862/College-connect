@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Heading, Empty, Modal } from "../components/UI";
 import { buildSkillGaps, normalizeSkill } from "../services/skillGapReport";
+import { Button } from "../components/ui/button";
 
 /**
  * How to display a gap value in the report table.
@@ -92,14 +93,14 @@ export default function SkillGaps({ data, open }) {
   return (
     <>
       <Heading title="Skill Gaps">
-        <button className="secondary" onClick={exportCSV}>
+        <Button  variant="secondary" onClick={exportCSV}>
           <Download size={16} />
           Export CSV
-        </button>
-        <Link className="secondary" to="/workshops">
+        </Button>
+        <Button asChild variant="secondary"><Link to="/workshops">
           <CalendarDays size={16} />
           Workshops
-        </Link>
+        </Link></Button>
       </Heading>
       <div className="skill-gap-overview">
         <div>
@@ -201,7 +202,7 @@ export default function SkillGaps({ data, open }) {
                   </th>
                   <td>
                     <button
-                      className="gap-number"
+                       className="gap-number"
                       aria-label={`${r.demand} projects requesting ${r.name}`}
                       onClick={() => setSelectedKey(r.key)}
                     >
@@ -210,7 +211,7 @@ export default function SkillGaps({ data, open }) {
                   </td>
                   <td>
                     <button
-                      className="gap-number"
+                       className="gap-number"
                       aria-label={`${r.supply} students listing ${r.name}`}
                       onClick={() => setSelectedKey(r.key)}
                     >
@@ -231,10 +232,10 @@ export default function SkillGaps({ data, open }) {
                     </span>
                   </td>
                   <td>
-                    <button className="secondary" onClick={() => plan(r)}>
+                    <Button  variant="secondary" onClick={() => plan(r)}>
                       <CalendarDays size={14} />
                       Plan workshop
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -244,7 +245,7 @@ export default function SkillGaps({ data, open }) {
       ) : (
         <Empty title="No matching skill gaps">
           <button
-            className="text-link"
+             className="text-link"
             onClick={() => {
               setQ("");
               setFilter("All requested skills");
@@ -338,13 +339,13 @@ export default function SkillGaps({ data, open }) {
             assessment or vacancy count.
           </p>
           <div className="modal-actions">
-            <button className="secondary" onClick={() => setSelectedKey(null)}>
+            <Button  variant="secondary" onClick={() => setSelectedKey(null)}>
               Close
-            </button>
-            <button className="primary" onClick={() => plan(selected)}>
+            </Button>
+            <Button  onClick={() => plan(selected)}>
               <CalendarDays size={16} />
               Plan {selected.name} workshop
-            </button>
+            </Button>
           </div>
         </Modal>
       )}

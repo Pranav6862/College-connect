@@ -4,6 +4,7 @@ import { ArrowRight, GraduationCap } from "lucide-react";
 import { projects } from "../../data/mock";
 import CollaborationVisual from "../../components/experience/CollaborationVisual";
 import { ProjectCard } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function LandingPage() {
   return (
@@ -17,9 +18,9 @@ export default function LandingPage() {
         </Link>
         <div>
           <Link to="/projects">Explore Projects</Link>
-          <Link className="primary" to="/">
+          <Button asChild><Link to="/">
             Enter workspace <ArrowRight size={16} />
-          </Link>
+          </Link></Button>
         </div>
       </nav>
       <section className="landing-hero premium-landing-hero">
@@ -32,12 +33,12 @@ export default function LandingPage() {
           </h1>
           <p>Find academic projects, build a team, and share what you make.</p>
           <div className="button-row">
-            <Link className="primary" to="/profile">
+            <Button asChild><Link to="/profile">
               Get started <ArrowRight size={16} />
-            </Link>
-            <Link className="secondary" to="/projects">
+            </Link></Button>
+            <Button asChild variant="secondary"><Link to="/projects">
               Explore Projects
-            </Link>
+            </Link></Button>
           </div>
         </div>
         <CollaborationVisual />

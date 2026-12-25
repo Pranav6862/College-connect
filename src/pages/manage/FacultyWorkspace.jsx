@@ -4,6 +4,7 @@ import { Plus, ArrowRight } from "lucide-react";
 import { allProjects, allPeople } from "../../services/workspaceCatalog";
 import ApplicantReview from "../../components/ApplicantReview";
 import { Heading, ProjectCard } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function FacultyWorkspace({ data, open, update, notify, view, pending = false }) {
   const people = allPeople(data),
@@ -29,10 +30,10 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           view === "applicants" ? "Review Applicants" : "Project Requirements"
         }
       >
-        <button className="primary" onClick={() => open("requirement")}>
+        <Button  onClick={() => open("requirement")}>
           <Plus size={16} />
           Post a Project Requirement
-        </button>
+        </Button>
       </Heading>
       <Link className="faculty-gap-link" to="/faculty/skill-gaps">
         <div>
@@ -66,18 +67,18 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   <span className="state">{decisions[p.id]}</span>
                 ) : (
                   <div className="button-row">
-                    <button
-                      className="secondary"
+                    <Button
+                       variant="secondary"
                       onClick={() => decision(p.id, "Declined")}
                     >
                       Decline
-                    </button>
-                    <button
-                      className="primary"
+                    </Button>
+                    <Button
+                      
                       onClick={() => decision(p.id, "Accepted")}
                     >
                       Accept
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -97,16 +98,16 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   Review applicants <ArrowRight size={15} />
                 </Link>
                 {p.status !== "Completed" && (
-                  <button
-                    className="secondary"
+                  <Button
+                     variant="secondary"
                     onClick={() => open("requirement", p)}
                   >
                     Edit requirement
-                  </button>
+                  </Button>
                 )}
                 {data.requirements.some((x) => x.id === p.id) && (
                   <button
-                    className="text-link"
+                     className="text-link"
                     onClick={() => {
                       update(
                         "requirements",

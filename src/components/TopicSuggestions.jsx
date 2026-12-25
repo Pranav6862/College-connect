@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { post } from "../services/api";
+import { Button } from "./ui/button";
 export default function TopicSuggestions({ source }) {
   const [topics, setTopics] = useState([]),
     [busy, setBusy] = useState(false),
@@ -8,7 +9,7 @@ export default function TopicSuggestions({ source }) {
     <>
       <button
         type="button"
-        className="text-link"
+         className="text-link"
         disabled={busy}
         onClick={async (e) => {
           const form = e.currentTarget.form;
@@ -39,9 +40,9 @@ export default function TopicSuggestions({ source }) {
           </p>
           <div className="button-row">
             {topics.map((topic) => (
-              <button
+              <Button
                 type="button"
-                className="secondary"
+                 variant="secondary"
                 key={topic.phrase}
                 onClick={(e) => {
                   const field = e.currentTarget.form.elements.skills;
@@ -61,7 +62,7 @@ export default function TopicSuggestions({ source }) {
                 }}
               >
                 {topic.phrase}
-              </button>
+              </Button>
             ))}
           </div>
         </>

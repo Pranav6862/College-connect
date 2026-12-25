@@ -4,6 +4,7 @@ import TopicSuggestions from "./TopicSuggestions";
 import * as api from "../services/api";
 import { splitSkills } from "../services/profileSignals";
 import { Modal } from "./UI";
+import { Button } from "./ui/button";
 const categories = [
   "Project showcase",
   "Personal experiment",
@@ -329,11 +330,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             </p>
           )}
           <div className="modal-actions">
-            <button className="secondary" onClick={close}>
+            <Button  variant="secondary" onClick={close}>
               Cancel
-            </button>
-            <button
-              className="danger"
+            </Button>
+            <Button
+               variant="destructive"
               disabled={saving}
               onClick={async () => {
                 setSaving(true);
@@ -351,7 +352,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               }}
             >
               Delete post
-            </button>
+            </Button>
           </div>
         </>
       ) : (
@@ -665,10 +666,10 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             </p>
           )}
           <div className="modal-actions">
-            <button type="button" className="secondary" onClick={close}>
+            <Button type="button"  variant="secondary" onClick={close}>
               Cancel
-            </button>
-            <button className="primary" type="submit" disabled={saving}>
+            </Button>
+            <Button  type="submit" disabled={saving}>
               {saving
                 ? "Saving…"
                 : {
@@ -684,7 +685,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                     activity: "Add update",
                     workshop: item?.id ? "Edit workshop" : "Publish workshop",
                   }[type]}
-            </button>
+            </Button>
           </div>
         </form>
       )}

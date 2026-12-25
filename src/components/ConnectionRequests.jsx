@@ -1,5 +1,6 @@
 import React from "react";
 import { Empty } from "./UI";
+import { Button } from "./ui/button";
 export default function ConnectionRequests({ data, update, notify }) {
   function change(id, status) {
     update("connections", (current) =>
@@ -30,26 +31,26 @@ export default function ConnectionRequests({ data, update, notify }) {
           {c.status === "Pending" &&
             (c.direction === "incoming" ? (
               <div className="button-row">
-                <button
-                  className="secondary"
+                <Button
+                   variant="secondary"
                   onClick={() => change(c.id, "Declined")}
                 >
                   Decline
-                </button>
-                <button
-                  className="primary"
+                </Button>
+                <Button
+                  
                   onClick={() => change(c.id, "Accepted")}
                 >
                   Accept
-                </button>
+                </Button>
               </div>
             ) : (
-              <button
-                className="secondary"
+              <Button
+                 variant="secondary"
                 onClick={() => change(c.id, "Withdrawn")}
               >
                 Withdraw request
-              </button>
+              </Button>
             ))}
         </article>
       ))}

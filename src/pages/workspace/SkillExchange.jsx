@@ -3,6 +3,7 @@ import { Plus, Clock } from "lucide-react";
 import useQueryState from "../../hooks/useQueryState";
 import ConnectionRequests from "../../components/ConnectionRequests";
 import { Heading, Empty, Avatar } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function SkillExchange({ data, open, update, notify }) {
   const [tab, setTab] = useQueryState("tab", "discover");
@@ -16,10 +17,10 @@ export default function SkillExchange({ data, open, update, notify }) {
   return (
     <>
       <Heading title="Skill Exchange">
-        <button className="primary" onClick={() => open("exchange")}>
+        <Button  onClick={() => open("exchange")}>
           <Plus size={16} />
           Offer or request help
-        </button>
+        </Button>
       </Heading>
       <div className="tabs">
         <button
@@ -75,8 +76,8 @@ export default function SkillExchange({ data, open, update, notify }) {
                   <Clock size={14} />
                   {x.availability}
                 </p>
-                <button
-                  className="secondary full"
+                <Button
+                   variant="secondary" className="w-full"
                   disabled={
                     x.ownerId !== "self" &&
                     (data.connections || []).some(
@@ -100,7 +101,7 @@ export default function SkillExchange({ data, open, update, notify }) {
                         ? "Request active"
                         : "Request saved"
                       : "Connect"}
-                </button>
+                </Button>
               </article>
             ))}
           </div>

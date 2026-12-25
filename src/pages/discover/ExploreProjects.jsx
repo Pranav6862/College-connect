@@ -5,6 +5,7 @@ import { discoverProjects } from "../../services/projectSearch";
 import useQueryState from "../../hooks/useQueryState";
 import { allProjects } from "../../services/workspaceCatalog";
 import { Heading, ProjectCard, Empty } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function ExploreProjects({ data, open }) {
   const [, setParams] = useSearchParams();
@@ -32,10 +33,10 @@ export default function ExploreProjects({ data, open }) {
         title="Explore Projects"
         description="Find a meaningful project. Bring what you know, learn what’s next."
       >
-        <button className="primary" onClick={() => open("requirement")}>
+        <Button  onClick={() => open("requirement")}>
           <Plus size={16} />
           Post a Project Requirement
-        </button>
+        </Button>
       </Heading>
       <div className="filter-panel">
         <div className="search-field">
@@ -88,7 +89,7 @@ export default function ExploreProjects({ data, open }) {
             )}
           </select>
           <button
-            className="text-link"
+             className="text-link"
             onClick={() => {
               setParams({});
             }}
@@ -126,9 +127,9 @@ export default function ExploreProjects({ data, open }) {
       ) : (
         <Empty title="No matching projects">
           <p>Try a broader topic or remove a filter.</p>
-          <button className="secondary" onClick={() => setParams({})}>
+          <Button  variant="secondary" onClick={() => setParams({})}>
             Clear search & filters
-          </button>
+          </Button>
         </Empty>
       )}
     </>

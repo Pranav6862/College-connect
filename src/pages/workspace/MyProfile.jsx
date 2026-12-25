@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Button } from "../../components/ui/button";
 import { Link } from "react-router-dom";
 import { Pencil, ExternalLink, ArrowUpRight } from "lucide-react";
 import { ownParticipation } from "../../services/teamParticipation";
@@ -23,10 +24,10 @@ export default function MyProfile({ data, update, notify }) {
   return (
     <>
       <Heading title="My Profile">
-        <button className="secondary" onClick={() => setEditing(!editing)}>
+        <Button variant="secondary" onClick={() => setEditing(!editing)}>
           <Pencil size={16} />
           {editing ? "Cancel" : "Edit profile"}
-        </button>
+        </Button>
       </Heading>
       <div className="profile-header panel">
         <Avatar
@@ -109,9 +110,9 @@ export default function MyProfile({ data, update, notify }) {
               {error}
             </p>
           )}
-          <button className="primary" disabled={saving}>
+          <Button disabled={saving}>
             {saving ? "Saving…" : "Save profile"}
-          </button>
+          </Button>
         </form>
       ) : (
         <div className="detail-grid">
@@ -191,9 +192,11 @@ export default function MyProfile({ data, update, notify }) {
               )}
               {/* Kept inside the panel so it shares the panel's padding and
                   lines up with the content above instead of floating below. */}
-              <Link className="secondary portfolio-link" to="/portfolio">
-                View portfolio <ArrowUpRight size={15} />
-              </Link>
+              <Button asChild variant="secondary" className="portfolio-link">
+                <Link to="/portfolio">
+                  View portfolio <ArrowUpRight size={15} />
+                </Link>
+              </Button>
             </div>
           </section>
         </div>

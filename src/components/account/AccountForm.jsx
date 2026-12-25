@@ -8,6 +8,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
+import { Button } from "../ui/button";
 
 export function AccountError({ access }) {
   return (
@@ -72,7 +73,7 @@ export default function AccountForm({ access }) {
     setCapsLock(false);
   }, [register]);
   return (
-    <div className="account-form-panel">
+    <div className="account-form-panel" data-server-health={health}>
       <div className="account-form-kicker">
         <LockKeyhole size={14} /> YOUR COLLEGE CONNECT ACCOUNT
       </div>
@@ -90,21 +91,19 @@ export default function AccountForm({ access }) {
             ? "Create a student account and find your people."
             : "Sign in to pick up where your ideas left off."}
       </p>
-      {/* The dot reports the API, not the account: it must not read as
-          "connected" when the session itself is what failed. */}
-      <div className={`account-server-status ${health}`} role="status">
-        <span />
-        {health === "checking"
-          ? "Checking server connection…"
-          : health === "ready"
-            ? "Campus server reachable"
-            : "Campus server is unavailable"}
-        {health === "offline" && (
+      {/* Health is surfaced only when it is a problem. A permanent
+          "server reachable" line is noise on a sign-in form, and showing a
+          healthy dot here could read as "connected" when the session itself
+          is what failed. The state stays on data-server-health for tests. */}
+      {health === "offline" && (
+        <div className="account-server-status offline" role="status">
+          <span />
+          Campus server is unavailable
           <button type="button" onClick={retryConnection}>
             <RefreshCw size={12} /> Retry connection
           </button>
-        )}
-      </div>
+        </div>
+      )}
       {health === "offline" && (
         <p className="auth-connection-help">
           The app can’t reach its server. Retry the connection before
@@ -113,8 +112,8 @@ export default function AccountForm({ access }) {
       )}
       <AccountError access={access} />
       {authenticated ? (
-        <button
-          className="primary account-submit"
+        <Button
+           className="account-submit"
           disabled={busy || pending}
           onClick={retryWorkspace}
         >
@@ -128,7 +127,7 @@ export default function AccountForm({ access }) {
               Retry loading workspace <ArrowRight size={16} />
             </>
           )}
-        </button>
+        </Button>
       ) : (
         <form
           ref={formRef}
@@ -205,8 +204,8 @@ export default function AccountForm({ access }) {
                 Caps Lock is on.
               </p>
             )}
-            <button
-              className="primary account-submit"
+            <Button
+               className="account-submit"
               type="submit"
               disabled={busy || pending}
             >
@@ -225,7 +224,7 @@ export default function AccountForm({ access }) {
                   <ArrowRight size={17} />
                 </>
               )}
-            </button>
+            </Button>
           </fieldset>
           <div className="account-switch">
             <span>

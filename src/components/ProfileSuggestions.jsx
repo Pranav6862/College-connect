@@ -5,6 +5,7 @@ import {
   activitySuggestions,
   reviewedSignals,
 } from "../services/profileSignals";
+import { Button } from "./ui/button";
 export default function ProfileSuggestions({ data, update, notify }) {
   const [editing, setEditing] = useState(null);
   const suggestions = activitySuggestions(data);
@@ -92,24 +93,24 @@ export default function ProfileSuggestions({ data, update, notify }) {
                     <option value="interest">Interest</option>
                   </select>
                 </label>
-                <button className="primary" type="submit">
+                <Button  type="submit">
                   Save reviewed update
-                </button>
+                </Button>
               </form>
             )}
           </div>
           <div className="button-row">
-            <button className="text-link" onClick={() => save(s, "Dismissed")}>
+            <button  className="text-link" onClick={() => save(s, "Dismissed")}>
               Dismiss
             </button>
-            <button
-              className="secondary"
+            <Button
+               variant="secondary"
               aria-label={`Review ${s.skill} from ${s.post.title}`}
               onClick={() => setEditing(editing === s.id ? null : s.id)}
             >
               <Pencil size={14} />
               Review
-            </button>
+            </Button>
           </div>
         </div>
       ))}
@@ -130,7 +131,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
                 </p>
               </div>
               <button
-                className="text-link"
+                 className="text-link"
                 onClick={() => save(s, "Dismissed")}
               >
                 Remove update

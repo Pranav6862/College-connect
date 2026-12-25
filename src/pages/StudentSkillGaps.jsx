@@ -6,6 +6,7 @@ import { allProjects } from "../services/workspaceCatalog";
 import { Heading, Empty } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { studentGaps, mentionsSkill } from "../services/studentGapAnalysis";
+import { Button } from "../components/ui/button";
 export default function StudentSkillGaps({ data, open }) {
   const { id } = useParams();
   const p = allProjects(data).find((p) => String(p.id) === id);
@@ -25,7 +26,7 @@ export default function StudentSkillGaps({ data, open }) {
     return () => { active = false; };
   }, [data.remote, p, selected, data.profile, data.posts, data.profileReviews, retry]);
   if (!p) return <Empty title="Project not found" />;
-  if (data.remote && gapError) return <div className="panel" role="alert"><p>{gapError}</p><button className="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</button></div>;
+  if (data.remote && gapError) return <div className="panel" role="alert"><p>{gapError}</p><Button  variant="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</Button></div>;
   if (data.remote && (!remoteGaps || remoteGaps.role !== selected || remoteGaps.projectId !== p.id)) return <div className="panel" role="status">Loading skill gaps…</div>;
   const gaps = data.remote ? {
     ...remoteGaps,
@@ -42,9 +43,9 @@ export default function StudentSkillGaps({ data, open }) {
         {p.title}
       </Link>
       <Heading title="Your Skill Gaps">
-        <Link className="secondary" to="/profile#profile-updates">
+        <Button asChild variant="secondary"><Link to="/profile#profile-updates">
           Review profile updates
-        </Link>
+        </Link></Button>
       </Heading>
       <div className="panel">
         <label className="field-label">
@@ -130,12 +131,12 @@ export default function StudentSkillGaps({ data, open }) {
                           {offer.skill} · {offer.availability}
                         </p>
                       </div>
-                      <button
-                        className="secondary"
+                      <Button
+                         variant="secondary"
                         onClick={() => open("connect", offer)}
                       >
                         Connect
-                      </button>
+                      </Button>
                     </div>
                   ))
                 ) : (

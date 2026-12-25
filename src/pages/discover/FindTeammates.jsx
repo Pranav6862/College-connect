@@ -9,6 +9,7 @@ import {
   Tags,
   Empty,
 } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function Teammates({ data, open }) {
   const people = availablePeople(data).filter(
@@ -98,16 +99,12 @@ export default function Teammates({ data, open }) {
               <span>{p.experience}</span>
             </div>
             <div className="button-row">
-              <Link
-                className="secondary"
-                to={`/people/${p.id}`}
-                state={{ from: location.pathname + location.search }}
-              >
+              <Button asChild variant="secondary"><Link to={`/people/${p.id}`} state={{ from: location.pathname + location.search }}>
                 View profile
-              </Link>
-              <button className="primary" onClick={() => open("invite", p)}>
+              </Link></Button>
+              <Button  onClick={() => open("invite", p)}>
                 Invite to team
-              </button>
+              </Button>
             </div>
           </article>
         ))}

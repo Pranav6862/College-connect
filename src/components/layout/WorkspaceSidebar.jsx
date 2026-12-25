@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { GraduationCap, Plus, Settings, X } from "lucide-react";
 import { Avatar } from "../UI";
 import initials from "../../utils/initials";
+import { Button } from "../ui/button";
 
 /**
  * WorkspaceSidebar
@@ -54,13 +55,13 @@ export default function WorkspaceSidebar({
       aria-label="Workspace navigation"
       className={`sidebar ${drawerOpen ? "is-open" : ""}`}
     >
-      <button
-        className="icon-button sidebar-close"
+      <Button
+         variant="ghost" className="icon-button sidebar-close"
         aria-label="Close navigation"
         onClick={onClose}
       >
         <X size={20} />
-      </button>
+      </Button>
       <Link className="brand" to="/">
         <span className="brand-mark">
           <GraduationCap size={24} />
@@ -105,7 +106,7 @@ export default function WorkspaceSidebar({
       </nav>
       {role === "student" && (
         <button
-          className="sidebar-create"
+           className="sidebar-create"
           onClick={() => {
             onNavigate();
             onOpenModal("post");

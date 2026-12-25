@@ -206,9 +206,12 @@ try {
   await offline.page
     .getByRole("button", { name: "Retry connection", exact: true })
     .click();
+  // Health is only rendered when it is a problem, so recovery is proven by
+  // the panel's own state reaching "ready" and the error being gone.
+  await offline.page.locator('[data-server-health="ready"]').waitFor();
   await offline.page
-    .getByText("Campus server reachable", { exact: true })
-    .waitFor();
+    .getByText("Campus server is unavailable", { exact: false })
+    .waitFor({ state: "detached" });
   await offline.page.route("**/api/auth/login", (route) => route.abort());
   await credentials(offline.page);
   await offline.page

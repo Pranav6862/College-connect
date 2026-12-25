@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { allProjects } from "../../services/workspaceCatalog";
 import AdminUsers from "../../components/AdminUsers";
 import { Heading } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function AdminConsole({ data, update, notify, view }) {
   const projects = allProjects(data);
@@ -62,8 +63,8 @@ export default function AdminConsole({ data, update, notify, view }) {
                 </div>
                 <span className="state">Report: {r.status}</span>
                 {data.remote && r.moderation_hidden !== null && (
-                  <button
-                    className="secondary"
+                  <Button
+                     variant="secondary"
                     onClick={() => {
                       update(
                         "reports",
@@ -81,11 +82,11 @@ export default function AdminConsole({ data, update, notify, view }) {
                     }}
                   >
                     {r.moderation_hidden ? "Restore content" : "Hide content"}
-                  </button>
+                  </Button>
                 )}
                 {r.status === "Open" && (
-                  <button
-                    className="secondary"
+                  <Button
+                     variant="secondary"
                     onClick={() => {
                       update(
                         "reports",
@@ -97,7 +98,7 @@ export default function AdminConsole({ data, update, notify, view }) {
                     }}
                   >
                     {data.remote ? "Resolve report" : "Resolve"}
-                  </button>
+                  </Button>
                 )}
               </div>
             ))}

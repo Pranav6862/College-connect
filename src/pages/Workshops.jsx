@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Heading, Modal, Empty } from "../components/UI";
 import { Plus, Pencil } from "lucide-react";
+import { Button } from "../components/ui/button";
 export default function Workshops({ data, update, open, role, notify }) {
   const [cancel, setCancel] = useState(null),
     [attendees, setAttendees] = useState(null);
@@ -49,10 +50,10 @@ export default function Workshops({ data, update, open, role, notify }) {
     <>
       <Heading title="Workshops">
         {managing && (
-          <button className="primary" onClick={() => open("workshop")}>
+          <Button onClick={() => open("workshop")}>
             <Plus size={16} />
             Publish workshop
-          </button>
+          </Button>
         )}
       </Heading>
       {!data.workshops.length && <Empty title="No workshops listed" />}
@@ -81,17 +82,17 @@ export default function Workshops({ data, update, open, role, notify }) {
             <div className="button-row">
               {canManage(w) ? (
                 <>
-                  <button
-                    className="secondary"
+                  <Button
+                    variant="secondary"
                     disabled={status !== "Scheduled"}
                     onClick={() => open("workshop", w)}
                   >
                     <Pencil size={14} />
                     Edit workshop
-                  </button>
-                  <button className="secondary" onClick={() => setAttendees(w)}>
+                  </Button>
+                  <Button variant="secondary" onClick={() => setAttendees(w)}>
                     Registrations & attendance
-                  </button>
+                  </Button>
                   {status === "Scheduled" && (
                     <>
                       <button
@@ -101,29 +102,29 @@ export default function Workshops({ data, update, open, role, notify }) {
                         Cancel workshop
                       </button>
                       {(!data.remote || w.date <= today) && (
-                        <button
-                          className="secondary"
-                          onClick={() => {
-                            update(
-                              "workshops",
-                              data.workshops.map((row) =>
-                                row.id === w.id
-                                  ? { ...row, status: "Completed" }
-                                  : row,
-                              ),
-                            );
-                            notify("Workshop marked completed");
-                          }}
-                        >
-                          Mark completed
-                        </button>
+                      <Button
+                        variant="secondary"
+                        onClick={() => {
+                          update(
+                            "workshops",
+                            data.workshops.map((row) =>
+                              row.id === w.id
+                                ? { ...row, status: "Completed" }
+                                : row,
+                            ),
+                          );
+                          notify("Workshop marked completed");
+                        }}
+                      >
+                        Mark completed
+                      </Button>
                       )}
                     </>
                   )}
                 </>
               ) : (
-                <button
-                  className={registered ? "secondary" : "primary"}
+                <Button
+                  variant={registered ? "secondary" : "default"}
                   disabled={
                     status !== "Scheduled" || registered?.status === "Attended"
                   }
@@ -136,7 +137,7 @@ export default function Workshops({ data, update, open, role, notify }) {
                       : registered
                         ? "Cancel registration"
                         : "Register"}
-                </button>
+                </Button>
               )}
             </div>
           </section>
@@ -150,11 +151,11 @@ export default function Workshops({ data, update, open, role, notify }) {
             workshop.
           </p>
           <div className="modal-actions">
-            <button className="secondary" onClick={() => setCancel(null)}>
+            <Button variant="secondary" onClick={() => setCancel(null)}>
               Keep workshop
-            </button>
-            <button
-              className="danger"
+            </Button>
+            <Button
+              variant="destructive"
               onClick={() => {
                 update(
                   "workshops",
@@ -167,7 +168,7 @@ export default function Workshops({ data, update, open, role, notify }) {
               }}
             >
               Confirm cancellation
-            </button>
+            </Button>
           </div>
         </Modal>
       )}
@@ -196,8 +197,8 @@ export default function Workshops({ data, update, open, role, notify }) {
                   data.workshops.find((w) => w.id === attendees.id)?.status !==
                     "Cancelled" &&
                   (!data.remote || attendees.date <= today) && (
-                    <button
-                      className="secondary"
+                    <Button
+                      variant="secondary"
                       onClick={() => {
                         update(
                           "registrations",
@@ -209,7 +210,7 @@ export default function Workshops({ data, update, open, role, notify }) {
                       }}
                     >
                       Mark attended
-                    </button>
+                    </Button>
                   )}
               </div>
             ))}

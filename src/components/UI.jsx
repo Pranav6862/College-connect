@@ -14,6 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { Button } from "./ui/button";
 const icons = {
   leaf: Leaf,
   brain: Brain,
@@ -129,13 +130,13 @@ export function Modal({ title, onClose, children }) {
       >
         <div className="modal-heading">
           <h2 id="modal-title">{title}</h2>
-          <button
-            className="icon-button"
+          <Button
+             variant="ghost" className="icon-button"
             aria-label="Close dialog"
             onClick={onClose}
           >
             <X size={20} />
-          </button>
+          </Button>
         </div>
         {children}
       </section>

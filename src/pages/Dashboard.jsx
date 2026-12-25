@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { allProjects, allPeople, campusActivity } from "../services/workspaceCatalog";
 import { Avatar, ProjectCard } from "../components/UI";
+import { Button } from "../components/ui/button";
 export default function Dashboard({ data, open }) {
   const projects = allProjects(data),
     people = allPeople(data).filter(
@@ -205,12 +206,9 @@ export default function Dashboard({ data, open }) {
                   <p>
                     {x.from} invited you as a {x.role.toLowerCase()}.
                   </p>
-                  <Link
-                    className="secondary full"
-                    to="/applications?tab=invitations"
-                  >
+                  <Button asChild variant="secondary" className="w-full"><Link to="/applications?tab=invitations">
                     Review invitation <ArrowRight size={15} />
-                  </Link>
+                  </Link></Button>
                 </div>
               ))}
             {pendingApplications > 0 ? (

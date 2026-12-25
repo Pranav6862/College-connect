@@ -11,6 +11,7 @@ import {
   Search,
   Users,
 } from "lucide-react";
+import { Button } from "./ui/button";
 
 const shortcuts = [
   {
@@ -62,14 +63,14 @@ export default function DashboardHero({ name, open }) {
             </p>
           </div>
           <div className="heading-actions home-create-actions">
-            <button className="secondary" onClick={() => open("requirement")}>
+            <Button  variant="secondary" onClick={() => open("requirement")}>
               <Users size={16} />
               Post a Project Requirement
-            </button>
-            <button className="primary" onClick={() => open("post")}>
+            </Button>
+            <Button  onClick={() => open("post")}>
               <Plus size={16} />
               Create Post
-            </button>
+            </Button>
           </div>
         </div>
         <form
@@ -94,7 +95,7 @@ export default function DashboardHero({ name, open }) {
           />
           <button
             type="submit"
-            className="search-submit"
+             className="search-submit"
             aria-label="Find projects"
           >
             <ArrowRight size={19} />

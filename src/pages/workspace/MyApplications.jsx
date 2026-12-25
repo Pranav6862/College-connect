@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
 import { Heading, Empty } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function MyApplications({ data, update, notify, pending = false }) {
   const applications = data.remote
@@ -44,8 +45,8 @@ export default function MyApplications({ data, update, notify, pending = false }
                 {a.status}
               </span>
               {a.status === "Under review" && (
-                <button
-                  className="secondary"
+                <Button
+                   variant="secondary"
                   disabled={pending}
                   onClick={() => {
                     update(
@@ -58,7 +59,7 @@ export default function MyApplications({ data, update, notify, pending = false }
                   }}
                 >
                   Withdraw
-                </button>
+                </Button>
               )}
             </div>
           ))
@@ -73,8 +74,8 @@ export default function MyApplications({ data, update, notify, pending = false }
               <span className="state">{a.status}</span>
               {a.status === "Pending" && (
                 <div className="button-row">
-                  <button
-                    className="secondary"
+                  <Button
+                     variant="secondary"
                     disabled={pending}
                     onClick={() => {
                       update(
@@ -87,9 +88,9 @@ export default function MyApplications({ data, update, notify, pending = false }
                     }}
                   >
                     Decline
-                  </button>
-                  <button
-                    className="primary"
+                  </Button>
+                  <Button
+                    
                     disabled={pending}
                     onClick={() => {
                       update(
@@ -116,7 +117,7 @@ export default function MyApplications({ data, update, notify, pending = false }
                     }}
                   >
                     Accept invitation
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>

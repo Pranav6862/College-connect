@@ -8,14 +8,15 @@ import {
   Tags,
   Avatar,
 } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function MyPortfolio({ data }) {
   return (
     <>
       <Heading title="My Portfolio">
-        <Link className="secondary" to="/posts">
+        <Button asChild variant="secondary"><Link to="/posts">
           Manage posts
-        </Link>
+        </Link></Button>
       </Heading>
       <h2 className="section-title">Selected work</h2>
       <div className="portfolio-grid">

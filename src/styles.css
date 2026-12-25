@@ -40,11 +40,18 @@ body {
   margin: 0;
   font-size: 14px;
 }
-button,
+/* shadcn/ui buttons (data-slot="button") are excluded: Tailwind utilities are
+   layered, so this unlayered `font` shorthand would override the text-xs and
+   font-weight utilities the button component sets. Only the family is inherited
+   for them — see the rule below. */
+button:not([data-slot="button"]),
 input,
 textarea,
 select {
   font: inherit;
+}
+button[data-slot="button"] {
+  font-family: inherit;
 }
 button,
 a,
@@ -61,10 +68,12 @@ button {
   cursor: pointer;
 }
 a {
-  color: inherit;
   text-decoration: none;
 }
-button {
+a:not([data-slot="button"]) {
+  color: inherit;
+}
+button:not([data-slot="button"]) {
   color: inherit;
 }
 button:disabled {
@@ -98,7 +107,7 @@ p {
   color: #737a74;
   line-height: 1.7;
 }
-button {
+button:not([data-slot="button"]) {
   border: 0;
   background: none;
 }
@@ -133,59 +142,10 @@ select:focus {
   outline: 2px solid #7caa8f;
   outline-offset: 1px;
 }
-a:focus-visible,
-button:focus-visible {
+a:not([data-slot="button"]):focus-visible,
+button:not([data-slot="button"]):focus-visible {
   outline: 3px solid #6b997d;
   outline-offset: 4px;
-}
-button.primary,
-a.primary,
-.primary {
-  background: var(--green);
-  color: #fff;
-  border: 1px solid var(--green);
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 16px;
-  font-weight: 550;
-  font-size: 12px;
-  /* Matched to .secondary so paired buttons share one height. This selector
-     outranks the shared .primary,.secondary rule, so the shared value only
-     applied to .secondary and left pairs 3px out of alignment. */
-  min-height: 42px;
-  white-space: nowrap;
-}
-button.primary:hover,
-a.primary:hover {
-  background: var(--green-dark);
-}
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 4px;
-  font-weight: 550;
-  font-size: 12px;
-  min-height: 38px;
-}
-.secondary:hover {
-  background: #f3f6ef;
-}
-.danger {
-  background: #a83d36;
-  color: #fff;
-  padding: 11px 16px;
-  border-radius: 4px;
-}
-.full {
-  width: 100%;
 }
 .icon-button {
   display: inline-flex;
@@ -841,8 +801,6 @@ main {
   align-items: center;
   gap: 6px;
   margin-top: 16px;
-  color: #7b8d66 !important;
-  font-size: 9px !important;
 }
 .team-section {
   margin-top: 24px;
@@ -2308,10 +2266,6 @@ td select {
   font-size: 10px;
   color: #6c785f;
 }
-.person-mini .person-link {
-  font-size: 11px !important;
-  color: #536e40 !important;
-}
 .attention-item p {
   font-size: 12px;
   color: #69755e;
@@ -2430,12 +2384,6 @@ td select {
   }
   .person-mini .mini-skill {
     display: none;
-  }
-  .person-mini .person-link {
-    grid-column: 3 !important;
-    grid-row: 1/3 !important;
-    margin: 0;
-    font-size: 10px !important;
   }
   .right-column {
     grid-template-columns: 1fr;

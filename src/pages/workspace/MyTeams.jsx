@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
 import { teamParticipants } from "../../services/teamParticipation";
 import { Heading, Empty, Avatar } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function MyTeams({ data, open }) {
   const [tabKey, setTabKey] = useQueryState("tab", "current");
@@ -72,21 +73,21 @@ export default function MyTeams({ data, open }) {
               <p>{t.status === "Completed" ? t.contribution : t.activity}</p>
               <span className="muted">{t.date}</span>
               {t.status !== "Completed" && (
-                <button
-                  className="secondary"
+                <Button
+                   variant="secondary"
                   onClick={() => open("activity", t)}
                 >
                   Add update
-                </button>
+                </Button>
               )}
               {t.status !== "Completed" &&
                 (!data.remote || t.ownerId === data.user.id) && (
-                  <button
-                    className="secondary"
+                  <Button
+                     variant="secondary"
                     onClick={() => open("complete", t)}
                   >
                     Record completed project
-                  </button>
+                  </Button>
                 )}
             </div>
           </div>

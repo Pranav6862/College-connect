@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Modal } from "./UI";
 import { teamParticipants } from "../services/teamParticipation";
+import { Button } from "./ui/button";
 export default function TeamCompletion({
   team,
   data,
@@ -105,12 +106,12 @@ export default function TeamCompletion({
           </p>
         )}
         <div className="modal-actions">
-          <button className="secondary" type="button" onClick={onClose}>
+          <Button  variant="secondary" type="button" onClick={onClose}>
             Cancel
-          </button>
-          <button className="primary" disabled={saving}>
+          </Button>
+          <Button  disabled={saving}>
             {saving ? "Saving…" : "Record completion"}
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>

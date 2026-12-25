@@ -1,10 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import AccountArtwork from "../components/experience/AccountArtwork";
 import AccountForm, { AccountError } from "../components/account/AccountForm";
 import useAccountAccess from "../hooks/useAccountAccess";
 import { Heading } from "../components/UI";
+import { Button } from "../components/ui/button";
 
 export default function Account({ data, ...props }) {
   const access = useAccountAccess(props);
@@ -34,24 +35,24 @@ export default function Account({ data, ...props }) {
             </p>
           )}
           <AccountError access={access} />
-          <Link className="primary account-open" to="/">
+          <Button asChild className="account-open"><Link to="/">
             Open workspace <ArrowRight size={16} />
-          </Link>
+          </Link></Button>
           <div className="account-session-actions">
-            <button
-              className="secondary"
+            <Button
+               variant="secondary"
               disabled={busy || pending}
               onClick={refresh}
             >
               {phase === "refresh" ? "Refreshing…" : "Refresh workspace"}
-            </button>
-            <button
-              className="secondary"
+            </Button>
+            <Button
+               variant="secondary"
               disabled={busy || pending}
               onClick={signOut}
             >
               {phase === "logout" ? "Signing out…" : "Sign out"}
-            </button>
+            </Button>
           </div>
         </section>
       ) : (
@@ -73,10 +74,6 @@ export default function Account({ data, ...props }) {
                 Find your collaborators, build something meaningful, and make
                 your next idea happen.
               </p>
-            </div>
-            <div className="account-story-footer">
-              <ShieldCheck size={15} /> Your work. Your community. One
-              workspace.
             </div>
           </aside>
           <AccountForm access={access} />

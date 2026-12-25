@@ -7,6 +7,7 @@ import { Plus, Users, ArrowRight } from "lucide-react";
 import { Heading, Tags, Empty, Avatar } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { allPeople } from "../services/workspaceCatalog";
+import { Button } from "../components/ui/button";
 export default function Recruitment({
   data,
   open,
@@ -27,10 +28,10 @@ export default function Recruitment({
   return (
     <>
       <Heading title="Project Recruitment">
-        <button className="primary" onClick={() => open("requirement")}>
+        <Button  onClick={() => open("requirement")}>
           <Plus size={16} />
           Post a Project Requirement
-        </button>
+        </Button>
       </Heading>
       <div className="tabs">
         {["My Requirements", "Sent Invitations"].map((t) => (
@@ -84,36 +85,28 @@ export default function Recruitment({
                 </span>
               </div>
               <div className="recruitment-actions">
-                <Link
-                  className="primary"
-                  to={`/projects/${p.id}?context=recruitment#recommended-members`}
-                  state={{ from: location.pathname + location.search }}
-                >
+                <Button asChild><Link to={`/projects/${p.id}?context=recruitment#recommended-members`} state={{ from: location.pathname + location.search }}>
                   <Users size={16} />
                   View Recommended Members
-                </Link>
-                <Link
-                  className="secondary"
-                  to={`/projects/${p.id}?context=recruitment`}
-                  state={{ from: location.pathname + location.search }}
-                >
+                </Link></Button>
+                <Button asChild variant="secondary"><Link to={`/projects/${p.id}?context=recruitment`} state={{ from: location.pathname + location.search }}>
                   View requirement
-                </Link>
+                </Link></Button>
                 {p.status !== "Completed" && (
-                  <button
-                    className="secondary"
+                  <Button
+                     variant="secondary"
                     onClick={() => open("requirement", p)}
                   >
                     Edit requirement
-                  </button>
+                  </Button>
                 )}
                 {p.status !== "Completed" && (
-                  <button className="text-link" onClick={() => setRemoving(p)}>
+                  <button  className="text-link" onClick={() => setRemoving(p)}>
                     Remove project
                   </button>
                 )}
                 <button
-                  className="text-link"
+                   className="text-link"
                   disabled={p.status === "Completed"}
                   onClick={() => {
                     update(
@@ -147,10 +140,10 @@ export default function Recruitment({
         ) : (
           <Empty title="No project requirements yet">
             <p>Recruitment is separate from personal posts.</p>
-            <button className="primary" onClick={() => open("requirement")}>
+            <Button  onClick={() => open("requirement")}>
               <Plus size={16} />
               Post a Project Requirement
-            </button>
+            </Button>
           </Empty>
         )
       ) : (data.sentInvitations || []).length ? (
@@ -174,8 +167,8 @@ export default function Recruitment({
                   : i.status}
               </span>
               {i.status === "Sent" && (
-                <button
-                  className="secondary"
+                <Button
+                   variant="secondary"
                   onClick={() => {
                     update(
                       "sentInvitations",
@@ -187,7 +180,7 @@ export default function Recruitment({
                   }}
                 >
                   Withdraw
-                </button>
+                </Button>
               )}
             </article>
           );

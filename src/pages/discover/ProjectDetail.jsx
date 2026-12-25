@@ -16,6 +16,7 @@ import {
   Tags,
   Empty,
 } from "../../components/UI";
+import { Button } from "../../components/ui/button";
 
 export default function ProjectDetail({ data, open }) {
   const location = useLocation();
@@ -126,15 +127,11 @@ export default function ProjectDetail({ data, open }) {
               {p.level}
             </div>
             {p.reason && <div className="match-reason">{p.reason}</div>}
-            <Link
-              className="secondary full"
-              style={{ marginBottom: 12 }}
-              to={`/projects/${p.id}/skill-gaps`}
-            >
+            <Button asChild variant="secondary" className="w-full"><Link style={{ marginBottom: 12 }} to={`/projects/${p.id}/skill-gaps`}>
               Your Skill Gaps <ArrowUpRight size={15} />
-            </Link>
-            <button
-              className="primary full"
+            </Link></Button>
+            <Button
+               className="w-full"
               disabled={
                 applied ||
                 (data.remote && data.user.role !== "student") ||
@@ -165,13 +162,13 @@ export default function ProjectDetail({ data, open }) {
                           : p.members >= p.size
                             ? "Team is full"
                             : "Apply to project"}
-            </button>
+            </Button>
           </section>
         </aside>
       </div>
       {data.remote && (
         <button
-          className="text-link"
+           className="text-link"
           onClick={() =>
             open("report", { entity_type: "project", id: p.id, title: p.title })
           }

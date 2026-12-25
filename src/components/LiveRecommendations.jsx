@@ -4,6 +4,7 @@ import { get } from "../services/api";
 import { Compass } from "lucide-react";
 import { ScoreCoverage } from "./ScoreCoverage";
 import { Tags } from "./UI";
+import { Button } from "./ui/button";
 const labels = {
   semantic: "Semantic relevance",
   skills: "Self-declared skill alignment",
@@ -98,13 +99,13 @@ export default function LiveRecommendations({ data, project, open }) {
     <section className="panel recommended-members" id="recommended-members">
       <div className="section-heading">
         <h2>{project ? "Recommended Members" : "Projects for you"}</h2>
-        <button className="secondary" disabled={busy} onClick={load}>
+        <Button  variant="secondary" disabled={busy} onClick={load}>
           {busy
             ? "Analysing activity…"
             : matches
               ? "Refresh recommendations"
               : "Find matches"}
-        </button>
+        </Button>
       </div>
       <p className="evidence-notice">
         Uses saved campus activity, reviewed interests and self-declared
@@ -162,8 +163,8 @@ export default function LiveRecommendations({ data, project, open }) {
                 <p>{match.role}</p>
               </div>
               {person && (
-                <button
-                  className="primary"
+                <Button
+                  
                   disabled={data.sentInvitations.some(
                     (i) =>
                       i.personId === person.id &&
@@ -175,7 +176,7 @@ export default function LiveRecommendations({ data, project, open }) {
                   }
                 >
                   Invite to team
-                </button>
+                </Button>
               )}
             </div>
             {person && <Tags items={person.skills} />}

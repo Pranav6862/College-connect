@@ -5,6 +5,7 @@ import ActivityProfile from "../../components/ActivityProfile";
 import { allPeople, campusActivity } from "../../services/workspaceCatalog";
 import { Avatar, Tags, Empty, AvailabilityBadge } from "../../components/UI";
 import { LinkList } from "../../components/ProfileLinks";
+import { Button } from "../../components/ui/button";
 
 export default function PersonProfile({ data, open }) {
   const people = allPeople(data),
@@ -30,9 +31,9 @@ export default function PersonProfile({ data, open }) {
           {p.course && <p>{p.course}</p>}
         </div>
         <AvailabilityBadge open={p.open_to_projects !== false} />
-        <button className="primary" onClick={() => open("invite", p)}>
+        <Button  onClick={() => open("invite", p)}>
           Invite to team
-        </button>
+        </Button>
       </div>
       <div className="detail-grid">
         <section className="panel">

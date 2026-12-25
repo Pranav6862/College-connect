@@ -53,23 +53,6 @@ button:focus-visible {
   outline: 3px solid #80a76b;
   outline-offset: 3px;
 }
-.primary,
-.secondary {
-  border-radius: 8px;
-  min-height: 42px;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 11px 16px;
-}
-.secondary {
-  background: #fff;
-  border-color: var(--border);
-  color: #354e37;
-}
-.secondary:hover {
-  background: #f0f4e9;
-  border-color: #b9cbb0;
-}
 .icon-button {
   width: 38px;
   min-height: 38px;
@@ -823,7 +806,7 @@ main {
   padding: 20px;
 }
 .attention-type {
-  font-size: 9px;
+  font-size: 10px;
   color: #836f3f;
 }
 .tiny-icon {
@@ -884,17 +867,61 @@ main {
 .workshop-panel {
   background: #fff;
   padding: 20px;
+  /* Same rhythm as the post and teammate lists directly above it: identity on
+     the left, the action on the right. It used to put the action on its own
+     line under a full-width divider — the only list on the page that did. */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: start;
+}
+.workshop-panel > .section-heading {
+  grid-column: 1 / -1;
 }
 .workshop-panel h2 {
   font-size: 14px;
 }
+.workshop-info {
+  grid-row: 2;
+  grid-column: 2;
+}
 .workshop-info h3 {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+/* These labels were set at 7-9px against 12-14px on every neighbouring list,
+   which is what made the panel read as cheap. */
+.workshop-info .eyebrow {
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+.workshop-info p {
+  font-size: 12px;
+  margin-bottom: 0;
 }
 .workshop-date {
+  grid-row: 2;
+  grid-column: 1;
+  float: none;
+  margin: 0;
+  align-self: start;
   background: #eef3e4;
   border: 0;
   color: #5d7342;
+}
+.workshop-date span {
+  font-size: 10px;
+}
+.workshop-panel > .text-link {
+  grid-row: 2;
+  grid-column: 3;
+  align-self: center;
+  clear: none;
+  border-top: 0;
+  padding-top: 0;
+  font-size: 12px;
+  white-space: nowrap;
 }
 .dashboard-post-list {
   background: #fff;
@@ -905,11 +932,16 @@ main {
 .dashboard-post-list > a {
   padding: 18px 0;
 }
+/* Matched to the teammate and workshop rows beside it: 14px titles, 12px
+   meta. These sat at 13/10px and read smaller than its neighbours. */
 .dashboard-post-list > a strong {
-  font-size: 13px;
+  font-size: 14px;
 }
-.dashboard-post-list > a span,
-.dashboard-post-list > a small {
+/* :not(.avatar) is there for specificity only — styles.css sets this byline
+   with a two-class selector, which outranks a plain span selector. */
+.dashboard-post-list > a div > span:not(.avatar),
+.dashboard-post-list > a div > small {
+  font-size: 12px;
   color: #677d5b;
 }
 .people-row {
@@ -931,20 +963,23 @@ main {
   grid-row: span 4;
 }
 .person-mini > strong {
-  font-size: 12px;
+  font-size: 14px;
 }
+/* span:not(.avatar) also matches .person-link (it is a span) and outranks a
+   plain .person-link rule, so the link is named explicitly to keep its own
+   size and grid place. */
 .person-mini > span:not(.avatar) {
-  font-size: 10px;
+  font-size: 12px;
   color: #617956;
 }
 .mini-skill {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 5px;
   color: #6a795a;
 }
-.person-mini .person-link {
+.person-mini > span.person-link {
   margin-top: 9px;
-  font-size: 10px;
+  font-size: 12px;
   color: #466e3b;
 }
 .person-card {
@@ -1196,9 +1231,45 @@ td select {
   .people-row {
     grid-template-columns: 1fr;
   }
+  /* Stacked rows run full width, so five items stacked on a narrow left strip
+     left most of the row empty and read as crowded. Use the width instead:
+     identity on the left, the action on the right, type at a readable size. */
   .person-mini {
+    grid-template-columns: 37px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 18px 20px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
+  }
+  .person-mini > .avatar {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+  .person-mini > strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+  }
+  .person-mini > span:not(.avatar) {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+  }
+  .person-mini > .mini-skill {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  .person-mini > span.person-link {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+    font-size: 12px;
+    white-space: nowrap;
   }
   .person-mini:last-child {
     border-bottom: 0;
@@ -1452,24 +1523,47 @@ td select {
   .people-row {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Same treatment as the wider breakpoint: full-width rows keep identity on
+     the left and the action on the right rather than stacking four lines. */
   .person-mini {
-    padding: 18px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 16px;
     border: 0;
     border-bottom: 1px solid var(--border);
+  }
+  .person-mini > .avatar {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+  .person-mini > strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+  }
+  .person-mini > span:not(.avatar) {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+  }
+  .person-mini > .mini-skill {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 2px;
+    font-size: 12px;
   }
   .person-mini:last-child {
     border-bottom: 0;
   }
-  .person-mini > strong {
-    font-size: 13px;
-  }
-  .person-mini > span:not(.avatar),
-  .mini-skill {
-    font-size: 11px;
-  }
-  .person-mini .person-link {
-    font-size: 11px;
-    margin-top: 7px;
+  .person-mini > span.person-link {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+    font-size: 12px;
+    white-space: nowrap;
   }
   .profile-header {
     padding: 23px;

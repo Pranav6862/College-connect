@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { Button } from "./ui/button";
 
 export default function Notifications({ items, update, saving, dismissKey }) {
   const [open, setOpen] = useState(false);
@@ -47,9 +48,9 @@ export default function Notifications({ items, update, saving, dismissKey }) {
   }
   return (
     <div className="notification-wrap" ref={container}>
-      <button
+      <Button
         ref={trigger}
-        className="icon-button notification-button"
+         variant="ghost" className="icon-button notification-button"
         aria-label="Notifications"
         aria-expanded={open}
         aria-controls="workspace-notifications"
@@ -57,7 +58,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
       >
         <Bell size={19} />
         {unread > 0 && <i />}
-      </button>
+      </Button>
       {open && (
         <section
           id="workspace-notifications"
@@ -70,7 +71,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
               {unread > 0 && <span className="count">{unread}</span>}
             </h3>
             <button
-              className="text-link"
+               className="text-link"
               disabled={!unread || saving}
               onClick={() => {
                 const result = update("notifications", (current) =>
