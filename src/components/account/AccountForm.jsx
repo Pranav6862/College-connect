@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { Input } from "@/components/ui/input";
 
 export function AccountError({ access }) {
   return (
@@ -30,7 +31,7 @@ function TextField({ name, title, access, ...input }) {
     <div className="account-text-field">
       <label htmlFor={`account-${name}`}>
         {title}
-        <input
+        <Input
           id={`account-${name}`}
           name={name}
           required
@@ -162,7 +163,7 @@ export default function AccountForm({ access }) {
             />
             <label htmlFor="account-password">Password</label>
             <div className="account-password">
-              <input
+              <Input
                 id="account-password"
                 name="password"
                 type={showPassword ? "text" : "password"}

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Search } from "lucide-react";
 import { allPeople } from "../services/workspaceCatalog";
 import ConfirmationDialog from "./ConfirmationDialog";
+import { Input } from "@/components/ui/input";
 
 const labels = {
   student: "Student",
@@ -47,7 +48,7 @@ export default function AdminUsers({ data, update, notify }) {
       <div className="filter-panel">
         <div className="search-field">
           <Search size={18} />
-          <input
+          <Input
             aria-label="Search users"
             placeholder="Search by name or email"
             value={query}

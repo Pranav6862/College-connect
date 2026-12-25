@@ -29,9 +29,9 @@ select {
     border-color 0.15s,
     box-shadow 0.15s;
 }
-input,
-textarea,
-select {
+input:not([data-slot]),
+textarea:not([data-slot]),
+select:not([data-slot]) {
   border-color: var(--border);
   border-radius: 8px;
   min-height: 42px;

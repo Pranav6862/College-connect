@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Modal } from "./UI";
 import { teamParticipants } from "../services/teamParticipation";
 import { Button } from "./ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 export default function TeamCompletion({
   team,
   data,
@@ -62,7 +64,7 @@ export default function TeamCompletion({
             <legend>{member.name}</legend>
             <label>
               Role
-              <input
+              <Input
                 required
                 value={member.role}
                 onChange={(e) =>
@@ -76,7 +78,7 @@ export default function TeamCompletion({
             </label>
             <label>
               Individual contribution
-              <textarea
+              <Textarea
                 required
                 value={member.contribution}
                 onChange={(e) =>
@@ -92,7 +94,7 @@ export default function TeamCompletion({
         ))}
         <label>
           Completion date
-          <input
+          <Input
             type="date"
             name="date"
             required

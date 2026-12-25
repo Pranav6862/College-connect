@@ -4,6 +4,7 @@ import useQueryState from "../../hooks/useQueryState";
 import ConnectionRequests from "../../components/ConnectionRequests";
 import { Heading, Empty, Avatar } from "../../components/UI";
 import { Button } from "../../components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function SkillExchange({ data, open, update, notify }) {
   const [tab, setTab] = useQueryState("tab", "discover");
@@ -42,7 +43,7 @@ export default function SkillExchange({ data, open, update, notify }) {
       ) : (
         <>
           <div className="filter-panel filter-row">
-            <input
+            <Input
               aria-label="Search skills"
               placeholder="Search a skill"
               value={q}

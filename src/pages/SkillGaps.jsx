@@ -12,6 +12,7 @@ import {
 import { Heading, Empty, Modal } from "../components/UI";
 import { buildSkillGaps, normalizeSkill } from "../services/skillGapReport";
 import { Button } from "../components/ui/button";
+import { Input } from "@/components/ui/input";
 
 /**
  * How to display a gap value in the report table.
@@ -144,7 +145,7 @@ export default function SkillGaps({ data, open }) {
       <div className="filter-panel gap-filters">
         <div className="search-field">
           <Search size={18} />
-          <input
+          <Input
             aria-label="Search skill gaps"
             placeholder="Search a skill"
             value={q}

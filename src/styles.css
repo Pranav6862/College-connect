@@ -115,9 +115,9 @@ svg {
   flex-shrink: 0;
   stroke-width: 1.7;
 }
-input,
-textarea,
-select {
+input:not([data-slot]),
+textarea:not([data-slot]),
+select:not([data-slot]) {
   border: 1px solid var(--border);
   border-radius: 4px;
   background: #fff;
@@ -129,8 +129,10 @@ input::placeholder,
 textarea::placeholder {
   color: #8b918b;
 }
-textarea {
+textarea:not([data-slot]) {
   min-height: 108px;
+}
+textarea {
   resize: vertical;
 }
 select {

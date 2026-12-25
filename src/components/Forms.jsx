@@ -5,6 +5,8 @@ import * as api from "../services/api";
 import { splitSkills } from "../services/profileSignals";
 import { Modal } from "./UI";
 import { Button } from "./ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 const categories = [
   "Project showcase",
   "Personal experiment",
@@ -29,13 +31,13 @@ export default function Forms({ modal, close, data, update, notify, role }) {
   const field = (name, label, opts = {}) => (
     <label>
       {label}
-      <input name={name} defaultValue={item?.[name] || ""} {...opts} />
+      <Input name={name} defaultValue={item?.[name] || ""} {...opts} />
     </label>
   );
   const text = (name, label, required = true) => (
     <label>
       {label}
-      <textarea
+      <Textarea
         aria-label={label}
         name={name}
         required={required}
@@ -444,7 +446,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               </div>
               <label>
                 Supporting media & files
-                <input
+                <Input
                   name="media"
                   type="file"
                   multiple
@@ -495,7 +497,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   <legend>{name}</legend>
                   <label>
                     Required skills for {name}
-                    <input
+                    <Input
                       name={`required-${index}`}
                       defaultValue={
                         item?.roleRequirements?.[name]?.required?.join(", ") ||
@@ -506,7 +508,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   </label>
                   <label>
                     Desirable skills for {name}
-                    <input
+                    <Input
                       name={`desired-${index}`}
                       defaultValue={
                         item?.roleRequirements?.[name]?.desired?.join(", ") ||
@@ -517,7 +519,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   </label>
                   <label>
                     Vacancy limit for {name}
-                    <input
+                    <Input
                       name={`vacancies-${index}`}
                       type="number"
                       min="1"
@@ -565,7 +567,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               </label>
               <label>
                 Why are you interested?
-                <textarea name="note" required maxLength={1000} />
+                <Textarea name="note" required maxLength={1000} />
               </label>
               <p className="form-notice">
                 Your profile is included. No resume required.
@@ -600,11 +602,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               </label>
               <label>
                 Proposed role
-                <input name="role" required defaultValue={item.role} />
+                <Input name="role" required defaultValue={item.role} />
               </label>
               <label>
                 Message
-                <textarea name="message" required />
+                <Textarea name="message" required />
               </label>
               <p className="form-notice">
                 {data.remote
@@ -632,7 +634,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               <h3>{item.skill}</h3>
               <label>
                 Message
-                <textarea
+                <Textarea
                   name="message"
                   required
                   placeholder="What would you like to work on together?"
@@ -648,7 +650,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
           {type === "activity" && (
             <label>
               Team update
-              <textarea name="update" required />
+              <Textarea name="update" required />
             </label>
           )}
           {type === "workshop" && (

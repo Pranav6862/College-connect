@@ -10,6 +10,7 @@ import {
   Empty,
 } from "../../components/UI";
 import { Button } from "../../components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function Teammates({ data, open }) {
   const people = availablePeople(data).filter(
@@ -36,7 +37,7 @@ export default function Teammates({ data, open }) {
       <div className="filter-panel">
         <div className="search-field">
           <Search size={18} />
-          <input
+          <Input
             aria-label="Search teammates"
             placeholder="Search names, skills, or interests"
             value={q}

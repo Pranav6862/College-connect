@@ -6,6 +6,7 @@ import useQueryState from "../../hooks/useQueryState";
 import { allProjects } from "../../services/workspaceCatalog";
 import { Heading, ProjectCard, Empty } from "../../components/UI";
 import { Button } from "../../components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function ExploreProjects({ data, open }) {
   const [, setParams] = useSearchParams();
@@ -41,7 +42,7 @@ export default function ExploreProjects({ data, open }) {
       <div className="filter-panel">
         <div className="search-field">
           <Search size={18} />
-          <input
+          <Input
             aria-label="Search projects"
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -60,7 +61,7 @@ export default function ExploreProjects({ data, open }) {
               ),
             )}
           </select>
-          <input
+          <Input
             aria-label="Filter skills"
             placeholder="Skill, e.g. React"
             value={skill}

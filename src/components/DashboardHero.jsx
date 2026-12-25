@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "./ui/button";
+import { Input } from "@/components/ui/input";
 
 const shortcuts = [
   {
@@ -88,7 +89,7 @@ export default function DashboardHero({ name, open }) {
           }}
         >
           <Search size={20} />
-          <input
+          <Input
             name="search"
             aria-label="Search projects"
             placeholder="What would you like to work on?"

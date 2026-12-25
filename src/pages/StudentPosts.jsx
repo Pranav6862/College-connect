@@ -6,6 +6,7 @@ import useQueryState from "../hooks/useQueryState";
 import { allPeople, campusActivity } from "../services/workspaceCatalog";
 import { Heading, Avatar, Tags, Empty } from "../components/UI";
 import { Button } from "../components/ui/button";
+import { Input } from "@/components/ui/input";
 export default function StudentPosts({ data, open }) {
   const people = allPeople(data),
     communityPosts = campusActivity(data);
@@ -58,7 +59,7 @@ export default function StudentPosts({ data, open }) {
           <div className="filter-panel student-post-filters">
             <div className="search-field">
               <Search size={17} />
-              <input
+              <Input
                 aria-label="Search student posts"
                 placeholder="Search posts, skills, or students"
                 value={q}

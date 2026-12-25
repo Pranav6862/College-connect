@@ -6,6 +6,7 @@ import {
   reviewedSignals,
 } from "../services/profileSignals";
 import { Button } from "./ui/button";
+import { Input } from "@/components/ui/input";
 export default function ProfileSuggestions({ data, update, notify }) {
   const [editing, setEditing] = useState(null);
   const suggestions = activitySuggestions(data);
@@ -76,7 +77,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
               >
                 <label>
                   Skill or topic
-                  <input
+                  <Input
                     name="skill"
                     defaultValue={s.skill}
                     required

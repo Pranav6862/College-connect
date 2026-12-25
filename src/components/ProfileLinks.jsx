@@ -12,6 +12,7 @@
 import React from "react";
 import { ExternalLink, Plus, X } from "lucide-react";
 import { Button } from "./ui/button";
+import { Input } from "@/components/ui/input";
 
 const MAX_LINKS = 10;
 const EMPTY = { label: "", url: "" };
@@ -56,7 +57,7 @@ export function LinkEditor({ value = [], onChange }) {
           <label className="sr-only" htmlFor={`link-label-${index}`}>
             Label for link {index + 1}
           </label>
-          <input
+          <Input
             id={`link-label-${index}`}
             className="link-label-input"
             type="text"
@@ -69,7 +70,7 @@ export function LinkEditor({ value = [], onChange }) {
           <label className="sr-only" htmlFor={`link-url-${index}`}>
             URL for link {index + 1}
           </label>
-          <input
+          <Input
             id={`link-url-${index}`}
             className="link-url-input"
             type="url"

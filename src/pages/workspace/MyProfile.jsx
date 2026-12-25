@@ -7,6 +7,8 @@ import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
 import { Heading, Tags, Avatar, AvailabilityBadge } from "../../components/UI";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function MyProfile({ data, update, notify }) {
   const [editing, setEditing] = useState(false);
@@ -81,7 +83,7 @@ export default function MyProfile({ data, update, notify }) {
             ].map(([key, label]) => (
               <label key={key}>
                 {label}
-                <input
+                <Input
                   name={key}
                   defaultValue={p[key]}
                   required={["name", "course", "year"].includes(key)}
@@ -92,7 +94,7 @@ export default function MyProfile({ data, update, notify }) {
           </div>
           <label>
             About you
-            <textarea name="bio" defaultValue={p.bio} />
+            <Textarea name="bio" defaultValue={p.bio} />
           </label>
           <LinkEditor value={links} onChange={setLinks} />
           <label className="checkbox-label">
