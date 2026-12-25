@@ -1,6 +1,11 @@
-import { trapFocus } from "../services/focusTrap";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogClose,
+} from "./ui/dialog";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import {
   X,
   ArrowUpRight,
@@ -93,54 +98,32 @@ export function ProjectCard({ project: p }) {
   );
 }
 export function Modal({ title, onClose, children }) {
-  const ref = useRef();
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  // Scrolling is locked here rather than by Radix so the drawer above can share
+  // the same counter and opening a dialog from the drawer cannot unlock early.
   useBodyScrollLock(true);
-  useEffect(() => {
-    const previous = document.activeElement;
-    ref.current?.focus();
-    const handler = (e) => {
-      if (e.key === "Escape") closeRef.current();
-      trapFocus(e, ref.current);
-    };
-    document.addEventListener("keydown", handler);
-    return () => {
-      document.removeEventListener("keydown", handler);
-      if (
-        previous?.isConnected &&
-        !previous.closest("[inert]") &&
-        previous.getClientRects().length
-      )
-        previous.focus({ preventScroll: true });
-    };
-  }, []);
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    <Dialog
+      open
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose();
+      }}
     >
-      <section
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        ref={ref}
-        tabIndex={-1}
-      >
+      <DialogContent>
         <div className="modal-heading">
-          <h2 id="modal-title">{title}</h2>
-          <Button
-             variant="ghost" className="icon-button"
-            aria-label="Close dialog"
-            onClick={onClose}
-          >
-            <X size={20} />
-          </Button>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogClose asChild>
+            <Button
+              variant="ghost"
+              className="icon-button"
+              aria-label="Close dialog"
+            >
+              <X size={20} />
+            </Button>
+          </DialogClose>
         </div>
         {children}
-      </section>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 /**
