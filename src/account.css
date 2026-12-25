@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: var(--fs-9);
   font-weight: 650;
   letter-spacing: 1.6px;
   color: #5d754a;
@@ -51,7 +51,7 @@
 }
 .account-story-copy p {
   max-width: 290px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   line-height: 1.85;
   color: #5e6d54;
   margin: 0 0 28px;
@@ -63,7 +63,7 @@
   margin-top: auto;
   padding-top: 18px;
   border-top: 1px solid #d6e0c8;
-  font-size: 9px;
+  font-size: var(--fs-9);
   color: #5f6e53;
 }
 .account-form-panel {
@@ -75,7 +75,7 @@
   gap: 7px;
   align-items: center;
   color: #697860;
-  font-size: 9px;
+  font-size: var(--fs-9);
   letter-spacing: 1.2px;
   font-weight: 550;
 }
@@ -87,7 +87,7 @@
   color: #213f2e;
 }
 .account-form-intro {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #6c7764;
   line-height: 1.8;
   margin: 0 0 16px;
@@ -99,7 +99,7 @@
   gap: 6px;
   min-height: 26px;
   margin: 10px 0 24px;
-  font-size: 10px;
+  font-size: var(--fs-10);
   color: #6d7766;
 }
 .account-server-status > span {
@@ -121,7 +121,7 @@
   border: 0;
   background: none;
   color: #476b38;
-  font-size: 10px;
+  font-size: var(--fs-10);
   padding: 5px;
   text-decoration: underline;
 }
@@ -133,7 +133,7 @@
 }
 .account-form-panel label {
   display: block;
-  font-size: 11px;
+  font-size: var(--fs-11);
   font-weight: 600;
   color: #3a5033;
   margin-bottom: 18px;
@@ -147,7 +147,7 @@
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   padding: 12px 13px;
   color: #25432e;
   margin-top: 8px;
@@ -189,7 +189,7 @@
   color: #315b3a;
 }
 .account-password-hint {
-  font-size: 10px;
+  font-size: var(--fs-10);
   color: #6f7667;
   line-height: 1.6;
   margin: 8px 0 22px;
@@ -202,7 +202,7 @@
   width: 100%;
   min-height: 46px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   font-weight: 600;
   box-shadow: 0 3px 0 #153e2c;
   margin-top: 8px;
@@ -221,7 +221,7 @@
   flex-wrap: wrap;
   gap: 5px;
   margin: 25px 0 24px;
-  font-size: 10px;
+  font-size: var(--fs-10);
   color: #6d7665;
 }
 .account-switch button {
@@ -238,7 +238,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 9px;
+  font-size: var(--fs-9);
   line-height: 1.7;
   color: #6f7667;
   margin: 24px 0 0;
@@ -256,7 +256,7 @@
   border: 1px solid #ebd2c3;
   border-radius: 8px;
   padding: 12px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   line-height: 1.7;
   color: #87452f;
   margin: 0 0 20px;
@@ -268,7 +268,7 @@
 }
 .auth-field-error {
   display: block;
-  font-size: 10px;
+  font-size: var(--fs-10);
   line-height: 1.6;
   color: #a55439;
   margin: 6px 0 0;
@@ -295,7 +295,7 @@
   box-shadow: 0 4px 0 #d9e5cc;
 }
 .account-connected > .eyebrow {
-  font-size: 9px;
+  font-size: var(--fs-9);
   letter-spacing: 1.5px;
   color: #6b8558;
 }
@@ -322,11 +322,11 @@
 }
 .account-identity > span {
   color: #74826a;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .account-identity > p {
   margin: 10px 0 0;
-  font-size: 11px;
+  font-size: var(--fs-11);
   color: #5f7b4f;
 }
 .account-connected .account-open {
@@ -599,7 +599,7 @@
   .account-story-copy p {
     max-width: 57%;
     margin: 9px 0 0;
-    font-size: 10px;
+    font-size: var(--fs-10);
   }
   .account-artwork {
     position: absolute;
@@ -644,6 +644,6 @@
 /* Prevent automatic focus zoom in mobile Safari; retain readable form text. */
 @media (max-width: 700px) {
   .account-form-panel input {
-    font-size: 16px;
+    font-size: var(--fs-16);
   }
 }

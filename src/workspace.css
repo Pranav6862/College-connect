@@ -35,7 +35,7 @@ select:not([data-slot]) {
   border-color: var(--border);
   border-radius: 8px;
   min-height: 42px;
-  font-size: 13px;
+  font-size: var(--fs-13);
 }
 input::placeholder,
 textarea::placeholder {
@@ -59,7 +59,7 @@ button:focus-visible {
   border-radius: 8px;
 }
 .text-link {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: var(--green);
 }
 /* Distinct, quiet forest-green navigation. */
@@ -74,7 +74,7 @@ button:focus-visible {
   gap: 10px;
   padding: 0 4px;
   color: #f7faee;
-  font-size: 19px;
+  font-size: var(--fs-19);
   letter-spacing: -0.7px;
 }
 .workspace-v2 .brand-light {
@@ -89,7 +89,7 @@ button:focus-visible {
 }
 .workspace-v2 .brand small {
   color: #b4c9a8;
-  font-size: 8px;
+  font-size: var(--fs-8);
   letter-spacing: 1.45px;
   margin-top: 7px;
 }
@@ -106,16 +106,16 @@ button:focus-visible {
   color: #d3e5bd;
 }
 .workspace-v2 .campus-switch strong {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #f0f5e9;
 }
 .workspace-v2 .campus-switch div span {
   color: #bfd0b5;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .workspace-v2 .nav-label {
   color: #aec6a4;
-  font-size: 9px;
+  font-size: var(--fs-9);
   letter-spacing: 1.8px;
   margin: 27px 13px 12px;
 }
@@ -126,7 +126,7 @@ button:focus-visible {
   color: #c6d5bd;
   padding: 13px 14px;
   min-height: 46px;
-  font-size: 13px;
+  font-size: var(--fs-13);
   border-radius: 8px;
   gap: 13px;
   border: 1px solid transparent;
@@ -151,7 +151,7 @@ button:focus-visible {
   color: #e3edd6;
   margin: 22px 7px 0;
   padding: 20px 7px 10px;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .workspace-v2 .sidebar-create:hover {
   color: #fff;
@@ -161,7 +161,7 @@ button:focus-visible {
 }
 .workspace-v2 .prototype-label {
   color: #b2c9a8;
-  font-size: 8px;
+  font-size: var(--fs-8);
   letter-spacing: 1.1px;
 }
 .workspace-v2 .prototype-label > span {
@@ -169,21 +169,21 @@ button:focus-visible {
 }
 .workspace-v2 .role-switch {
   color: #bdceb1;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .workspace-v2 .role-switch select {
   background: #294e3b;
   color: #eef4e5;
   border-color: #53704e;
   min-height: 32px;
-  font-size: 11px;
+  font-size: var(--fs-11);
 }
 .workspace-v2 .role-switch select:disabled {
   opacity: 1;
 }
 .workspace-v2 .sidebar-bottom > .text-link {
   color: #dae9c7;
-  font-size: 11px;
+  font-size: var(--fs-11);
   margin: 0 8px 18px;
 }
 .workspace-v2 .sidebar-profile {
@@ -194,11 +194,11 @@ button:focus-visible {
 }
 .workspace-v2 .sidebar-profile strong {
   color: #f1f5e9;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .workspace-v2 .sidebar-profile div span {
   color: #b4c5a8;
-  font-size: 9px;
+  font-size: var(--fs-9);
   line-height: 1.5;
   white-space: normal;
 }
@@ -253,7 +253,7 @@ button:focus-visible {
   border-color: var(--border);
 }
 .breadcrumb {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #65755f;
   gap: 12px;
   min-width: 0;
@@ -276,7 +276,7 @@ button:focus-visible {
   border-radius: 4px;
   padding: 7px 10px;
   color: #506649;
-  font-size: 10px;
+  font-size: var(--fs-10);
   white-space: nowrap;
 }
 .connection-dot {
@@ -303,7 +303,7 @@ main {
   font-size: 34px;
 }
 .page-description {
-  font-size: 13px;
+  font-size: var(--fs-13);
   margin: 8px 0 0;
   line-height: 1.6;
   max-width: 600px;
@@ -322,7 +322,7 @@ main {
 .section-navigation > a {
   padding: 9px 15px;
   min-height: 37px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #5b6f51;
   border: 0;
   border-radius: 4px;
@@ -355,7 +355,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: var(--fs-9);
   color: #486143;
   font-weight: 650;
   letter-spacing: 1.5px;
@@ -367,7 +367,7 @@ main {
   background: #60814b;
 }
 .hero-eyebrow .date-label {
-  font-size: 11px;
+  font-size: var(--fs-11);
   letter-spacing: 0;
   color: #586d4f;
   font-weight: 400;
@@ -389,7 +389,7 @@ main {
 }
 .dashboard-subtitle {
   color: #4f6245;
-  font-size: 14px;
+  font-size: var(--fs-14);
   margin: 10px 0 0;
   line-height: 1.6;
 }
@@ -420,7 +420,7 @@ main {
   box-shadow: 0 0 0 3px #27654912;
 }
 .dashboard-search input {
-  font-size: 13px;
+  font-size: var(--fs-13);
   min-width: 0;
   min-height: 36px;
   outline: none;
@@ -480,13 +480,13 @@ main {
 }
 .workspace-shortcuts strong {
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-13);
   font-weight: 650;
 }
 .workspace-shortcuts small {
   display: block;
   color: #6a7a5f;
-  font-size: 10px;
+  font-size: var(--fs-10);
   margin-top: 5px;
   line-height: 1.5;
 }
@@ -503,11 +503,11 @@ main {
   margin-bottom: 16px;
 }
 .section-heading h2 {
-  font-size: 17px;
+  font-size: var(--fs-17);
 }
 .section-heading > a {
   color: #3d643b;
-  font-size: 11px;
+  font-size: var(--fs-11);
 }
 .home-workspace {
   margin-bottom: 24px;
@@ -524,25 +524,25 @@ main {
   border-radius: 8px;
 }
 .workspace strong {
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .workspace p {
-  font-size: 12px;
+  font-size: var(--fs-12);
   margin: 5px 0;
   color: #61735a;
 }
 .workspace div > span {
   color: #5d7053;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .count {
   background: #e7eedb;
   color: #476437;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .recommend-note {
   color: #5c764b;
-  font-size: 11px;
+  font-size: var(--fs-11);
   margin-bottom: 16px;
 }
 .recommendations-placeholder {
@@ -563,13 +563,13 @@ main {
   color: #638346;
 }
 .recommendations-placeholder h3 {
-  font-size: 15px;
+  font-size: var(--fs-15);
   font-weight: 600;
   margin: 0 0 5px;
 }
 .recommendations-placeholder p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .recommended-members > .section-heading {
   align-items: flex-start;
@@ -582,7 +582,7 @@ main {
   background: #fbfcf8;
 }
 .member-recommendation h3 {
-  font-size: 16px;
+  font-size: var(--fs-16);
 }
 .member-recommendation details {
   border-top: 1px solid var(--border);
@@ -639,7 +639,7 @@ main {
 }
 .project-category {
   color: #586d49;
-  font-size: 10px;
+  font-size: var(--fs-10);
   font-weight: 550;
   line-height: 1.4;
   flex: 1;
@@ -651,7 +651,7 @@ main {
   color: #486938;
   background: #fbfdf5;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   gap: 4px;
   white-space: nowrap;
 }
@@ -664,7 +664,7 @@ main {
   background: #faf5e7;
 }
 .card-title {
-  font-size: 19px;
+  font-size: var(--fs-19);
   font-weight: 650;
   color: #2a422f;
   line-height: 1.4;
@@ -676,7 +676,7 @@ main {
   color: #74896b;
 }
 .summary {
-  font-size: 14px;
+  font-size: var(--fs-14);
   color: #68795e;
   line-height: 1.75;
   min-height: 0;
@@ -692,7 +692,7 @@ main {
   background: #f0f4e9;
   color: #526943;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -700,7 +700,7 @@ main {
 .card-bottom {
   margin: 23px 0 16px;
   gap: 10px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   color: #647959;
   align-items: center;
 }
@@ -713,21 +713,21 @@ main {
 .card-bottom .avatar {
   width: 25px;
   height: 25px;
-  font-size: 9px;
+  font-size: var(--fs-9);
 }
 .card-foot {
   margin-top: auto;
   padding: 15px 0;
   border-color: var(--border);
   color: #587345;
-  font-size: 12px;
+  font-size: var(--fs-12);
   gap: 10px;
 }
 .card-view {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: var(--fs-11);
   font-weight: 600;
   color: #345f35;
 }
@@ -744,7 +744,7 @@ main {
   box-shadow: none;
 }
 .search-field input {
-  font-size: 13px;
+  font-size: var(--fs-13);
   min-width: 0;
 }
 .filter-row {
@@ -752,13 +752,13 @@ main {
 }
 .filter-row input,
 .filter-row select {
-  font-size: 12px;
+  font-size: var(--fs-12);
   min-height: 41px;
   background: #f9fbf5;
 }
 .results-line {
   margin: 22px 0 18px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #5d7053;
 }
 .results-line strong {
@@ -767,7 +767,7 @@ main {
 .results-line select {
   border: 0;
   background: transparent;
-  font-size: 12px;
+  font-size: var(--fs-12);
   padding-right: 25px;
 }
 .panel {
@@ -778,14 +778,14 @@ main {
   box-shadow: none;
 }
 .panel h2 {
-  font-size: 18px;
+  font-size: var(--fs-18);
 }
 .panel p {
-  font-size: 13px;
+  font-size: var(--fs-13);
 }
 .eyebrow {
   color: #647b52;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .right-column section {
   border-radius: 12px;
@@ -800,13 +800,13 @@ main {
   border-color: var(--border);
 }
 .attention-panel h2 {
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .attention-item {
   padding: 20px;
 }
 .attention-type {
-  font-size: 10px;
+  font-size: var(--fs-10);
   color: #836f3f;
 }
 .tiny-icon {
@@ -814,16 +814,16 @@ main {
   color: #836f3f;
 }
 .attention-item > strong {
-  font-size: 15px;
+  font-size: var(--fs-15);
   line-height: 1.5;
 }
 .attention-item p {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #786f58;
   line-height: 1.7;
 }
 .attention-item .secondary {
-  font-size: 11px;
+  font-size: var(--fs-11);
   background: #fffdf7;
   border-color: #ddd3b7;
   color: #746139;
@@ -841,11 +841,11 @@ main {
 }
 .application-note strong {
   color: #6c654d;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .application-note div span {
   color: #79715b;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .attention-clear {
   display: flex;
@@ -855,11 +855,11 @@ main {
   color: #64764c;
 }
 .attention-clear strong {
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .attention-clear p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: var(--fs-11);
 }
 .attention-clear > svg {
   width: 19px;
@@ -879,25 +879,25 @@ main {
   grid-column: 1 / -1;
 }
 .workshop-panel h2 {
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .workshop-info {
   grid-row: 2;
   grid-column: 2;
 }
 .workshop-info h3 {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 1.35;
   margin-bottom: 4px;
 }
 /* These labels were set at 7-9px against 12-14px on every neighbouring list,
    which is what made the panel read as cheap. */
 .workshop-info .eyebrow {
-  font-size: 10px;
+  font-size: var(--fs-10);
   margin-bottom: 6px;
 }
 .workshop-info p {
-  font-size: 12px;
+  font-size: var(--fs-12);
   margin-bottom: 0;
 }
 .workshop-date {
@@ -911,7 +911,7 @@ main {
   color: #5d7342;
 }
 .workshop-date span {
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 .workshop-panel > .text-link {
   grid-row: 2;
@@ -920,7 +920,7 @@ main {
   clear: none;
   border-top: 0;
   padding-top: 0;
-  font-size: 12px;
+  font-size: var(--fs-12);
   white-space: nowrap;
 }
 .dashboard-post-list {
@@ -935,13 +935,13 @@ main {
 /* Matched to the teammate and workshop rows beside it: 14px titles, 12px
    meta. These sat at 13/10px and read smaller than its neighbours. */
 .dashboard-post-list > a strong {
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 /* :not(.avatar) is there for specificity only — styles.css sets this byline
    with a two-class selector, which outranks a plain span selector. */
 .dashboard-post-list > a div > span:not(.avatar),
 .dashboard-post-list > a div > small {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #677d5b;
 }
 .people-row {
@@ -963,23 +963,23 @@ main {
   grid-row: span 4;
 }
 .person-mini > strong {
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 /* span:not(.avatar) also matches .person-link (it is a span) and outranks a
    plain .person-link rule, so the link is named explicitly to keep its own
    size and grid place. */
 .person-mini > span:not(.avatar) {
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #617956;
 }
 .mini-skill {
-  font-size: 12px;
+  font-size: var(--fs-12);
   margin-top: 5px;
   color: #6a795a;
 }
 .person-mini > span.person-link {
   margin-top: 9px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   color: #466e3b;
 }
 .person-card {
@@ -989,7 +989,7 @@ main {
 .person-card > .avatar {
   width: 56px;
   height: 56px;
-  font-size: 18px;
+  font-size: var(--fs-18);
   background: #e4ecd8;
   color: #4f6b3d;
 }
@@ -1012,7 +1012,7 @@ main {
   color: #29472f;
 }
 .profile-header p {
-  font-size: 13px;
+  font-size: var(--fs-13);
   color: #586e4d;
 }
 .profile-header .state {
@@ -1031,7 +1031,7 @@ main {
   background: #eaf2df;
   color: #54713e;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--fs-11);
 }
 .state.amber {
   background: #f4ecd8;
@@ -1045,11 +1045,11 @@ th {
   color: #647853;
   background: #edf2e5;
   padding: 17px 20px;
-  font-size: 10px;
+  font-size: var(--fs-10);
   letter-spacing: 0.6px;
 }
 td {
-  font-size: 12px;
+  font-size: var(--fs-12);
   padding: 19px 20px;
   border-color: var(--border);
 }
@@ -1064,7 +1064,7 @@ td a:hover {
   text-decoration: underline;
 }
 td select {
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .table-empty {
   text-align: center;
@@ -1072,7 +1072,7 @@ td select {
 }
 .table-empty p {
   margin: 6px 0 14px;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .empty {
   background: #edf2e5;
@@ -1087,7 +1087,7 @@ td select {
 }
 .empty p {
   margin-bottom: 20px;
-  font-size: 13px;
+  font-size: var(--fs-13);
 }
 .empty .secondary {
   margin-top: 10px;
@@ -1111,7 +1111,7 @@ td select {
   align-items: center;
 }
 .notification-popover .text-link {
-  font-size: 11px;
+  font-size: var(--fs-11);
 }
 .notification-list {
   max-height: min(420px, 60vh);
@@ -1122,7 +1122,7 @@ td select {
   align-items: baseline;
   gap: 8px;
   padding: 16px 18px;
-  font-size: 12px;
+  font-size: var(--fs-12);
 }
 .notification-entry i {
   flex: 0 0 5px;
@@ -1143,10 +1143,10 @@ td select {
 .notification-empty strong {
   display: block;
   margin: 12px 0 6px;
-  font-size: 13px;
+  font-size: var(--fs-13);
 }
 .notification-empty p {
-  font-size: 12px;
+  font-size: var(--fs-12);
   margin: 0;
 }
 .modal {
@@ -1166,7 +1166,7 @@ td select {
 .modal input,
 .modal select,
 .modal textarea {
-  font-size: 13px;
+  font-size: var(--fs-13);
 }
 .toast {
   max-width: calc(100vw - 32px);
@@ -1178,7 +1178,7 @@ td select {
 .page-footer {
   margin-top: 27px;
   color: #617554;
-  font-size: 10px;
+  font-size: var(--fs-10);
 }
 @media (min-width: 701px) {
   .workspace-v2.sidebar-collapsed > .app-body {
@@ -1191,7 +1191,7 @@ td select {
     --sidebar-width: 224px;
   }
   .workspace-v2 .brand {
-    font-size: 17px;
+    font-size: var(--fs-17);
   }
   main {
     padding: 28px 25px 22px;
@@ -1250,25 +1250,25 @@ td select {
   .person-mini > strong {
     grid-column: 2;
     grid-row: 1;
-    font-size: 14px;
+    font-size: var(--fs-14);
   }
   .person-mini > span:not(.avatar) {
     grid-column: 2;
     grid-row: 2;
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .person-mini > .mini-skill {
     grid-column: 2;
     grid-row: 3;
     margin-top: 2px;
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .person-mini > span.person-link {
     grid-column: 3;
     grid-row: 1 / span 3;
     align-self: center;
     margin-top: 0;
-    font-size: 12px;
+    font-size: var(--fs-12);
     white-space: nowrap;
   }
   .person-mini:last-child {
@@ -1305,7 +1305,7 @@ td select {
     background: #fbf8ef;
     color: #776332;
     padding: 9px 12px;
-    font-size: 11px;
+    font-size: var(--fs-11);
   }
   .workspace-context {
     display: none;
@@ -1332,7 +1332,7 @@ td select {
     gap: 9px;
   }
   .breadcrumb {
-    font-size: 11px;
+    font-size: var(--fs-11);
     gap: 8px;
   }
   main {
@@ -1349,7 +1349,7 @@ td select {
     margin-bottom: 23px;
   }
   .page-description {
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .section-navigation {
     gap: 2px;
@@ -1357,7 +1357,7 @@ td select {
     margin: 0 0 23px;
   }
   .section-navigation > a {
-    font-size: 11px;
+    font-size: var(--fs-11);
     padding: 9px 12px;
     min-height: 39px;
   }
@@ -1369,7 +1369,7 @@ td select {
     margin-bottom: 23px;
   }
   .workspace-label {
-    font-size: 8px;
+    font-size: var(--fs-8);
     letter-spacing: 1.1px;
   }
   .hero-eyebrow .date-label {
@@ -1385,7 +1385,7 @@ td select {
     letter-spacing: -1.5px;
   }
   .dashboard-subtitle {
-    font-size: 12px;
+    font-size: var(--fs-12);
     margin-top: 9px;
   }
   .home-create-actions {
@@ -1395,13 +1395,13 @@ td select {
   }
   .home-create-actions > .secondary {
     padding: 10px;
-    font-size: 10px;
+    font-size: var(--fs-10);
     white-space: normal;
   }
   .home-create-actions > .primary {
     margin-left: 0;
     padding: 10px 12px;
-    font-size: 11px;
+    font-size: var(--fs-11);
   }
   .dashboard-search {
     height: 49px;
@@ -1410,7 +1410,7 @@ td select {
     margin: 0;
   }
   .dashboard-search input {
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .workspace-shortcuts {
     margin-bottom: 26px;
@@ -1437,10 +1437,10 @@ td select {
     border-radius: 8px;
   }
   .workspace-shortcuts strong {
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .workspace-shortcuts small {
-    font-size: 10px;
+    font-size: var(--fs-10);
     margin-top: 3px;
     display: block;
   }
@@ -1448,20 +1448,20 @@ td select {
     margin-top: -7px;
   }
   .section-heading h2 {
-    font-size: 16px;
+    font-size: var(--fs-16);
   }
   .section-heading > a {
-    font-size: 11px;
+    font-size: var(--fs-11);
   }
   .workspace {
     padding: 17px;
     gap: 13px;
   }
   .workspace strong {
-    font-size: 13px;
+    font-size: var(--fs-13);
   }
   .workspace p {
-    font-size: 11px;
+    font-size: var(--fs-11);
   }
   .project-grid,
   .explore-grid {
@@ -1477,23 +1477,23 @@ td select {
     min-height: 78px;
   }
   .project-cover .status {
-    font-size: 11px;
+    font-size: var(--fs-11);
   }
   .card-title {
-    font-size: 19px;
+    font-size: var(--fs-19);
   }
   .summary {
-    font-size: 14px;
+    font-size: var(--fs-14);
   }
   .tags > span {
-    font-size: 11px;
+    font-size: var(--fs-11);
   }
   .card-bottom {
-    font-size: 11px;
+    font-size: var(--fs-11);
     flex-wrap: wrap;
   }
   .card-foot {
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .filter-panel {
     padding: 15px;
@@ -1541,18 +1541,18 @@ td select {
   .person-mini > strong {
     grid-column: 2;
     grid-row: 1;
-    font-size: 14px;
+    font-size: var(--fs-14);
   }
   .person-mini > span:not(.avatar) {
     grid-column: 2;
     grid-row: 2;
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .person-mini > .mini-skill {
     grid-column: 2;
     grid-row: 3;
     margin-top: 2px;
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .person-mini:last-child {
     border-bottom: 0;
@@ -1562,7 +1562,7 @@ td select {
     grid-row: 1 / span 3;
     align-self: center;
     margin-top: 0;
-    font-size: 12px;
+    font-size: var(--fs-12);
     white-space: nowrap;
   }
   .profile-header {
@@ -1571,13 +1571,13 @@ td select {
   .profile-header > .avatar {
     width: 62px;
     height: 62px;
-    font-size: 20px;
+    font-size: var(--fs-20);
   }
   .profile-header h1 {
     font-size: 26px;
   }
   .profile-header p {
-    font-size: 12px;
+    font-size: var(--fs-12);
   }
   .portfolio-preview {
     margin: -21px -21px 18px;
@@ -1586,7 +1586,7 @@ td select {
     align-items: flex-start;
   }
   .recommendations-placeholder h3 {
-    font-size: 14px;
+    font-size: var(--fs-14);
   }
   .notification-popover {
     top: 57px;
@@ -1601,7 +1601,7 @@ td select {
   .modal textarea,
   .profile-form input,
   .profile-form textarea {
-    font-size: 16px;
+    font-size: var(--fs-16);
   }
   .modal .icon-button,
   .row-actions .icon-button {
@@ -1621,7 +1621,7 @@ td select {
     color: #305d35;
   }
   .page-footer {
-    font-size: 9px;
+    font-size: var(--fs-9);
     line-height: 1.7;
   }
 }

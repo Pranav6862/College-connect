@@ -56,3 +56,26 @@
   --color-input: var(--border);
   --color-ring: var(--green);
 }
+
+/*
+ * Breakpoints — why there are no breakpoint tokens here.
+ *
+ * The sheets use 14 raw values (390, 500, 640, 700, 701, 850, 950, 1000,
+ * 1020, 1050, 1100, 1150, 1250, 1450) across 35 media queries, and 22 of them
+ * are max-width. Naming them as CSS custom properties is not possible:
+ *
+ *   @media (max-width: var(--bp))   -> ignored by the browser entirely
+ *
+ * was verified against a real browser — the rule never applies. Media query
+ * preludes cannot read custom properties, so a "--bp-950: 950px" variable
+ * could not replace any of these without changing behaviour.
+ *
+ * Tailwind's own breakpoints do not help either. Verified by compiling a probe:
+ * a custom `--breakpoint-950: 950px` generates `@media (width >= 950px)` —
+ * a min-width query, the opposite direction from this app's max-width rules,
+ * and on a different scale (Tailwind's md is 768px, this app's are 700/950/1020).
+ *
+ * So the breakpoints stay as literals in the stylesheets, where they work.
+ * The type scale above is a different case: font-size accepts var(), so those
+ * really are tokens.
+ */
