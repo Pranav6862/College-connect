@@ -61,12 +61,13 @@ These weights are transparent defaults, not empirically calibrated. They are a d
 
 | Layer | Stack |
 |---|---|
-| Frontend | React 19, React Router 7, Vite 6, Lucide icons, Three.js for two decorative scenes |
+| Frontend | React 19, React Router 7, Vite 6, Tailwind CSS 4 utilities with shadcn/ui components, Lucide icons, Three.js for two decorative scenes |
 | Mobile | Capacitor 8 wrapping the same frontend; Android and iOS source projects included |
-| Backend | Python 3.11+, FastAPI, Uvicorn, psycopg 3 |
-| Database | PostgreSQL 17 with a SQL schema under `backend/sql/` |
+| Backend | Python 3.11+, FastAPI, Uvicorn, psycopg 3, optional ClamAV upload scanning |
+| Database | PostgreSQL 17 with ordered SQL migrations in `backend/sql/` tracked in `schema_migrations` |
 | AI | KeyBERT, SentenceTransformers `all-MiniLM-L6-v2`, scikit-learn, NumPy, CPU-only PyTorch |
-| Testing | pytest for the API, Playwright for browser suites |
+| Testing | pytest for the API, Playwright for browser suites, axe-core for accessibility |
+| Tooling | Ruff for backend lint, ESLint for frontend lint, GitHub Actions for CI |
 
 ## Architecture
 
@@ -96,7 +97,7 @@ The schema in `backend/sql/001_initial.sql` creates 23 tables.
 | Community | `exchanges`, `connections`, `workshops`, `registrations` |
 | Platform | `files`, `notifications`, `embeddings` |
 
-Schema creation is idempotent: the API applies the SQL scripts in `backend/sql/` at startup. This is not a versioned migration system with rollback, which is noted under limitations.
+Schema creation is handled by ordered migrations. On startup the API runs the `NNN_name.sql` files in `backend/sql/` in order and records each applied version in `schema_migrations`, so a file is never applied twice. The statements inside are still idempotent, which is what keeps an existing database safe to upgrade. There is no rollback script, which is noted under limitations.
 
 ## Setup
 
@@ -162,18 +163,94 @@ Open `http://localhost:5173`. For a production-style local run, use `npm run ser
 ## Testing
 
 ```sh
-# API tests: 98 tests against a separate database
+# API tests: 106 tests against a separate database
 export TEST_DATABASE_URL='postgresql://college_connect:CHANGE_ME@127.0.0.1:5432/college_connect_test'
 python -m pip install -r backend/requirements-dev.txt
 python -m pytest backend/tests -q
 
 # Browser suites
 npm run build
-npm run check              # route, layout, privacy and navigation suites
+npm run check              # 12 suites: routes, layout, privacy, navigation, accessibility
 npm run check:connected    # cross-account flows; requires the API and seeded data
+npm run check:a11y         # axe-core accessibility check only
 ```
 
-The browser suites drive a real Chromium instance through Playwright and need the API running for the connected set. Individual areas can be checked separately: `check:auth`, `check:ui`, `check:depth`.
+The browser suites drive a real Chromium instance through Playwright and need the API running for the connected set. Individual areas can be checked separately: `check:auth`, `check:ui`, `check:depth`, `check:a11y`.
+
+## Page audits
+
+The tools in this section are developer tools, not UI libraries. You install them in the project and run them against your own site. None of them change the design of the site — they report problems for you to fix.
+
+### axe-core
+
+https://www.deque.com/axe/
+
+axe-core is an accessibility testing engine. It detects common problems such as:
+
+- buttons without accessible names
+- form fields without labels
+- poor colour contrast
+- missing image alternative text
+- incorrect ARIA attributes
+- some keyboard accessibility issues
+
+College Connect already runs it. `checks/accessibility.mjs` opens each route in Chromium, injects axe-core with `axe-playwright`, and fails the run on any WCAG 2.0 and 2.1 A/AA violation. It covers nine pages: `/`, `/projects`, `/teammates`, `/posts`, `/workshops`, `/account`, `/profile`, `/teams` and `/people/1`. The pages render in local prototype mode, so no API is needed.
+
+```sh
+npm run check:a11y     # this check on its own
+npm run check          # runs it as part of the default 12 suites
+```
+
+To cover another page, add its path to the `ROUTES` array at the top of `checks/accessibility.mjs`. A page that needs a signed-in session needs Playwright to log in first; the current check does not authenticate.
+
+axe-core catches a lot, but it cannot verify every accessibility requirement. Keyboard use and a screen reader still need a manual pass.
+
+Deque also publishes `@axe-core/playwright` if you are starting a separate project from scratch. This repository uses `axe-playwright`, which wraps the same engine.
+
+### Chrome Lighthouse
+
+https://developer.chrome.com/docs/lighthouse/overview
+
+Lighthouse is a website auditing tool. It measures performance, accessibility, SEO and common web development problems, and it produces a report with scores and specific issues. You do not need to install anything.
+
+1. Start College Connect locally with `npm run serve` (serves `http://localhost:8080`).
+2. Open `http://localhost:8080` in Google Chrome.
+3. Open DevTools (`Cmd + Option + I` on macOS, `Ctrl + Shift + I` on Windows and Linux).
+4. Select the **Lighthouse** tab.
+5. Select the categories to test.
+6. Select **Analyze page load**.
+
+### Lighthouse CI
+
+https://github.com/GoogleChrome/lighthouse-ci
+
+Lighthouse CI runs Lighthouse audits automatically, for example whenever you push to GitHub. It is not installed in this repository yet.
+
+```sh
+npm install --save-dev @lhci/cli
+```
+
+Then add a `lighthouserc.json` and run:
+
+```sh
+npx lhci autorun
+```
+
+It can be wired into the existing workflow at `.github/workflows/ci.yml` to catch performance or accessibility regressions on every push.
+
+### Which tool, how often
+
+| Tool | How often to use |
+|---|---|
+| axe-core + Playwright | Automated accessibility tests (already in `npm run check`) |
+| Chrome Lighthouse | Manual audit of pages during development |
+| Lighthouse CI | Automatic audit of important pages through GitHub Actions |
+
+Start with axe-core and Chrome Lighthouse. Add Lighthouse CI later, once the GitHub Actions workflow has been running for a while.
+
+Audit several pages rather than only the home page. For College Connect that means the dashboard, Explore Projects, project detail pages, profile and the recommendation sections on the dashboard. The axe check already covers the dashboard, projects and profile; project detail pages need an id in the URL, and any page behind a session needs Playwright to authenticate first.
+
+Reference: https://playwright.dev/docs/next/accessibility-testing
 
 ## Project status
 
@@ -183,12 +260,12 @@ The mobile projects are generated and buildable in principle, but no signed buil
 
 ## Known limitations
 
-- Schema changes are applied by re-running idempotent SQL scripts. There is no versioned migration or rollback system.
+- Schema changes are applied by the ordered SQL files in `backend/sql/`. Each applied version is recorded in the `schema_migrations` table, so a file runs once and cannot be applied twice. There is no rollback script, so undoing a change is manual.
 - Listing and feed endpoints are not paginated. Ranking is bounded to 50 projects and 100 students per request, which is adequate for a department but not a whole university.
 - Rate limiting is in memory and per process. It resets on restart and does not coordinate across multiple API workers.
 - Recommendation weights are hand-chosen defaults. There is no offline evaluation or fairness audit behind them.
 - Skill-gap analysis derives from declared profile skills and project requirements. It cannot verify that a student has a skill.
-- Upload validation checks file signatures, not authenticity or malware. Run an antivirus scanner in front of any real deployment.
+- Uploads are scanned with ClamAV before they are written to disk when `CLAMAV_HOST` is set. Infected files are rejected on upload and blocked on download. When `CLAMAV_HOST` is not set the scanner reports `skipped` and files are stored unscanned, so local development needs no antivirus but a real deployment does. Scanning fails open: if the scanner is unavailable the upload is still accepted and the failure is logged.
 - Mobile release gates are unverified. No APK or IPA has been built, signed or installed on a device.
 - There is no email delivery, no push notification and no scheduled background work. Notifications are read in-app only.
 
@@ -196,8 +273,9 @@ The mobile projects are generated and buildable in principle, but no signed buil
 
 ```
 src/            React frontend (pages, components, services, styles)
-backend/        FastAPI application, SQL schema, tests
-checks/         Playwright browser suites
+backend/        FastAPI application, SQL migrations, tests
+checks/         Playwright browser suites, including the axe-core audit
+.github/        GitHub Actions workflow
 android/        Capacitor Android project
 ios/            Capacitor iOS project
 mobile/         Mobile build scripts, notes and release evidence
@@ -228,6 +306,7 @@ docs/           Architecture, auth, database, hosting and command references
 - Passwords are hashed; sessions are server-side records and can be revoked.
 - Every route checks role and ownership on the server.
 - Private files are streamed through an authorization check, never linked directly.
+- Uploaded files are scanned with ClamAV before they reach disk when `CLAMAV_HOST` is set. Infected uploads return an error and infected files are blocked from download.
 - Faculty reporting suppresses small cells so an individual student cannot be de-identified.
 
 The three accounts created by `--demo` use a published password and exist only for demonstration. Never run them against real student data.
